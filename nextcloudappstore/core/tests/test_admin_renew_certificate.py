@@ -15,8 +15,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 from django.contrib.admin.models import CHANGE, LogEntry
 from django.contrib.admin.sites import site
-from django.contrib.auth.models import Permission
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Permission, User
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 
