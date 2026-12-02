@@ -4,13 +4,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 """
 
 import datetime
+import hashlib
 import os
 from typing import Any
 
 from django.conf import settings  # type: ignore
 from django.db.models import Max, QuerySet
 from django.utils.translation import get_language
-from semantic_version import Version
 
 from nextcloudappstore.core.enterprise import filter_enterprise
 from nextcloudappstore.core.models import (
@@ -104,10 +104,9 @@ def app_ratings_etag(request: Any) -> str:
 
 
 def nextcloud_release_etag(request: Any) -> str:
-    releases = [Version(rel.version) for rel in NextcloudRelease.objects.all()]
-    release_num = len(releases)
-    latest_release = str(max(releases)) if release_num > 0 else ""
-    return f"{release_num}-{latest_release}"
+    """Covers every serialized field, so a changed flag on an existing release also changes the ETag."""
+    releases = NextcloudRelease.objects.order_by("version").values_list("version", "has_release", "is_supported")
+    return hashlib.sha256(repr(list(releases)).encode()).hexdigest()
 
 
 def discover_last_modified(request: Any) -> datetime.datetime | None:
