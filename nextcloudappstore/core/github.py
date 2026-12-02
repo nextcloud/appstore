@@ -209,7 +209,21 @@ def create_app_certificate_request_pr(
 
         body = (
             "### Checklist\n\n"
-            f"- Please include a link to your app repository: {repository_url}\n\n"
+            f"- App repository: {repository_url}\n"
+            "- [x] I signed off every commit myself with `Signed-off-by: Real Name <email>`, "
+            "matching the commit author, to certify the "
+            "[Developer Certificate of Origin]"
+            "(https://github.com/nextcloud/app-certificate-requests"
+            "#developer-certificate-of-origin-dco). "
+            "An AI tool or bot did not add the sign-off. See "
+            "[how to sign off your commits]"
+            "(https://github.com/nextcloud/app-certificate-requests"
+            "#developer-certificate-of-origin-dco).\n\n"
+            "## AI (if applicable)\n"
+            "- [ ] The content of this PR was partly or fully generated using AI\n"
+            "  - [ ] I have read the "
+            "[Nextcloud AI Contribution Policy]"
+            "(https://github.com/nextcloud/.github/blob/master/AI_POLICY.md).\n\n"
             f"Submitted via the Nextcloud App Store by {submitter}."
         )
         pull = client.create_pull_request(
@@ -220,11 +234,15 @@ def create_app_certificate_request_pr(
             head=branch,
             base=base_branch,
         )
-    except Exception:
-        try:
-            client.delete_branch(owner, repo, branch)
-        except requests.RequestException:
-            pass
+    except requests.HTTPError as exc:
+        # Only clean up when the PR definitely was not created. A timeout or 5xx
+        # after create_pull_request may leave a PR open; deleting the branch
+        # would close it while the user still sees an error.
+        if exc.response is not None and 400 <= exc.response.status_code < 500:
+            try:
+                client.delete_branch(owner, repo, branch)
+            except requests.RequestException:
+                pass
         raise
 
     return pull["html_url"]

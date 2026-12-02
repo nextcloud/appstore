@@ -281,7 +281,7 @@ class AppSubmitView(APIView):
     )
     permission_classes = (IsAuthenticated,)
     throttle_classes = (PostThrottle,)
-    throttle_scope = "app_register"
+    throttle_scope = "app_certificate_request"
 
     def post(self, request):
         serializer = AppSubmitSerializer(data=request.data)

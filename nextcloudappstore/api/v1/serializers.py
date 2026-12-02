@@ -24,7 +24,11 @@ from nextcloudappstore.core.models import (
     Screenshot,
     Video,
 )
-from nextcloudappstore.core.validators import HttpsUrlValidator
+from nextcloudappstore.core.validators import (
+    APP_ID_MAX_LENGTH,
+    APP_ID_REGEX,
+    HttpsUrlValidator,
+)
 
 
 class PhpExtensionDependencySerializer(serializers.ModelSerializer):
@@ -256,7 +260,7 @@ class AppRegisterSerializer(serializers.Serializer):
 
 
 class AppSubmitSerializer(serializers.Serializer):
-    app_id = serializers.RegexField(regex=r"^[a-z_]+$", max_length=32)
+    app_id = serializers.RegexField(regex=rf"^{APP_ID_REGEX}$", max_length=APP_ID_MAX_LENGTH)
     repository = serializers.URLField()
     csr = serializers.CharField()
 

@@ -6,13 +6,14 @@
 import 'reflect-metadata';
 import * as x509 from '@peculiar/x509';
 
-const APP_ID_PATTERN = /^[a-z_]+$/;
+// Matches ``id`` in ``api/v1/release/info.xsd`` (max length enforced separately).
+const APP_ID_PATTERN = /^[a-z]+[a-z0-9_]*[a-z0-9]+$/;
 export const APP_ID_MAX_LENGTH = 32;
 
 export class InvalidAppIdError extends Error {
     constructor(appId: string) {
         super(
-            `Invalid app ID "${appId}": must contain only lowercase ASCII letters and underscores (max ${APP_ID_MAX_LENGTH})`,
+            `Invalid app ID "${appId}": must start with a lowercase letter, contain only lowercase letters, digits, and underscores, and not end with an underscore (max ${APP_ID_MAX_LENGTH})`,
         );
         this.name = 'InvalidAppIdError';
     }

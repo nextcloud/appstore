@@ -12,11 +12,15 @@ import {
 } from './generateAppCsr';
 
 describe('generateAppCsr', () => {
-    it('accepts lowercase app ids with underscores', () => {
+    it('accepts lowercase app ids with underscores and digits', () => {
         expect(isValidAppId('news')).toBe(true);
         expect(isValidAppId('twofactor_gateway')).toBe(true);
+        expect(isValidAppId('twofactor_u2f')).toBe(true);
         expect(isValidAppId('News')).toBe(false);
         expect(isValidAppId('news-app')).toBe(false);
+        expect(isValidAppId('news_')).toBe(false);
+        expect(isValidAppId('_news')).toBe(false);
+        expect(isValidAppId('a')).toBe(false);
         expect(isValidAppId('')).toBe(false);
         expect(isValidAppId('a'.repeat(32))).toBe(true);
         expect(isValidAppId('a'.repeat(33))).toBe(false);
