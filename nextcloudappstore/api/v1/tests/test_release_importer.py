@@ -104,7 +104,10 @@ class ImporterTest(TestCase):
         databases = release.databases.all()
 
         self.assertEqual(2, screenshots.count())
-        self.assertEqual("https://example.com/1-thumb.png", screenshots[0].small_thumbnail)
+        self.assertEqual(
+            f"{settings.USERCONTENT_PROXY_URL}/aHR0cHM6Ly9leGFtcGxlLmNvbS8xLXRodW1iLnBuZw==",
+            screenshots[0].small_thumbnail,
+        )
         self.assertEqual("", screenshots[1].small_thumbnail)
         self.assertEqual(2, videos.count())
         self.assertEqual("https://peertube.tv/videos/embed/dMWVlMwd9ecp5UVAOUhTDt", videos[0].url)

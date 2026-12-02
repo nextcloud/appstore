@@ -4,7 +4,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 """
 
 import json
-from base64 import urlsafe_b64encode
 from typing import Any  # type: ignore
 
 from django.conf import settings  # type: ignore
@@ -31,6 +30,7 @@ from nextcloudappstore.core.models import (
     ShellCommand,
     Video,
 )
+from nextcloudappstore.core.usercontent import usercontent_proxy_url
 from nextcloudappstore.core.versioning import to_raw_spec, to_spec
 
 
@@ -142,16 +142,12 @@ class StringAttributeImporter(ScalarImporter):
 
 class ScreenshotsImporter(ScalarImporter):
     def import_data(self, key: str, value: Any, obj: Any) -> None:
-        def get_proxy_url(url: str) -> str:
-            base64_url = urlsafe_b64encode(url.encode()).decode()
-            return f"{settings.USERCONTENT_PROXY_URL}/{base64_url}"
-
         def create_screenshot(img: dict[str, str]) -> Screenshot:
             return Screenshot.objects.create(
-                url=get_proxy_url(img["url"]),
+                url=usercontent_proxy_url(img["url"]),
                 app=obj,
                 ordering=img["ordering"],
-                small_thumbnail=none_to_empty_string(img["small_thumbnail"]),
+                small_thumbnail=usercontent_proxy_url(img["small_thumbnail"]),
             )
 
         shots = map(lambda val: create_screenshot(val["screenshot"]), value)
