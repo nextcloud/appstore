@@ -103,6 +103,22 @@ class AppSubmitTest(ApiTest):
         self.assertEqual(400, response.status_code)
         create_pr.assert_not_called()
 
+    @override_settings(GITHUB_API_TOKEN="test-token")
+    @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
+    def test_submit_rejects_invalid_app_id(self, create_pr):
+        for app_id in ("News", "news-app", "news_", "_news", "a"):
+            with self.subTest(app_id=app_id):
+                payload = {
+                    "app_id": app_id,
+                    "repository": "https://github.com/example/news",
+                    "csr": _make_csr(app_id),
+                }
+                self._login()
+                response = self.api_client.post(self.create_url, data=payload, format="json")
+                self.assertEqual(400, response.status_code)
+                create_pr.assert_not_called()
+
+    @override_settings(GITHUB_API_TOKEN=None)
     def test_submit_unconfigured_is_server_error(self):
         self._login()
         response = self.api_client.post(self.create_url, data=self._payload, format="json")

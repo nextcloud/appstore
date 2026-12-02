@@ -211,14 +211,21 @@ class CreateCertificateRequestPrTest(TestCase):
         )
         client.create_branch.assert_called_once()
         client.delete_branch.assert_not_called()
+        pr_body = client.create_pull_request.call_args.kwargs["body"]
+        self.assertIn("App repository: https://github.com/example/news", pr_body)
+        self.assertIn("## AI (if applicable)", pr_body)
+        self.assertIn("Nextcloud AI Contribution Policy", pr_body)
+        self.assertIn("Submitted via the Nextcloud App Store by alice", pr_body)
 
-    def test_deletes_branch_when_pr_fails(self):
+    def test_deletes_branch_when_pr_fails_with_4xx(self):
         client = MagicMock(spec=GitHubClient)
         client.get_repository.return_value = {"default_branch": "master"}
         client.get_ref_sha.return_value = "abc123"
         client.get_content_sha.return_value = None
         client.branch_exists.return_value = False
-        client.create_pull_request.side_effect = requests.HTTPError("boom")
+        response = requests.Response()
+        response.status_code = 422
+        client.create_pull_request.side_effect = requests.HTTPError(response=response)
 
         with self.assertRaises(requests.HTTPError):
             create_app_certificate_request_pr(
@@ -232,6 +239,50 @@ class CreateCertificateRequestPrTest(TestCase):
             )
 
         client.delete_branch.assert_called_once_with("nextcloud", "app-certificate-requests", "appstore-news")
+
+    def test_keeps_branch_when_pr_fails_with_timeout(self):
+        client = MagicMock(spec=GitHubClient)
+        client.get_repository.return_value = {"default_branch": "master"}
+        client.get_ref_sha.return_value = "abc123"
+        client.get_content_sha.return_value = None
+        client.branch_exists.return_value = False
+        client.create_pull_request.side_effect = requests.Timeout("timed out")
+
+        with self.assertRaises(requests.Timeout):
+            create_app_certificate_request_pr(
+                client,
+                "nextcloud/app-certificate-requests",
+                "news",
+                "-----BEGIN CERTIFICATE REQUEST-----\nX\n-----END CERTIFICATE REQUEST-----",
+                "https://github.com/example/news",
+                "alice",
+                "dco@nextcloud.com",
+            )
+
+        client.delete_branch.assert_not_called()
+
+    def test_keeps_branch_when_pr_fails_with_5xx(self):
+        client = MagicMock(spec=GitHubClient)
+        client.get_repository.return_value = {"default_branch": "master"}
+        client.get_ref_sha.return_value = "abc123"
+        client.get_content_sha.return_value = None
+        client.branch_exists.return_value = False
+        response = requests.Response()
+        response.status_code = 502
+        client.create_pull_request.side_effect = requests.HTTPError(response=response)
+
+        with self.assertRaises(requests.HTTPError):
+            create_app_certificate_request_pr(
+                client,
+                "nextcloud/app-certificate-requests",
+                "news",
+                "-----BEGIN CERTIFICATE REQUEST-----\nX\n-----END CERTIFICATE REQUEST-----",
+                "https://github.com/example/news",
+                "alice",
+                "dco@nextcloud.com",
+            )
+
+        client.delete_branch.assert_not_called()
 
     def test_rejects_existing_csr_or_crt(self):
         client = MagicMock(spec=GitHubClient)

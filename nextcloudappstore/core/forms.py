@@ -28,6 +28,7 @@ from nextcloudappstore.certificate.validator import (
 )
 from nextcloudappstore.core.facades import read_file_contents
 from nextcloudappstore.core.models import App, AppRating
+from nextcloudappstore.core.validators import APP_ID_MAX_LENGTH, APP_ID_REGEX
 
 RATING_CHOICES = ((0.0, _("Bad")), (0.5, _("OK")), (1.0, _("Good")))
 
@@ -52,17 +53,20 @@ class AppReleaseUploadForm(Form):
 class AppSubmitForm(Form):
     app_id = CharField(
         label=_("App ID"),
-        max_length=32,
+        max_length=APP_ID_MAX_LENGTH,
         widget=TextInput(
             attrs={
                 "required": "required",
-                "pattern": "[a-z_]{1,32}",
-                "maxlength": "32",
+                "pattern": APP_ID_REGEX,
+                "maxlength": str(APP_ID_MAX_LENGTH),
                 "autocomplete": "off",
                 "placeholder": _("e.g. news"),
             }
         ),
-        help_text=_("Must contain only lowercase ASCII letters and underscores (max 32 characters)."),
+        help_text=_(
+            "Must start with a lowercase letter, contain only lowercase letters, digits, and underscores, "
+            "and not end with an underscore (max 32 characters)."
+        ),
     )
     repository = URLField(
         label=_("Repository URL"),

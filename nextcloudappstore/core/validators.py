@@ -10,6 +10,11 @@ from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 from django.utils.translation import gettext_lazy as _  # type: ignore
 
+# Matches ``id`` in ``api/v1/release/info.xsd`` (max length 32 is enforced separately).
+APP_ID_REGEX = r"[a-z]+[a-z0-9_]*[a-z0-9]+"
+APP_ID_PATTERN = re.compile(rf"^{APP_ID_REGEX}$")
+APP_ID_MAX_LENGTH = 32
+
 
 class HttpsUrlValidator(URLValidator):
     message = _("Enter a valid HTTPS URL")

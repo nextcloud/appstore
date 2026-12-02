@@ -79,6 +79,8 @@ In order to get up a minimal production configuration you can extend the base pr
     # REST_FRAMEWORK['DEFAULT_THROTTLE_RATES']['app_upload'] = '100/day'
     # how many times a user is allowed to call the app register route per day
     # REST_FRAMEWORK['DEFAULT_THROTTLE_RATES']['app_register'] = '100/day'
+    # how many times a user is allowed to submit an app certificate request per day
+    # REST_FRAMEWORK['DEFAULT_THROTTLE_RATES']['app_certificate_request'] = '10/day'
 
     # Only set this parameter if you want to use a different tmp directory for app downloads
     # RELEASE_DOWNLOAD_ROOT = '/other/tmp'
