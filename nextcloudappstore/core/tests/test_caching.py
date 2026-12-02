@@ -26,16 +26,31 @@ from nextcloudappstore.core.models import App, AppRating, Category, NextcloudRel
 
 
 class CachingTest(TestCase):
-    def test_cache_nextcloud_release_etag_empty(self):
-        etag = nextcloud_release_etag(Request("https://"))
-        self.assertEqual("0-", etag)
-
-    def test_cache_nextcloud_release_etag(self):
+    def test_cache_nextcloud_release_etag_is_stable(self):
         NextcloudRelease.objects.create(version="12.0.2")
         NextcloudRelease.objects.create(version="12.0.1")
 
-        etag = nextcloud_release_etag(Request("https://"))
-        self.assertEqual("2-12.0.2", etag)
+        self.assertEqual(nextcloud_release_etag(Request("https://")), nextcloud_release_etag(Request("https://")))
+
+    def test_cache_nextcloud_release_etag_changes_with_new_release(self):
+        NextcloudRelease.objects.create(version="12.0.1")
+        before = nextcloud_release_etag(Request("https://"))
+        NextcloudRelease.objects.create(version="12.0.2")
+
+        self.assertNotEqual(before, nextcloud_release_etag(Request("https://")))
+
+    def test_cache_nextcloud_release_etag_changes_with_flags(self):
+        release = NextcloudRelease.objects.create(version="35.0.0")
+        before = nextcloud_release_etag(Request("https://"))
+
+        release.is_supported = True
+        release.save()
+        after_supported = nextcloud_release_etag(Request("https://"))
+        release.has_release = True
+        release.save()
+
+        self.assertNotEqual(before, after_supported)
+        self.assertNotEqual(after_supported, nextcloud_release_etag(Request("https://")))
 
     def test_categories_etag(self):
         category = Category.objects.create(pk="test")
