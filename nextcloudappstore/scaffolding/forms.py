@@ -24,6 +24,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _  # type: ignore
 
 from nextcloudappstore.core.models import App, Category, Screenshot
+from nextcloudappstore.core.usercontent import usercontent_proxy_url
 
 
 def get_categories():
@@ -154,8 +155,8 @@ class IntegrationScaffoldingForm(Form):
                     Screenshot.objects.filter(app=app).delete()
                     if self.data["screenshot"]:
                         screenshot = Screenshot.objects.create(
-                            url=self.cleaned_data["screenshot"],
-                            small_thumbnail=self.cleaned_data["screenshot_thumbnail"],
+                            url=usercontent_proxy_url(self.cleaned_data["screenshot"]),
+                            small_thumbnail=usercontent_proxy_url(self.cleaned_data["screenshot_thumbnail"]),
                             ordering=1,
                             app=app,
                         )
@@ -194,8 +195,8 @@ class IntegrationScaffoldingForm(Form):
             p.save()
             if self.data["screenshot"]:
                 screenshot = Screenshot.objects.create(
-                    url=self.cleaned_data["screenshot"],
-                    small_thumbnail=self.cleaned_data["screenshot_thumbnail"],
+                    url=usercontent_proxy_url(self.cleaned_data["screenshot"]),
+                    small_thumbnail=usercontent_proxy_url(self.cleaned_data["screenshot_thumbnail"]),
                     ordering=1,
                     app=p,
                 )
