@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.views.generic import FormView
 
 from nextcloudappstore.core.models import App, Screenshot
+from nextcloudappstore.core.usercontent import usercontent_source_url
 from nextcloudappstore.scaffolding.archive import build_archive
 from nextcloudappstore.scaffolding.forms import (
     AppScaffoldingForm,
@@ -71,8 +72,9 @@ class IntegrationScaffoldingView(LoginRequiredMixin, FormView):
             screenshots = Screenshot.objects.filter(app=app)
             if len(screenshots) == 1:
                 screenshot = screenshots[0]
-                init["screenshot"] = screenshot.url
-                init["screenshot_thumbnail"] = screenshot.small_thumbnail
+                # The form takes the URL as the developer entered it, so it gets the source back from the proxy URL.
+                init["screenshot"] = usercontent_source_url(screenshot.url)
+                init["screenshot_thumbnail"] = usercontent_source_url(screenshot.small_thumbnail)
             init["description"] = app.description
             init["name"] = app.name
             init["summary"] = app.summary
