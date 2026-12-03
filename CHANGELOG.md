@@ -6,6 +6,41 @@
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-03
+
+### Added
+
+- App owners can reply to rating comments. #1982
+- Admin page to apply a renewed certificate to an existing app. #1999
+- Management command to write apps.json as static files. #1976
+
+### Changed
+
+- Releases page reworked into a compact release list. #1964
+- apps.json lists and loads only the releases a server can pick. #1969 #1970
+- Small screenshot thumbnails are also served through the user content proxy. #2008
+- Update app_template scaffolding to support Nextcloud 35. #1991
+- Update Django to 5.x. #1860
+- Certificate revocation list updates. #1908 #1912 #1968 #1972 #1974 #1979
+- Multiple dependency updates. #1778 #1915 #1916 #1917 #1918 #1919 #1920 #1921
+  #1922 #1923 #1924 #1925 #1926 #1928 #1929 #1930 #1931 #1932 #1934 #1937 #1941
+  #1942 #1943 #1944 #1952 #1953 #1954 #1956 #1958 #1962 #1963 #1966 #1967 #1980
+  #1995 #1996 #2000 #2001 #2002 #2003 #2005
+- Documentation update. #1988
+
+### Fixed
+
+- Keep releases when an app certificate is renewed with the same key. #1989
+- Include release flags in the platforms.json ETag. #2007
+- App description ETag depends on the language. #1993
+- Take app data only from the newest stable release. #1994
+- Do not ship the template's git metadata in generated apps. #1992
+- Update Content Security Policy for images. #1939
+- Force line breaks on the releases page so no content is cut off. #1960
+- Show the screenshot URLs in the integration form as entered, so long URLs no longer block saving, approving or rejecting. #2009
+- Approving, rejecting or renaming an integration now acts on that integration instead of creating a new one. #2010
+- Add the missing migration for the django-parler 2.4 translation constraints. #2009
+
 ## [5.0.0] - 2026-09-17
 
 ### Added
