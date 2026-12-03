@@ -55,8 +55,11 @@ class IntegrationScaffoldingView(LoginRequiredMixin, FormView):
     success_url = "/"
     app_id = None
 
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        self.app_id = kwargs.get("pk")
+
     def get(self, request, *args, **kwargs):
-        self.app_id = self.kwargs.get("pk", None)
         if self.app_id is not None:
             app = App.objects.get(id=self.app_id)
             if not app.approved and not request.user.is_superuser:
