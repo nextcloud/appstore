@@ -82,6 +82,16 @@ In order to get up a minimal production configuration you can extend the base pr
     # how many times a user is allowed to submit an app certificate request per day
     # REST_FRAMEWORK['DEFAULT_THROTTLE_RATES']['app_certificate_request'] = '10/day'
 
+    # GitHub token used to sync Nextcloud releases and to open certificate request
+    # pull requests from the "Submit app for review" page. For the latter it needs
+    # Contents (read/write) and Pull requests (read/write) permissions on
+    # GITHUB_APP_CERTIFICATE_REPO. If unset, app submissions fail with an error.
+    # GITHUB_API_TOKEN = None
+    # repository that certificate requests are submitted to and certificates are loaded from
+    # GITHUB_APP_CERTIFICATE_REPO = 'nextcloud/app-certificate-requests'
+    # author, committer and Signed-off-by email of the certificate request commits
+    # GITHUB_DCO_EMAIL = 'dco@nextcloud.com'
+
     # Only set this parameter if you want to use a different tmp directory for app downloads
     # RELEASE_DOWNLOAD_ROOT = '/other/tmp'
 
