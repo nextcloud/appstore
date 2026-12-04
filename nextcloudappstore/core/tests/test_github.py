@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 import json
 from typing import Any
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import requests
 from django.test import TestCase
@@ -15,6 +15,7 @@ from nextcloudappstore.core.github import (
     AppCertificateExistsError,
     GitHubClient,
     create_app_certificate_request_pr,
+    fetch_app_certificate,
     get_download_counts,
     get_supported_releases,
     parse_github_release_url,
@@ -314,3 +315,39 @@ class CreateCertificateRequestPrTest(TestCase):
             "appstore-news-2",
             unique_certificate_request_branch(client, "nextcloud", "app-certificate-requests", "news"),
         )
+
+
+class FetchAppCertificateTest(TestCase):
+    @patch("nextcloudappstore.core.github.requests.get")
+    def test_returns_pem_certificate(self, get):
+        pem = "-----BEGIN CERTIFICATE-----\nABC\n-----END CERTIFICATE-----"
+        response = MagicMock()
+        response.status_code = 200
+        response.text = pem + "\n"
+        get.return_value = response
+
+        self.assertEqual(pem, fetch_app_certificate("nextcloud/app-certificate-requests", "news"))
+        get.assert_called_once_with(
+            "https://raw.githubusercontent.com/nextcloud/app-certificate-requests/HEAD/news/news.crt",
+            timeout=21,
+        )
+
+    @patch("nextcloudappstore.core.github.requests.get")
+    def test_returns_none_on_404(self, get):
+        response = MagicMock()
+        response.status_code = 404
+        get.return_value = response
+        self.assertIsNone(fetch_app_certificate("nextcloud/app-certificate-requests", "missing"))
+
+    @patch("nextcloudappstore.core.github.requests.get")
+    def test_returns_none_on_non_certificate_body(self, get):
+        response = MagicMock()
+        response.status_code = 200
+        response.text = "not a cert"
+        get.return_value = response
+        self.assertIsNone(fetch_app_certificate("nextcloud/app-certificate-requests", "news"))
+
+    @patch("nextcloudappstore.core.github.requests.get")
+    def test_returns_none_on_network_error(self, get):
+        get.side_effect = requests.RequestException("boom")
+        self.assertIsNone(fetch_app_certificate("nextcloud/app-certificate-requests", "news"))

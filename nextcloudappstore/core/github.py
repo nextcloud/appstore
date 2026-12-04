@@ -142,6 +142,33 @@ class AppCertificateExistsError(Exception):
     """Raised when the certificate-requests repo already has this app id."""
 
 
+def fetch_app_certificate(certificate_repo: str, app_id: str) -> str | None:
+    """
+    Fetch ``APP_ID/APP_ID.crt`` from the certificate-requests repo default branch.
+
+    Uses ``raw.githubusercontent.com`` with the ``HEAD`` ref so the default
+    branch does not need to be resolved first. Returns None if the file is
+    missing or is not a PEM certificate.
+    """
+    from nextcloudappstore.core.validators import APP_ID_MAX_LENGTH, APP_ID_PATTERN
+
+    if not APP_ID_PATTERN.fullmatch(app_id) or len(app_id) > APP_ID_MAX_LENGTH:
+        return None
+    owner, repo = certificate_repo.split("/", 1)
+    # HEAD resolves to the repository default branch.
+    url = f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/{app_id}/{app_id}.crt"
+    try:
+        response = requests.get(url, timeout=21)
+    except requests.RequestException:
+        return None
+    if response.status_code != 200:
+        return None
+    text = response.text.strip()
+    if not text.startswith("-----BEGIN CERTIFICATE-----"):
+        return None
+    return text
+
+
 def unique_certificate_request_branch(client: GitHubClient, owner: str, repo: str, app_id: str) -> str:
     """
     Return ``appstore-{app_id}``, or ``appstore-{app_id}-N`` if that name is taken.
