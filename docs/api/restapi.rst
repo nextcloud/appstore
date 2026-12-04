@@ -62,6 +62,8 @@ The following API routes are present:
 
 * :ref:`api-all-releases`
 
+* :ref:`api-submit-app`
+
 * :ref:`api-register-app`
 
 * :ref:`api-create-release`
@@ -708,6 +710,55 @@ version
     A semantic version without any build identifiers (e.g. 1.3.0 for stable releases, 1.2.1-alpha.1 for beta releases)
 
 
+
+.. _api-submit-app:
+
+Submit an App for Review
+~~~~~~~~~~~~~~~~~~~~~~~~
+Before you can register an app you need a signed certificate for its app id. This route submits your certificate signing request (CSR) for review by opening a pull request on the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ that adds **APP_ID/APP_ID.csr**:
+
+* **Url**: POST /api/v1/apps/submit
+
+* **Authentication**: Basic, Token
+
+* **Content-Type**: application/json
+
+* **Rate limit**: 10 requests per user per day by default
+
+* **Request body**:
+
+  * **app_id**: Your app's id. Must start with a lowercase letter, may only contain lowercase letters, digits and underscores, must not end with an underscore and can be at most 32 characters long
+  * **repository**: The URL of your app's source code repository
+  * **csr**: Your PEM encoded certificate signing request whose CN is equal to the app id, should be stored in **~/.nextcloud/certificates/APP_ID.csr**. See :ref:`app-submit` for how to create it
+
+  .. code-block:: json
+
+      {
+          "app_id": "news",
+          "repository": "https://github.com/nextcloud/news",
+          "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIEVjCCAj4CAQAwETEPMA0GA1UEAwwGbmV3cz...\n-----END CERTIFICATE REQUEST-----"
+      }
+
+* **Example CURL request**::
+
+    curl -X POST -u "user:password" https://apps.nextcloud.com/api/v1/apps/submit -H "Content-Type: application/json" -d '{"app_id": "news", "repository": "https://github.com/nextcloud/news", "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIEVjCCAj4CAQAwETEPMA0GA1UEAwwGbmV3cz...\n-----END CERTIFICATE REQUEST-----"}'
+
+* **Returns**: application/json
+
+  * **HTTP 201**: If the pull request was created. The response contains its URL, e.g.:
+
+    .. code-block:: json
+
+        {"pull_request_url": "https://github.com/nextcloud/app-certificate-requests/pull/123"}
+
+  * **HTTP 400**: If the app id or repository URL is invalid, the CSR can not be parsed or its CN does not match the app id, the app id is already registered on the App Store, or the certificate repository already contains a CSR or certificate for the app id
+  * **HTTP 401**: If the user is not authenticated
+  * **HTTP 429**: If the rate limit was exceeded
+  * **HTTP 500**: If the App Store is not configured to create pull requests or the pull request could not be created on GitHub
+
+Follow the returned pull request for the review. Once it is merged, the signed certificate is available as **APP_ID/APP_ID.crt** in the certificate repository and you can :ref:`register your app <api-register-app>`.
+
+.. note:: Only ever post the CSR. **DO NOT** post your private key which is stored in the **.key** file.
 
 .. _api-register-app:
 
