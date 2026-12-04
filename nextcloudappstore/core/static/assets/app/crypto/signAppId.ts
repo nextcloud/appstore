@@ -8,18 +8,12 @@ import {PrivateKey, PrivateKeyInfo, Version} from '@peculiar/asn1-pkcs8';
 import {rsaEncryption, RSAPrivateKey} from '@peculiar/asn1-rsa';
 import {AsnConvert} from '@peculiar/asn1-schema';
 import * as x509 from '@peculiar/x509';
+import {MissingAppIdError} from './MissingAppIdError';
 
 export class InvalidPrivateKeyError extends Error {
     constructor(message: string = 'Not a valid RSA private key PEM') {
         super(message);
         this.name = 'InvalidPrivateKeyError';
-    }
-}
-
-export class MissingAppIdError extends Error {
-    constructor() {
-        super('Could not determine app ID from the certificate');
-        this.name = 'MissingAppIdError';
     }
 }
 
