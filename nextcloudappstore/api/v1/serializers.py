@@ -24,7 +24,11 @@ from nextcloudappstore.core.models import (
     Screenshot,
     Video,
 )
-from nextcloudappstore.core.validators import HttpsUrlValidator
+from nextcloudappstore.core.validators import (
+    APP_ID_MAX_LENGTH,
+    APP_ID_REGEX,
+    HttpsUrlValidator,
+)
 
 
 class PhpExtensionDependencySerializer(serializers.ModelSerializer):
@@ -253,3 +257,26 @@ class AppRegisterSerializer(serializers.Serializer):
     certificate = serializers.CharField()
     signature = serializers.CharField()
     is_enterprise_only = serializers.BooleanField(required=False, default=False)
+
+
+class AppSubmitSerializer(serializers.Serializer):
+    app_id = serializers.RegexField(regex=rf"^{APP_ID_REGEX}$", max_length=APP_ID_MAX_LENGTH)
+    repository = serializers.URLField()
+    csr = serializers.CharField()
+
+    def validate(self, attrs):
+        from nextcloudappstore.certificate.validator import (
+            CertificateValidator,
+            InvalidCertificateException,
+        )
+
+        app_id = attrs["app_id"]
+        csr = attrs["csr"].strip()
+        attrs["csr"] = csr
+        try:
+            cn = CertificateValidator.get_csr_cn(csr)
+        except InvalidCertificateException:
+            raise serializers.ValidationError({"csr": "Not a certificate signing request."})
+        if cn != app_id:
+            raise serializers.ValidationError({"csr": "CSR common name does not match app ID."})
+        return attrs

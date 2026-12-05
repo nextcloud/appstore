@@ -127,6 +127,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "app_upload": "100/day",
         "app_register": "100/day",
+        "app_certificate_request": "10/day",
         "api_token_gen": "30/minute",
         "discover_upload": "10/minute",  # TO-DO: change to 2 before merge
     },
@@ -384,8 +385,13 @@ APP_SCAFFOLDING_PROFILES = {}
 APP_SCAFFOLDING_LOG = None
 
 # GitHub api configuration
+# GITHUB_API_TOKEN needs Contents (read/write) and Pull requests (read/write)
+# on GITHUB_APP_CERTIFICATE_REPO to open certificate-request PRs.
+# GITHUB_DCO_EMAIL is the author/committer email (and Signed-off-by) on those commits.
 GITHUB_API_BASE_URL = "https://api.github.com"
+GITHUB_DCO_EMAIL = "dco@nextcloud.com"
 GITHUB_API_TOKEN = None
+GITHUB_APP_CERTIFICATE_REPO = "nextcloud/app-certificate-requests"
 
 # Nextcloud Email
 NEXTCLOUD_FROM_EMAIL = "appstore@nextcloud.com"

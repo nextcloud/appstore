@@ -1,6 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n %}
-{% load static %}
+{% load i18n static css_class %}
 
 {# SPDX-FileCopyrightText: 2016 Nextcloud GmbH and Nextcloud contributors #}
 {# SPDX-License-Identifier: AGPL-3.0-or-later #}
@@ -16,16 +15,70 @@
     <div class="app-form">
         <h1>{% trans 'Register app' %}</h1>
         <hr>
-        <p>{% blocktrans %}For more information on how to obtain the certificate and create the signature, check out the <a href="http://nextcloudappstore.readthedocs.io/en/latest/developer.html" rel="noopener norefferer">app developer guide</a>.{% endblocktrans %}</p>
+        {% url 'app-submit' as submit_url %}
+        <p>{% blocktrans %}You first need to <a href="{{ submit_url }}">submit your app for review</a> before registering it here.{% endblocktrans %}</p>
+        <p>{% blocktrans %}For more information on how to obtain the certificate and create the signature, check out the <a href="https://nextcloudappstore.readthedocs.io/en/latest/developer.html" rel="noopener noreferrer">app developer guide</a>.{% endblocktrans %}</p>
         <p class="text-danger">{% trans 'This form can also be used to update existing certificates, however only the app owner is allowed to do so. Updating an app certificate with a different key will delete all of its already uploaded releases! A renewed certificate with the same key keeps them.' %}</p>
+        {% if certificate_load_error %}
+            <div class="alert alert-danger">
+                {% blocktrans with app_id=app_id %}Could not load the public certificate for "{{ app_id }}" from the certificate repository. Paste the contents of APP_ID.crt manually.{% endblocktrans %}
+            </div>
+        {% endif %}
         <form id="app-register-form" method="post" action="{% url 'api:v1:app-register' %}">
             <span data-l10n-id="msg-invalid-certificate" hidden>{% trans 'Not a public certificate' %}</span>
             <span data-l10n-id="msg-form-success" hidden>{% trans 'App registered.' %}</span>
+            <span data-l10n-id="msg-empty-certificate" hidden>{% trans 'Paste or load a public certificate first.' %}</span>
+            <span data-l10n-id="msg-empty-app-id" hidden>{% trans 'Could not determine the app ID from the certificate.' %}</span>
+            <span data-l10n-id="msg-invalid-private-key" hidden>{% trans 'Not a valid RSA private key or could not be parsed by your browser. Confirm it is the correct file or try locally.' %}</span>
+            <span data-l10n-id="msg-sign-failed" hidden>{% trans 'Could not generate the signature. Check that the private key matches the certificate.' %}</span>
+            <span data-l10n-id="msg-sign-success" hidden>{% trans 'Signature generated.' %}</span>
             <div><div class="alert alert-success global-success-msg" hidden></div></div>
             <div><div class="alert alert-danger global-error-msg" hidden></div></div>
 
             {% csrf_token %}
-            {% include 'form-fields.html' %}
+
+            <div class="form-group">
+                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.certificate.id_for_label }}">
+                    {{ form.certificate.label }}
+                    <span class="required-field material-symbols-outlined">asterisk</span>
+                </label>
+                {{ form.certificate|css_class:'form-control' }}
+                <div hidden>
+                    <p class="text-danger error-msg-certificate"></p>
+                </div>
+                <p class="help-block">{{ form.certificate.help_text|safe }}</p>
+            </div>
+
+            <div class="form-group">
+                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.signature.id_for_label }}">
+                    {{ form.signature.label }}
+                    <span class="required-field material-symbols-outlined">asterisk</span>
+                </label>
+                {{ form.signature|css_class:'form-control' }}
+                <div hidden>
+                    <p class="text-danger error-msg-signature"></p>
+                </div>
+                <p class="help-block">{{ form.signature.help_text }}</p>
+                <div id="sign-error" class="alert alert-danger" hidden></div>
+                <div id="sign-success" class="alert alert-success" hidden></div>
+                <div class="generate-key-actions">
+                    <button type="button" id="sign-with-key" class="btn btn-primary">
+                        {% trans 'Generate signature from private key in browser' %}
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label checkbox-group" for="{{ form.is_enterprise_only.id_for_label }}">
+                    {{ form.is_enterprise_only.label }}
+                    {{ form.is_enterprise_only }}
+                    <span class="checkmark"></span>
+                </label>
+                <div hidden>
+                    <p class="text-danger error-msg-is_enterprise_only"></p>
+                </div>
+                <p class="help-block">{{ form.is_enterprise_only.help_text }}</p>
+            </div>
 
             <input type="submit" id="submit" class="btn btn-primary btn-block"
                    value="{% trans 'Register' %}">
