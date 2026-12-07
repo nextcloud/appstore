@@ -117,6 +117,6 @@ In order to get up a minimal production configuration you can extend the base pr
 
     # If given a sub category will be created at this location
     # If not given a root category will be created
-    # You can get the category id here at the /categories.json route, e.g.
+    # You can get the category ID here at the /categories.json route, e.g.
     # https://help.nextcloud.com/categories.json
     # DISCOURSE_PARENT_CATEGORY_ID = 26

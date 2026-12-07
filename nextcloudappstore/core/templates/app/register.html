@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n static css_class %}
+{% load i18n static %}
 
 {# SPDX-FileCopyrightText: 2016 Nextcloud GmbH and Nextcloud contributors #}
 {# SPDX-License-Identifier: AGPL-3.0-or-later #}
@@ -35,50 +35,7 @@
             <div><div class="alert alert-success global-success-msg" hidden></div></div>
             <div><div class="alert alert-danger global-error-msg" hidden></div></div>
 
-            {% csrf_token %}
-
-            <div class="form-group">
-                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.certificate.id_for_label }}">
-                    {{ form.certificate.label }}
-                    <span class="required-field material-symbols-outlined">asterisk</span>
-                </label>
-                {{ form.certificate|css_class:'form-control' }}
-                <div hidden>
-                    <p class="text-danger error-msg-certificate"></p>
-                </div>
-                <p class="help-block">{{ form.certificate.help_text|safe }}</p>
-            </div>
-
-            <div class="form-group">
-                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.signature.id_for_label }}">
-                    {{ form.signature.label }}
-                    <span class="required-field material-symbols-outlined">asterisk</span>
-                </label>
-                {{ form.signature|css_class:'form-control' }}
-                <div hidden>
-                    <p class="text-danger error-msg-signature"></p>
-                </div>
-                <p class="help-block">{{ form.signature.help_text }}</p>
-                <div id="sign-error" class="alert alert-danger" hidden></div>
-                <div id="sign-success" class="alert alert-success" hidden></div>
-                <div class="generate-key-actions">
-                    <button type="button" id="sign-with-key" class="btn btn-primary">
-                        {% trans 'Generate signature from private key in browser' %}
-                    </button>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label class="control-label checkbox-group" for="{{ form.is_enterprise_only.id_for_label }}">
-                    {{ form.is_enterprise_only.label }}
-                    {{ form.is_enterprise_only }}
-                    <span class="checkmark"></span>
-                </label>
-                <div hidden>
-                    <p class="text-danger error-msg-is_enterprise_only"></p>
-                </div>
-                <p class="help-block">{{ form.is_enterprise_only.help_text }}</p>
-            </div>
+            {% include 'form-fields.html' with addon_field='signature' addon_template='app/partials/sign-button.html' %}
 
             <input type="submit" id="submit" class="btn btn-primary btn-block"
                    value="{% trans 'Register' %}">

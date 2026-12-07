@@ -69,7 +69,9 @@ ready.then(() => {
             downloadPem(`${appId}.key`, result.privateKeyPem);
             csrInput.value = result.csrPem;
             csrInput.dispatchEvent(new Event('change', {bubbles: true}));
-            showSuccess(translator.get('msg-generate-success'));
+            showSuccess(
+                translator.get('msg-generate-success').replace('{app_id}', appId),
+            );
         } catch (e) {
             if (e instanceof InvalidAppIdError) {
                 showError(translator.get('msg-invalid-app-id'));

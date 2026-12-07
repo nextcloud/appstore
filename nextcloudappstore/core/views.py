@@ -45,7 +45,7 @@ from nextcloudappstore.core.models import (
     Podcast,
 )
 from nextcloudappstore.core.serializers import AppRatingSerializer
-from nextcloudappstore.core.validators import APP_ID_MAX_LENGTH, APP_ID_PATTERN
+from nextcloudappstore.core.validators import is_valid_app_id
 from nextcloudappstore.core.versioning import pad_min_version
 
 REPLY_MAX_LENGTH = 2000
@@ -372,7 +372,7 @@ class AppRegisterView(LoginRequiredMixin, TemplateView):
         app_id = self.request.GET.get("app_id", "").strip()
         initial: dict = {}
         certificate_load_error = False
-        if app_id and APP_ID_PATTERN.fullmatch(app_id) and len(app_id) <= APP_ID_MAX_LENGTH:
+        if is_valid_app_id(app_id):
             context["app_id"] = app_id
             certificate = fetch_app_certificate(settings.GITHUB_APP_CERTIFICATE_REPO, app_id)
             if certificate:

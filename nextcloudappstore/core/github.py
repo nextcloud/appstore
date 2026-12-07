@@ -14,6 +14,7 @@ import requests
 from semantic_version import Version
 
 from nextcloudappstore.core.models import NextcloudRelease
+from nextcloudappstore.core.validators import is_valid_app_id
 
 _GITHUB_RELEASE_URL_RE = re.compile(r"^https?://github\.com/([^/]+)/([^/]+)/releases/download/([^/]+)/(.+)$")
 
@@ -150,9 +151,7 @@ def fetch_app_certificate(certificate_repo: str, app_id: str) -> str | None:
     branch does not need to be resolved first. Returns None if the file is
     missing or is not a PEM certificate.
     """
-    from nextcloudappstore.core.validators import APP_ID_MAX_LENGTH, APP_ID_PATTERN
-
-    if not APP_ID_PATTERN.fullmatch(app_id) or len(app_id) > APP_ID_MAX_LENGTH:
+    if not is_valid_app_id(app_id):
         return None
     owner, repo = certificate_repo.split("/", 1)
     # HEAD resolves to the repository default branch.

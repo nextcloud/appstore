@@ -62,6 +62,10 @@
                 <p class="help-block">{{ field.help_text }}</p>
             {% endif %}
         {% endif %}
+
+        {% if addon_field and field.name == addon_field %}
+            {% include addon_template %}
+        {% endif %}
     </div>
 {% endfor %}
 {% if redirect_field_value %}

@@ -1,0 +1,8 @@
+{% load i18n %}
+{# SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors #}
+{# SPDX-License-Identifier: AGPL-3.0-or-later #}
+<div id="sign-error" class="alert alert-danger" hidden></div>
+<div id="sign-success" class="alert alert-success" hidden></div>
+<button type="button" id="sign-with-key" class="btn btn-primary btn-block">
+    {% trans 'Generate signature from private key in browser' %}
+</button>

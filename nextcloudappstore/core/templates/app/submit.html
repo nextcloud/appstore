@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n static css_class %}
+{% load i18n static %}
 
 {# SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors #}
 {# SPDX-License-Identifier: AGPL-3.0-or-later #}
@@ -26,54 +26,11 @@
             <span data-l10n-id="msg-invalid-app-id" hidden>{% trans 'App ID must start with a lowercase letter, contain only lowercase letters, digits, and underscores, and not end with an underscore.' %}</span>
             <span data-l10n-id="msg-app-id-too-long" hidden>{% trans 'App ID must be at most 32 characters.' %}</span>
             <span data-l10n-id="msg-generate-failed" hidden>{% trans 'Could not generate key and CSR. Try again or use openssl.' %}</span>
-            <span data-l10n-id="msg-generate-success" hidden>{% trans 'Private key downloaded as APP_ID.key. CSR filled in above. Keep the key file secret.' %}</span>
+            <span data-l10n-id="msg-generate-success" hidden>{% trans 'Private key downloaded as {app_id}.key. CSR filled in above. Keep the key file secret.' %}</span>
             <div><div class="alert alert-success global-success-msg" hidden></div></div>
             <div><div class="alert alert-danger global-error-msg" hidden></div></div>
 
-            {% csrf_token %}
-
-            <div class="form-group">
-                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.app_id.id_for_label }}">
-                    {{ form.app_id.label }}
-                    <span class="required-field material-symbols-outlined">asterisk</span>
-                </label>
-                {{ form.app_id|css_class:'form-control' }}
-                <div hidden>
-                    <p class="text-danger error-msg-app_id"></p>
-                </div>
-                <p class="help-block">{{ form.app_id.help_text }}</p>
-            </div>
-
-            <div class="form-group">
-                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.repository.id_for_label }}">
-                    {{ form.repository.label }}
-                    <span class="required-field material-symbols-outlined">asterisk</span>
-                </label>
-                {{ form.repository|css_class:'form-control' }}
-                <div hidden>
-                    <p class="text-danger error-msg-repository"></p>
-                </div>
-                <p class="help-block">{{ form.repository.help_text }}</p>
-            </div>
-
-            <div class="form-group">
-                <label title="{% trans 'required field' %}" class="control-label" for="{{ form.csr.id_for_label }}">
-                    {{ form.csr.label }}
-                    <span class="required-field material-symbols-outlined">asterisk</span>
-                </label>
-                {{ form.csr|css_class:'form-control' }}
-                <div hidden>
-                    <p class="text-danger error-msg-csr"></p>
-                </div>
-                <p class="help-block">{{ form.csr.help_text }}</p>
-                <div id="generate-error" class="alert alert-danger" hidden></div>
-                <div id="generate-success" class="alert alert-success" hidden></div>
-                <div class="generate-key-actions">
-                    <button type="button" id="generate-key-cert" class="btn btn-primary">
-                        {% trans 'Generate key and CSR' %}
-                    </button>
-                </div>
-            </div>
+            {% include 'form-fields.html' with addon_field='csr' addon_template='app/partials/generate-csr-button.html' %}
 
             <input type="submit" id="submit" class="btn btn-primary btn-block"
                    value="{% trans 'Submit for review' %}">

@@ -16,6 +16,10 @@ APP_ID_PATTERN = re.compile(rf"^{APP_ID_REGEX}$")
 APP_ID_MAX_LENGTH = 32
 
 
+def is_valid_app_id(app_id: str) -> bool:
+    return len(app_id) <= APP_ID_MAX_LENGTH and APP_ID_PATTERN.fullmatch(app_id) is not None
+
+
 class HttpsUrlValidator(URLValidator):
     message = _("Enter a valid HTTPS URL")
 
