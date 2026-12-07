@@ -7,7 +7,6 @@ import fcntl
 import gzip
 import json
 import os
-import tempfile
 import time
 import zlib
 from contextlib import ExitStack, contextmanager
@@ -22,6 +21,7 @@ from nextcloudappstore.api.v1.views import (
     apps_json_snapshot,
     selectable_release_ids,
 )
+from nextcloudappstore.core.files import directory_of, replace_file, temporary_prefix
 
 # Each list keeps file times of its own parity. A web server that derives the ETag from file time and size then never
 # gives both lists the same ETag, so a server whose key becomes valid or invalid gets the other list, not a 304.
@@ -60,16 +60,16 @@ class Command(BaseCommand):
         for path in paths.values():
             if os.path.isdir(path):
                 raise CommandError(f"{path} is a directory")
-            if not os.path.isdir(_directory(path)):
+            if not os.path.isdir(directory_of(path)):
                 raise CommandError(f"The directory for {path} does not exist")
 
         self.verbosity = options["verbosity"]
         targets = {os.path.realpath(file) for file in files}
         with ExitStack() as locks:
-            for directory in sorted({os.path.realpath(_directory(path)) for path in paths.values()}):
+            for directory in sorted({os.path.realpath(directory_of(path)) for path in paths.values()}):
                 locks.enter_context(_lock(directory))
             for path in paths.values():
-                directory, prefix = _directory(path), _temporary_prefix(path)
+                directory, prefix = directory_of(path), temporary_prefix(path)
                 for name in os.listdir(directory):
                     leftover = os.path.join(directory, name)
                     if name.startswith(prefix) and os.path.realpath(leftover) not in targets:
@@ -107,18 +107,10 @@ class Command(BaseCommand):
                 # Later than the files it replaces, also if the clock went back, so the ETag is always new.
                 new_mtime = max(new_mtime, previous + 1 + (parity - previous - 1) % 2)
         compressed = gzip.compress(body, compresslevel=9, mtime=new_mtime)
-        _replace(path + ".gz", compressed, new_mtime)
-        _replace(path, body, new_mtime)
+        replace_file(path + ".gz", compressed, new_mtime)
+        replace_file(path, body, new_mtime)
         if self.verbosity:
             self.stdout.write(f"{listed}, {len(body)} bytes, {len(compressed)} gzipped, written to {path}")
-
-
-def _directory(path):
-    return os.path.dirname(os.path.abspath(path))
-
-
-def _temporary_prefix(path):
-    return f".{os.path.basename(path)}."
 
 
 @contextmanager
@@ -190,19 +182,3 @@ def _previous_apps(path):
     except (FileNotFoundError, ValueError, TypeError, KeyError):
         pass
     return None
-
-
-def _replace(path, content, mtime):
-    """Replaces the file in one step, so a reader gets either the old or the new file, never a part of one."""
-    file = tempfile.NamedTemporaryFile(dir=_directory(path), prefix=_temporary_prefix(path), delete=False)
-    try:
-        with file:
-            file.write(content)
-            file.flush()
-            os.fsync(file.fileno())
-        os.chmod(file.name, 0o644)
-        os.utime(file.name, (mtime, mtime))
-        os.replace(file.name, path)
-    except BaseException:
-        os.unlink(file.name)
-        raise

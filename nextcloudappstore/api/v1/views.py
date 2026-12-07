@@ -13,7 +13,7 @@ import requests
 from django.conf import settings
 from django.db import connection, transaction
 from django.db.models import Count, Prefetch, Q, QuerySet
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.utils.decorators import method_decorator
 from django.utils.functional import cached_property
 from django.views.decorators.gzip import gzip_page
@@ -46,7 +46,11 @@ from nextcloudappstore.api.v1.serializers import (
     NextcloudReleaseSerializer,
 )
 from nextcloudappstore.certificate.validator import CertificateValidator
-from nextcloudappstore.core.enterprise import enterprise_enabled, filter_enterprise
+from nextcloudappstore.core.enterprise import (
+    enterprise_enabled,
+    filter_enterprise,
+    has_synced_subscription_key,
+)
 from nextcloudappstore.core.facades import read_file_contents
 from nextcloudappstore.core.github import GitHubClient, get_download_counts
 from nextcloudappstore.core.models import (
@@ -218,6 +222,18 @@ class AppApiAppsView(EnterpriseFilterMixin, ListAPIView):
         .filter(num_releases__gt=0)
     )
     serializer_class = AppApiAppSerializer
+
+
+def subscription_key_check(request):
+    """Answers the web server's auth_request: 204 if the subscription key in the request has a running subscription,
+    403 otherwise. Looks the key up in the synced file and does not use the database."""
+    key = request.headers.get("X-NC-Subscription-Key", "")
+    if settings.ENABLE_ENTERPRISE_ONLY_APPS and key and has_synced_subscription_key(key):
+        return HttpResponse(status=204)
+    response = HttpResponse(status=403)
+    # A refused key is a normal answer here, so Django does not log it as a warning.
+    response._has_been_logged = True
+    return response
 
 
 class PlatformAppsView(GenericAPIView):

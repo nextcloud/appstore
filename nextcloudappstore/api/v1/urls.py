@@ -20,6 +20,7 @@ from nextcloudappstore.api.v1.views import (
     PlatformAppsView,
     RegenerateAuthToken,
     SessionObtainAuthToken,
+    subscription_key_check,
 )
 from nextcloudappstore.core.caching import (
     app_ratings_etag,
@@ -45,6 +46,7 @@ urlpatterns = [
     ),
     re_path(r"^apps\.json$", condition(apps_all_etag, apps_all_last_modified)(AppsView.as_view()), name="apps"),
     re_path(r"^appapi_apps\.json$", etag(apps_all_etag)(AppApiAppsView.as_view()), name="appapi_apps"),
+    re_path(r"^internal/subscription-key-check$", subscription_key_check, name="subscription-key-check"),
     re_path(r"^apps/releases/?$", AppReleaseView.as_view(), name="app-release-create"),
     re_path(r"^apps/?$", AppRegisterView.as_view(), name="app-register"),
     re_path(r"^apps/(?P<pk>[a-z0-9_]+)/downloads/?$", AppDownloadStatsView.as_view(), name="app-download-stats"),

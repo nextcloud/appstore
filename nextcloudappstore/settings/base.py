@@ -398,6 +398,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 ENABLE_ENTERPRISE_ONLY_APPS = False
 ENTERPRISE_KEY_VALIDATION_ENDPOINT = ""
 ENTERPRISE_KEY_VALIDATION_API_KEY = ""
+# Where syncsubscriptionkeys fetches the digests of all valid subscription keys, and the file it writes them to.
+ENTERPRISE_SUBSCRIPTION_KEYS_ENDPOINT = ""
+ENTERPRISE_SUBSCRIPTION_KEYS_FILE = ""
 
 # Do not fill in these values here, use the "development.py" or "production.py" files.
 ODOO_URL = ""
