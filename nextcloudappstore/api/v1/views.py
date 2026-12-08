@@ -382,7 +382,8 @@ class AppReleaseView(DestroyAPIView):
 
             importer = container.resolve(AppImporter)
             importer.import_data("app", info["app"], None)
-        return Response(status=status)
+        data = {"app_id": app_id, "version": version, "nightly": is_nightly, "replaced": status == 200}
+        return Response(data, status=status)
 
     def _check_permission(self, request, app_id, version, is_nightly):
         try:
