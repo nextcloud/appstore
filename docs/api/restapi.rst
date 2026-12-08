@@ -62,6 +62,8 @@ The following API routes are present:
 
 * :ref:`api-all-releases`
 
+* :ref:`api-submit-app`
+
 * :ref:`api-register-app`
 
 * :ref:`api-create-release`
@@ -488,7 +490,7 @@ version
 
 Get All Apps and Releases
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-This route will return all releases to display inside Nextcloud's apps admin area. Apps are sorted by id.
+This route will return all releases to display inside Nextcloud's apps admin area. Apps are sorted by ID.
 
 .. note:: For each app, a release is left out when another release has the same **rawPlatformVersionSpec**, **rawPhpVersionSpec** and **isNightly**, is a pre-release (a version containing **-**) exactly when it is, and has a higher version. Nextcloud filters releases on those values and installs the highest version left, so such a release can never be picked. Releases that share those values are all kept if one of their versions ends in a character other than a letter or digit. A stable release is listed before a nightly release with the same version, so a server that accepts nightlies installs the stable one. :ref:`api-all-compatible-releases` still returns every compatible release.
 
@@ -709,11 +711,60 @@ version
 
 
 
+.. _api-submit-app:
+
+Submit an App for Review
+~~~~~~~~~~~~~~~~~~~~~~~~
+Before you can register an app you need a signed certificate for its app ID. This route submits your certificate signing request (CSR) for review by opening a pull request on the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ that adds **APP_ID/APP_ID.csr**:
+
+* **Url**: POST /api/v1/apps/submit
+
+* **Authentication**: Basic, Token
+
+* **Content-Type**: application/json
+
+* **Rate limit**: 10 requests per user per day by default
+
+* **Request body**:
+
+  * **app_id**: Your app's ID. Must start with a lowercase letter, may only contain lowercase letters, digits and underscores, must not end with an underscore and can be at most 32 characters long
+  * **repository**: The URL of your app's source code repository
+  * **csr**: Your PEM encoded certificate signing request whose CN is equal to the app ID, should be stored in **~/.nextcloud/certificates/APP_ID.csr**. See :ref:`app-submit` for how to create it
+
+  .. code-block:: json
+
+      {
+          "app_id": "news",
+          "repository": "https://github.com/nextcloud/news",
+          "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIEVjCCAj4CAQAwETEPMA0GA1UEAwwGbmV3cz...\n-----END CERTIFICATE REQUEST-----"
+      }
+
+* **Example CURL request**::
+
+    curl -X POST -u "user:password" https://apps.nextcloud.com/api/v1/apps/submit -H "Content-Type: application/json" -d '{"app_id": "news", "repository": "https://github.com/nextcloud/news", "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIEVjCCAj4CAQAwETEPMA0GA1UEAwwGbmV3cz...\n-----END CERTIFICATE REQUEST-----"}'
+
+* **Returns**: application/json
+
+  * **HTTP 201**: If the pull request was created. The response contains its URL, e.g.:
+
+    .. code-block:: json
+
+        {"pull_request_url": "https://github.com/nextcloud/app-certificate-requests/pull/123"}
+
+  * **HTTP 400**: If the app ID or repository URL is invalid, the CSR can not be parsed or its CN does not match the app ID, the app ID is already registered on the App Store, or the certificate repository already contains a CSR or certificate for the app ID
+  * **HTTP 401**: If the user is not authenticated
+  * **HTTP 429**: If the rate limit was exceeded
+  * **HTTP 500**: If the App Store is not configured to create pull requests or the pull request could not be created on GitHub
+
+Follow the returned pull request for the review. Once it is merged, the signed certificate is available as **APP_ID/APP_ID.crt** in the certificate repository and you can :ref:`register your app <api-register-app>`.
+
+.. note:: Only ever post the CSR. **DO NOT** post your private key which is stored in the **.key** file.
+
 .. _api-register-app:
 
 Register a New App
 ~~~~~~~~~~~~~~~~~~
-Before you can upload release you first need to register its app id. To do that use:
+Before you can upload release you first need to register its app ID. To do that use:
 
 * **Url**: POST /api/v1/apps
 
@@ -723,8 +774,8 @@ Before you can upload release you first need to register its app id. To do that 
 
 * **Request body**:
 
-  * **certificate**: Your public certificate whose CN is equal to the app id, should be stored in **~/.nextcloud/certificates/APP_ID.cert** where **APP_ID** is your app's id
-  * **signature**: A SHA512 signature over the app id using the app's certificate, can be created using::
+  * **certificate**: Your public certificate whose CN is equal to the app ID, should be stored in **~/.nextcloud/certificates/APP_ID.cert** where **APP_ID** is your app's ID
+  * **signature**: A SHA512 signature over the app ID using the app's certificate, can be created using::
 
         echo -n "APP_ID" | openssl dgst -sha512 -sign ~/.nextcloud/certificates/APP_ID.key | openssl base64
 
@@ -747,7 +798,7 @@ Before you can upload release you first need to register its app id. To do that 
 
   * **HTTP 201**: If the app was not previously present and was registered successfully
   * **HTTP 204**: If the app has been updated (either owner or certificate change)
-  * **HTTP 400**: If the app id contains invalid characters, the signature could not be validated or if the posted app certificate has been revoked
+  * **HTTP 400**: If the app ID contains invalid characters, the signature could not be validated or if the posted app certificate has been revoked
   * **HTTP 401**: If the user is not authenticated
   * **HTTP 403**: If the user is not authorized to update the app signature (only owners are allowed to do so)
 
@@ -757,7 +808,7 @@ Find out more how to generate and request the certificate signature by following
 
 .. note:: **DO NOT** post your private key which is stored in the **.key** file. The private certificate needs to be stored securely. If you are unsure whether a file is a private certificate or the public one: your private certificate's content starts with **-----BEGIN PRIVATE KEY-----**, whereas your public certificate's content starts with **-----BEGIN CERTIFICATE-----**
 
-.. note:: Keep in mind that we verify that the posted certificate and the signature are valid: the certificate needs to be signed by us and your app id signature must stem from the same certificate and match the expected result.
+.. note:: Keep in mind that we verify that the posted certificate and the signature are valid: the certificate needs to be signed by us and your app ID signature must stem from the same certificate and match the expected result.
 
 .. _api-create-release:
 
@@ -801,7 +852,7 @@ The following request will create a new app release or update an existing releas
   * **HTTP 401**: If the user is not authenticated
   * **HTTP 403**: If the user is not authorized to create or update the app release
 
-If there is no app with the given app id yet it will fail: you need to :ref:`register your app id first <api-register-app>`. Then the **info.xml** file which lies in the compressed archive's folder **app-id/appinfo/info.xml** is being parsed and validated. Afterwards the provided signature will be validated using the app's certificate and the downloaded archive's SHA512 checksum. The validated result is then saved in the database. Both owners and co-maintainers are allowed to upload new releases.
+If there is no app with the given app ID yet it will fail: you need to :ref:`register your app ID first <api-register-app>`. Then the **info.xml** file which lies in the compressed archive's folder **app-id/appinfo/info.xml** is being parsed and validated. Afterwards the provided signature will be validated using the app's certificate and the downloaded archive's SHA512 checksum. The validated result is then saved in the database. Both owners and co-maintainers are allowed to upload new releases.
 
 If the app release version is the latest version, everything is updated. If it's not the latest release, only release relevant details are updated. This **excludes** the following info.xml elements:
 
@@ -829,7 +880,7 @@ Only app owners or co-maintainers are allowed to delete an app release. The owne
 
 * **Url parameters**:
 
- * **app-id**: app id, lower case ASCII characters and underscores are allowed
+ * **app-id**: app ID, lower case ASCII characters and underscores are allowed
  * **app-version**: app version, semantic version without any build identifiers
 
 * **Authentication**: Basic, Token
@@ -858,7 +909,7 @@ Only app owners or co-maintainers are allowed to delete a nightly app release. T
 
 * **Url parameters**:
 
- * **app-id**: app id, lower case ASCII characters and underscores are allowed
+ * **app-id**: app ID, lower case ASCII characters and underscores are allowed
  * **app-version**: app version, semantic version without any build identifiers
 
 * **Authentication**: Basic, Token
@@ -889,7 +940,7 @@ Deleting an app will also delete all releases which are associated with it.
 
 * **Url parameters**:
 
- * **app-id**: app id, lower case ASCII characters and underscores are allowed
+ * **app-id**: app ID, lower case ASCII characters and underscores are allowed
 
 * **Authentication**: Basic, Token
 
