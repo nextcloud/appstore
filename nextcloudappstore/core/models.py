@@ -47,6 +47,7 @@ from nextcloudappstore.core.rating import compute_rating
 from nextcloudappstore.core.versioning import (
     AppSemVer,
     group_by_main_version,
+    is_max_version_above_latest,
     pad_max_inc_version,
     pad_min_version,
 )
@@ -614,6 +615,16 @@ class AppRelease(TranslatableModel):
             return True
 
         return bool(Version(self.version).prerelease)
+
+    @property
+    def is_untested_max_version(self) -> bool:
+        """Returns True if max-version exceeds the latest released Nextcloud version."""
+        released = list(NextcloudRelease.objects.filter(has_release=True).values_list("version", flat=True))
+        if not released:
+            return False
+
+        latest_version = max(released, key=lambda v: Version(pad_min_version(v)))
+        return is_max_version_above_latest(self.platform_version_spec, latest_version)
 
 
 class AppApiReleaseDeployMethod(Model):

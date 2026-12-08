@@ -13,6 +13,7 @@ from django.test import TestCase
 from nextcloudappstore.core.versioning import (
     AppSemVer,
     group_by_main_version,
+    is_max_version_above_latest,
     pad_max_inc_version,
     pad_max_version,
     pad_min_version,
@@ -123,3 +124,11 @@ class VersioningTest(TestCase):
         ):
             with self.subTest(version1=version1, version2=version2):
                 self.assertEqual(expected, php_version_compare(version1, version2))
+
+    def test_is_max_version_above_latest(self):
+        self.assertTrue(is_max_version_above_latest(">=28.0.0,<100.0.0", "30.0.0"))
+        self.assertTrue(is_max_version_above_latest(">=28.0.0,<32.0.0", "30.0.0"))
+        self.assertFalse(is_max_version_above_latest(">=28.0.0,<31.0.0", "30.0.0"))
+        self.assertFalse(is_max_version_above_latest(">=28.0.0", "30.0.0"))
+        self.assertFalse(is_max_version_above_latest("", "30.0.0"))
+        self.assertFalse(is_max_version_above_latest("invalid-spec", "30.0.0"))
