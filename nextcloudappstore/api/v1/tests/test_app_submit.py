@@ -5,10 +5,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 from unittest.mock import patch
 
+from allauth.account.models import EmailAddress
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
+from django.core.cache import cache
 from django.test import override_settings
 from django.urls import reverse
 
@@ -32,6 +34,8 @@ class AppSubmitTest(ApiTest):
 
     def setUp(self):
         super().setUp()
+        cache.clear()
+        EmailAddress.objects.create(user=self.user, email=self.user.email, primary=True, verified=True)
         self._csr = _make_csr("news")
         self._payload = {
             "app_id": "news",
@@ -42,7 +46,6 @@ class AppSubmitTest(ApiTest):
     @override_settings(
         GITHUB_API_TOKEN="test-token",
         GITHUB_APP_CERTIFICATE_REPO="nextcloud/app-certificate-requests",
-        GITHUB_DCO_EMAIL="dco@nextcloud.com",
     )
     @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
     def test_submit_creates_pr(self, create_pr):
@@ -61,7 +64,7 @@ class AppSubmitTest(ApiTest):
         self.assertEqual(self._csr.strip(), args.args[3])
         self.assertEqual("https://github.com/example/news", args.args[4])
         self.assertEqual("test", args.args[5])
-        self.assertEqual("dco@nextcloud.com", args.args[6])
+        self.assertEqual("test@test.com", args.args[6])
 
     @override_settings(GITHUB_API_TOKEN="test-token")
     @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
@@ -70,6 +73,36 @@ class AppSubmitTest(ApiTest):
         self._login()
         response = self.api_client.post(self.create_url, data=self._payload, format="json")
         self.assertEqual(400, response.status_code)
+
+    @override_settings(GITHUB_API_TOKEN="test-token")
+    @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
+    def test_submit_rejects_user_without_email(self, create_pr):
+        self.user.email = ""
+        self.user.save()
+        self._login()
+        response = self.api_client.post(self.create_url, data=self._payload, format="json")
+        self.assertEqual(400, response.status_code)
+        create_pr.assert_not_called()
+
+    @override_settings(GITHUB_API_TOKEN="test-token")
+    @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
+    def test_submit_rejects_unverified_email(self, create_pr):
+        EmailAddress.objects.filter(user=self.user).update(verified=False)
+        self._login()
+        response = self.api_client.post(self.create_url, data=self._payload, format="json")
+        self.assertEqual(400, response.status_code)
+        create_pr.assert_not_called()
+
+    @override_settings(GITHUB_API_TOKEN="test-token")
+    @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
+    def test_submit_rejects_changed_unconfirmed_email(self, create_pr):
+        EmailAddress.objects.create(user=self.user, email="new@test.com", primary=False, verified=False)
+        self.user.email = "new@test.com"
+        self.user.save()
+        self._login()
+        response = self.api_client.post(self.create_url, data=self._payload, format="json")
+        self.assertEqual(400, response.status_code)
+        create_pr.assert_not_called()
 
     @override_settings(GITHUB_API_TOKEN="test-token")
     @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")

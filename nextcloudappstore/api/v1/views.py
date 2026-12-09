@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from functools import cmp_to_key
 
 import requests
+from allauth.account.utils import has_verified_email
 from django.conf import settings
 from django.db import connection, transaction
 from django.db.models import Count, Prefetch, Q, QuerySet
@@ -295,6 +296,9 @@ class AppSubmitView(APIView):
 
         repository = serializer.validated_data["repository"]
         csr = serializer.validated_data["csr"]
+        dco_email = request.user.email
+        if not dco_email or not has_verified_email(request.user, dco_email):
+            raise ValidationError("Your account email address is not verified. Confirm it before submitting.")
         client = GitHubClient(settings.GITHUB_API_BASE_URL, settings.GITHUB_API_TOKEN)
         try:
             pr_url = create_app_certificate_request_pr(
@@ -304,7 +308,7 @@ class AppSubmitView(APIView):
                 csr,
                 repository,
                 request.user.get_username(),
-                settings.GITHUB_DCO_EMAIL,
+                dco_email,
             )
         except AppCertificateExistsError as exc:
             raise ValidationError("An app with this ID already has a certificate.") from exc

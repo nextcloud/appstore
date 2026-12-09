@@ -42,6 +42,8 @@ Log in and open the `submit app for review web interface <https://apps.nextcloud
 * **Repository URL**: A link to your app's source code repository
 * **Certificate signing request (CSR)**: Either click **Generate key and CSR** or paste a CSR you created with OpenSSL as described in the next section. The CSR's common name (CN) must be equal to the app ID.
 
+The pull request's commit is authored and signed off (**Signed-off-by**) with your App Store username and your account's email address, so that email address is publicly visible on GitHub. That email address must be verified.
+
 **Generate key and CSR** creates an RSA 4096 bit private key and a matching CSR in your browser. The private key is downloaded as **APP_ID.key** and is never uploaded. Move it to **~/.nextcloud/certificates/** (or another secure location) and keep it secret: you need it to register your app and to sign every release.
 
 After you submit the form, the App Store opens a pull request with your CSR on the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ on your behalf and shows you a link to it. Follow that pull request: we might ask you there for further information to verify the security of your app.
