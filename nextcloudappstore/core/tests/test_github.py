@@ -201,13 +201,13 @@ class CreateCertificateRequestPrTest(TestCase):
         self.assertEqual("appstore-news", client.create_branch.call_args.args[2])
         self.assertEqual("news/news.csr", client.create_file.call_args.args[2])
         message = client.create_file.call_args.args[4]
-        self.assertIn("Signed-off-by: Nextcloud App Store <dco@nextcloud.com>", message)
+        self.assertIn("Signed-off-by: alice <dco@nextcloud.com>", message)
         self.assertEqual(
-            {"name": "Nextcloud App Store", "email": "dco@nextcloud.com"},
+            {"name": "alice", "email": "dco@nextcloud.com"},
             client.create_file.call_args.kwargs["author"],
         )
         self.assertEqual(
-            {"name": "Nextcloud App Store", "email": "dco@nextcloud.com"},
+            {"name": "alice", "email": "dco@nextcloud.com"},
             client.create_file.call_args.kwargs["committer"],
         )
         client.create_branch.assert_called_once()

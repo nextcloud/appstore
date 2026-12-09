@@ -715,7 +715,9 @@ version
 
 Submit an App for Review
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Before you can register an app you need a signed certificate for its app ID. This route submits your certificate signing request (CSR) for review by opening a pull request on the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ that adds **APP_ID/APP_ID.csr**:
+Before you can register an app you need a signed certificate for its app ID. This route submits your certificate signing request (CSR) for review by opening a pull request on the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ that adds **APP_ID/APP_ID.csr**.
+
+The pull request's commit is authored and signed off (**Signed-off-by**) with your App Store username and your account's email address, so that email address is publicly visible on GitHub. That email address must be verified.
 
 * **Url**: POST /api/v1/apps/submit
 
@@ -751,7 +753,7 @@ Before you can register an app you need a signed certificate for its app ID. Thi
 
         {"pull_request_url": "https://github.com/nextcloud/app-certificate-requests/pull/123"}
 
-  * **HTTP 400**: If the app ID or repository URL is invalid, the CSR can not be parsed or its CN does not match the app ID, the app ID is already registered on the App Store, or the certificate repository already contains a CSR or certificate for the app ID
+  * **HTTP 400**: If the app ID or repository URL is invalid, the CSR can not be parsed or its CN does not match the app ID, your account email address is not verified, the app ID is already registered on the App Store, or the certificate repository already contains a CSR or certificate for the app ID
   * **HTTP 401**: If the user is not authenticated
   * **HTTP 429**: If the rate limit was exceeded
   * **HTTP 500**: If the App Store is not configured to create pull requests or the pull request could not be created on GitHub
