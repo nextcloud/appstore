@@ -87,14 +87,12 @@ class AppDetailView(DetailView):
 
     def render_to_response(self, context, **response_kwargs):
         response = super().render_to_response(context, **response_kwargs)
-        hosts = sorted(
-            {
-                f"{parsed.scheme}://{parsed.netloc}"
-                for video in self.object.videos.all()
-                for parsed in (urlparse(video.url),)
-                if parsed.scheme and parsed.netloc
-            }
-        )
+        hosts = sorted({
+            f"{parsed.scheme}://{parsed.netloc}"
+            for video in self.object.videos.all()
+            for parsed in (urlparse(video.url),)
+            if parsed.scheme and parsed.netloc
+        })
         if hosts:
             response._csp_update = {"frame-src": hosts}
         return response
@@ -190,13 +188,11 @@ class AppDetailView(DetailView):
                 except AppRating.DoesNotExist:
                     comment = ""
 
-                context["rating_form"] = AppRatingForm(
-                    {
-                        "rating": app_rating.rating,
-                        "comment": comment,
-                        "language_code": app_rating.get_current_language(),
-                    }
-                )
+                context["rating_form"] = AppRatingForm({
+                    "rating": app_rating.rating,
+                    "comment": comment,
+                    "language_code": app_rating.get_current_language(),
+                })
                 context["user_has_rated_app"] = True
             except AppRating.DoesNotExist:
                 pass

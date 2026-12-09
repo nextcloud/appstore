@@ -381,7 +381,7 @@ def get_download_counts(releases: list, client: GitHubClient) -> list[dict]:
             for gh_release in gh_releases:
                 tag_name = gh_release.get("tag_name", "")
                 for asset in gh_release.get("assets", []):
-                    count_map[(owner, repo, tag_name, asset["name"])] = asset["download_count"]
+                    count_map[owner, repo, tag_name, asset["name"]] = asset["download_count"]
         except requests.RequestException:
             pass
 
@@ -393,12 +393,10 @@ def get_download_counts(releases: list, client: GitHubClient) -> list[dict]:
             count = count_map.get((owner, repo, tag, filename))
         else:
             count = None
-        result.append(
-            {
-                "version": release.version,
-                "is_nightly": release.is_nightly,
-                "download": release.download,
-                "download_count": count,
-            }
-        )
+        result.append({
+            "version": release.version,
+            "is_nightly": release.is_nightly,
+            "download": release.download,
+            "download_count": count,
+        })
     return result
