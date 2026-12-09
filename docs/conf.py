@@ -60,7 +60,7 @@ project = "AppStore"
 copyright = str(datetime.now().year) + " Nextcloud GmbH"  # noqa
 author = "Nextclouders"
 
-version = "5.1.0"
+version = "5.2.0"
 # The full version, including alpha/beta/rc tags.
 release = version
 
