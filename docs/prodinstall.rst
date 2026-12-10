@@ -241,7 +241,7 @@ GitHub is currently the only supported social login. In order to register the Ap
 * **Homepage URL**: https://apps.nextcloud.com
 * **Authorization callback URL**: https://apps.nextcloud.com/github/login/callback/
 
-Afterwards your **client id** and **client secret** are displayed. These need to be saved inside the database. To do that, either log into the admin interface, change your site's domain and add GitHub as a new social application or run the following command::
+Afterwards your **client ID** and **client secret** are displayed. These need to be saved inside the database. To do that, either log into the admin interface, change your site's domain and add GitHub as a new social application or run the following command::
 
     python manage.py setupsocial --github-client-id "CLIENT_ID" --github-secret "SECRET" --domain apps.nextcloud.com
 
@@ -306,6 +306,58 @@ If a list is empty, or has more than 10% fewer apps or releases than the file it
 Schedule the command as a cronjob, for instance every 15 minutes, as a user that may write to the directories of both files, and let the web server answer **/api/v1/apps.json** from the community file. No other job may write these files. A run that starts while another one writes to the same directory stops. A failed run exits with status 1 and says why on stderr, so make sure the cron mail or your monitoring sees it. With ``--verbosity 0`` a successful run prints nothing.
 
 .. note:: The enterprise file is meant for a web server that checks the subscription key itself. Keep it outside the web root. It lists the enterprise-only apps only while **ENABLE_ENTERPRISE_ONLY_APPS** is on, and otherwise holds the same list as the community file.
+
+Checking Subscription Keys
+--------------------------
+
+Nextcloud servers with a subscription send their key in the **X-NC-Subscription-Key** header. To give them the enterprise file without asking another service for every request, sync the valid keys in the background::
+
+    python manage.py syncsubscriptionkeys
+
+The command fetches the digests of the keys with a running subscription from **ENTERPRISE_SUBSCRIPTION_KEYS_ENDPOINT**, sending **ENTERPRISE_KEY_VALIDATION_API_KEY**, and writes them to **ENTERPRISE_SUBSCRIPTION_KEYS_FILE**. The endpoint answers with a JSON list of digests, one per key: the HMAC-SHA256 of the key with that API key as the secret, in lowercase hex. So neither the answer nor the file holds a subscription key. An answer with anything else in the list is refused. The file is replaced in one step, and a list that has not changed is not rewritten. If the answer fails, the command keeps the file and fails. It does the same if the answer has no keys, or fewer than half of the keys in the file, unless you run it with ``--force``. Schedule it like **buildappsjson**, for instance every 15 minutes, as a user that may write to the directory of the file. The user the App Store runs as needs to read the file. After changing **ENTERPRISE_KEY_VALIDATION_API_KEY**, run the command right away, since no key matches the digests made with the old one.
+
+**/api/v1/internal/subscription-key-check** answers 204 if **ENABLE_ENTERPRISE_ONLY_APPS** is on and the key in the request is in that file, and 403 otherwise. It does not use the database, and it reads the file again after each sync. Let only the web server call it. With nginx in front of the App Store, which listens on 127.0.0.1:8000 here, and the enterprise file written to **/var/www/enterprise/api/v1/apps.json**, for instance, with the ``map`` in the ``http`` block and the locations in the ``server`` block::
+
+    map $http_x_nc_subscription_key $has_subscription_key {
+        default 1;
+        "" 0;
+    }
+
+    location = /api/v1/apps.json {
+        try_files nonexistent @apps_json_$has_subscription_key;
+    }
+
+    location @apps_json_0 {
+        root /var/www/production-domain.com;
+        try_files $uri =404;
+        gzip_static on;
+    }
+
+    location @apps_json_1 {
+        auth_request /_subscription_key_check;
+        error_page 401 403 500 502 503 504 = @apps_json_0;
+        root /var/www/enterprise;
+        try_files $uri @apps_json_0;
+        gzip_static on;
+    }
+
+    location = /_subscription_key_check {
+        internal;
+        proxy_pass http://127.0.0.1:8000/api/v1/internal/subscription-key-check;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Host $host;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 5s;
+    }
+
+    location ^~ /api/v1/internal/ {
+        return 404;
+    }
+
+A server whose key is refused, or a check that fails, gets the community file and never an error. Remove the header with ``proxy_set_header X-NC-Subscription-Key "";`` on every other location that passes requests to the App Store, so the App Store does not check keys itself and a proxy cache cannot mix the lists.
+
+Only **/api/v1/apps.json** has an enterprise list. Once the header is removed, the other routes that leave out enterprise-only apps for servers without a valid key, such as **/api/v1/appapi_apps.json** and **/api/v1/platform/<version>/apps.json**, leave them out for every server. Nextcloud servers that send the key get their apps from /api/v1/apps.json, and AppAPI does not send the key.
 
 Keeping Up To Date
 ------------------

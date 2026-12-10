@@ -32,6 +32,7 @@ CSP_EXCLUDE_URL_PREFIXES = ("/api/v1",)
 
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["app_upload"] = "10000/day"
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["app_register"] = "10000/day"
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["app_certificate_request"] = "10000/day"
 
 if "test" in sys.argv:
     DATABASES["default"] = {"ENGINE": "django.db.backends.sqlite3"}

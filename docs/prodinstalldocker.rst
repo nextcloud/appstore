@@ -290,7 +290,7 @@ GitHub is currently the only supported social login. In order to register the Ap
 * **Homepage URL**: https://apps.nextcloud.com
 * **Authorization callback URL**: https://apps.nextcloud.com/github/login/callback/
 
-Afterwards your **client id** and **client secret** are displayed. These need to be saved inside the database. To do that, either log into the admin interface, change your site's domain and add GitHub as a new social application or run the following command::
+Afterwards your **client ID** and **client secret** are displayed. These need to be saved inside the database. To do that, either log into the admin interface, change your site's domain and add GitHub as a new social application or run the following command::
 
     sudo docker-compose exec python manage.py setupsocial --github-client-id "CLIENT_ID" --github-secret "SECRET" --domain apps.nextcloud.com
 

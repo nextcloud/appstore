@@ -26,8 +26,30 @@ Publishing Apps on the App Store
 --------------------------------
 Hosting the archive on a different host means of course that we can not guarantee that the contents have not been tampered with. Neither can we guarantee that the actual app developer uploaded the app. Therefore we require you to sign your app using a certificate.
 
+.. _app-submit:
+
 Obtaining a Certificate
 ~~~~~~~~~~~~~~~~~~~~~~~
+To get a certificate you submit a certificate signing request (CSR) for your app ID. Nextcloud reviews it and signs it. You can do this either through the App Store's web interface or manually with OpenSSL and a pull request.
+
+.. note:: An app ID must start with a lowercase ASCII letter, may only contain lowercase ASCII letters, digits and underscores, must not end with an underscore and can be at most 32 characters long.
+
+Submitting through the App Store
+""""""""""""""""""""""""""""""""
+Log in and open the `submit app for review web interface <https://apps.nextcloud.com/developer/apps/submit>`_ (also linked as **Submit app for review** in the user menu), or use the :ref:`REST API <api-submit-app>`. The interface asks you for:
+
+* **App ID**: Your app's ID, e.g. **news**
+* **Repository URL**: A link to your app's source code repository
+* **Certificate signing request (CSR)**: Either click **Generate key and CSR** or paste a CSR you created with OpenSSL as described in the next section. The CSR's common name (CN) must be equal to the app ID.
+
+**Generate key and CSR** creates an RSA 4096 bit private key and a matching CSR in your browser. The private key is downloaded as **APP_ID.key** and is never uploaded. Move it to **~/.nextcloud/certificates/** (or another secure location) and keep it secret: you need it to register your app and to sign every release.
+
+After you submit the form, the App Store opens a pull request with your CSR on the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ on your behalf and shows you a link to it. Follow that pull request: we might ask you there for further information to verify the security of your app.
+
+Once the pull request is approved and merged, continue with :ref:`registering your app <app-register>`.
+
+Submitting Manually
+"""""""""""""""""""
 The certificates should be stored in **~/.nextcloud/certificates/** so first create the folder if it does not exist yet::
 
     mkdir -p ~/.nextcloud/certificates/
@@ -40,13 +62,11 @@ and generate your private key and CSR::
 
     openssl req -nodes -newkey rsa:4096 -keyout APP_ID.key -out APP_ID.csr -subj "/CN=APP_ID"
 
-Replace **APP_ID** with your app id, e.g. if your app had an id called **news** you would execute the following command::
+Replace **APP_ID** with your app ID, e.g. if your app had an ID called **news** you would execute the following command::
 
     openssl req -nodes -newkey rsa:4096 -keyout news.key -out news.csr -subj "/CN=news"
 
-.. note:: Keep in mind that an app id must only contain lowercase ASCII characters and underscores!
-
-Then post the contents of your **APP_ID.csr** (e.g. **~/.nextcloud/certificates/news.csr**) on `on our certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ as pull request and configure your GitHub account to show your mail address in your profile.
+Then either paste the contents of your **APP_ID.csr** (e.g. **~/.nextcloud/certificates/news.csr**) into the `submit app for review web interface <https://apps.nextcloud.com/developer/apps/submit>`_, or post it on `our certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ as pull request yourself and configure your GitHub account to show your mail address in your profile.
 
 We might ask you for further information to verify that you're the legitimate owner of the application. Make sure to keep the private key file (**APP_ID.key**, e.g. **~/.nextcloud/certificates/news.key**) secret and not disclose it to any third-parties.
 
@@ -79,21 +99,23 @@ After we approved your certificate, we will post your signed public certificate 
 
 .. note:: Be sure to follow the directory and naming structure for certificates. All our documentation examples and tools will assert this structure.
 
+Once you have your signed certificate, continue with :ref:`registering your app <app-register>`.
+
 
 .. _app-register:
 
 Registering an App
 ~~~~~~~~~~~~~~~~~~
-After you've obtained your signed public certificate you can use it to register your app id on the App Store. To do that either use the :ref:`REST API <api-register-app>` or use the App Store's `register app web interface <https://apps.nextcloud.com/developer/apps/new>`_.
+After you've obtained your signed public certificate you can use it to register your app ID on the App Store. To do that either use the :ref:`REST API <api-register-app>` or use the App Store's `register app web interface <https://apps.nextcloud.com/developer/apps/new>`_.
 
 The interface will ask you for the following things:
 
-* **Certificate**: Paste in the contents of your public certificate, e.g. **~/.nextcloud/certificates/news.crt**
-* **Signature**: A signature over your app id to verify that you own the private certificate. Can be calculated by using the following command::
+* **Certificate**: Paste in the contents of your public certificate, e.g. **~/.nextcloud/certificates/news.crt**. If you open the page with your app ID as parameter, e.g. https://apps.nextcloud.com/developer/apps/new?app_id=news, the certificate is loaded from the `certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ automatically. If it can not be loaded you are asked to paste it manually.
+* **Signature**: A signature over your app ID to verify that you own the private certificate. Click **Generate signature from private key in browser** and select your **APP_ID.key** file: the app ID is read from the certificate and the signature is calculated in your browser. The private key is never uploaded. Alternatively calculate the signature by using the following command::
 
     echo -n "APP_ID" | openssl dgst -sha512 -sign ~/.nextcloud/certificates/APP_ID.key | openssl base64
 
-  where **APP_ID** is your app's id, e.g::
+  where **APP_ID** is your app's ID, e.g::
 
     echo -n "news" | openssl dgst -sha512 -sign ~/.nextcloud/certificates/news.key | openssl base64
 
@@ -113,7 +135,7 @@ The interface will ask you for the following things:
 
     openssl dgst -sha512 -sign ~/.nextcloud/certificates/APP_ID.key /path/to/app.tar.gz | openssl base64
 
-  where **APP_ID** is your app's id, e.g::
+  where **APP_ID** is your app's ID, e.g::
 
     openssl dgst -sha512 -sign ~/.nextcloud/certificates/news.key /path/to/news.tar.gz | openssl base64
 
@@ -138,7 +160,7 @@ If you've lost or leaked your private certificate you want to revoke and update 
 * Then re-register your app certificate on the `app register page <https://apps.nextcloud.com/developer/apps/new>`_. This will delete all existing releases.
 
 
-After you've obtained a new certificate, simply use it to register your app id again (only owners are allowed to do this). This will delete all previous releases from our server since their signature has become invalid.
+After you've obtained a new certificate, simply use it to register your app ID again (only owners are allowed to do this). This will delete all previous releases from our server since their signature has become invalid.
 
 .. _app-renew-cert:
 
@@ -146,7 +168,7 @@ Renewing an Expiring Certificate
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 App certificates expire. Once yours has expired, the App Store rejects new release uploads for your app, so renew it before it runs out.
 
-A renewal signs your existing certificate request (**APP_ID.csr**) again. The renewed certificate has a new serial number and new validity dates, but it contains the same public key, so you keep using your existing private key (**APP_ID.key**) and do not need a new certificate request. Contact us in `our certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ before your certificate expires. Once you have the renewed certificate, register your app again with it and a signature over your app id, as described in :ref:`registering an app <app-register>`.
+A renewal signs your existing certificate request (**APP_ID.csr**) again. The renewed certificate has a new serial number and new validity dates, but it contains the same public key, so you keep using your existing private key (**APP_ID.key**) and do not need a new certificate request. Contact us in `our certificate repository <https://github.com/nextcloud/app-certificate-requests>`_ before your certificate expires. Once you have the renewed certificate, register your app again with it and a signature over your app ID, as described in :ref:`registering an app <app-register>`.
 
 Because the public key stays the same, the signatures of your existing releases remain valid and **your releases are kept**. Releases are only deleted when you register a certificate with a different public key, for example after :ref:`revoking a lost or leaked certificate <app-revoke-cert>`.
 
@@ -563,8 +585,8 @@ navigations/navigation
     * role denotes the visibility, all means everyone can see it, admin means only an admin can see the navigation entry, defaults to all
 navigations/navigation/id
     * optional
-    * the app id
-    * you can also create entries for other apps by setting an id other than your app one's
+    * the app ID
+    * you can also create entries for other apps by setting an ID other than your app one's
 navigations/navigation/name
     * required
     * will be displayed below the navigation entry icon

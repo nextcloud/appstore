@@ -3,7 +3,11 @@ SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
 SPDX-License-Identifier: AGPL-3.0-or-later
 """
 
+import hashlib
+import hmac
+import json
 import logging
+import os
 
 import requests
 from django.conf import settings
@@ -50,3 +54,34 @@ def filter_enterprise(queryset: QuerySet, request) -> QuerySet:
     if not enterprise_enabled(request):
         queryset = queryset.filter(is_enterprise_only=False)
     return queryset
+
+
+def subscription_key_digest(subscription_key: str) -> str:
+    """The digest of a subscription key as the key service lists it, so no raw key is stored or sent."""
+    secret = settings.ENTERPRISE_KEY_VALIDATION_API_KEY.encode()
+    return hmac.new(secret, subscription_key.encode(), hashlib.sha256).hexdigest()
+
+
+# The digests from the last read of ENTERPRISE_SUBSCRIPTION_KEYS_FILE, with the inode and time of the file read.
+_synced_keys: tuple[tuple[int, int] | None, frozenset] = (None, frozenset())
+
+
+def has_synced_subscription_key(subscription_key: str) -> bool:
+    """Whether the key is in the file that syncsubscriptionkeys writes. If the file cannot be read, the digests read
+    last stay in use."""
+    global _synced_keys
+    path = settings.ENTERPRISE_SUBSCRIPTION_KEYS_FILE
+    if not path:
+        return False
+    try:
+        stat = os.stat(path)
+        version = (stat.st_ino, stat.st_mtime_ns)
+        if version != _synced_keys[0]:
+            with open(path) as file:
+                digests = json.load(file)
+            if not isinstance(digests, list):
+                raise ValueError("not a list")
+            _synced_keys = (version, frozenset(digests))
+    except (OSError, ValueError, TypeError) as error:
+        logger.warning("Failed to read the synced subscription keys from %s: %s", path, error)
+    return subscription_key_digest(subscription_key) in _synced_keys[1]
