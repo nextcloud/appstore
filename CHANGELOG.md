@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-10
+
+### Added
+
+- Submit a certificate signing request from the App Store, which opens the pull request in the certificate repository. #1975
+- Subscription key check for the web server, and a command that syncs the digests of the valid subscription keys, so servers with a subscription can get the enterprise apps.json. #2019
+
+### Changed
+
+- Multiple dependency updates. #2013 #2014 #2015
+
 ## [5.1.0] - 2026-12-03
 
 ### Added
