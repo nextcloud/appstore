@@ -189,6 +189,7 @@ def create_app_certificate_request_pr(
     csr: str,
     repository_url: str,
     submitter: str,
+    dco_name: str,
     dco_email: str,
 ) -> str:
     """
@@ -197,8 +198,9 @@ def create_app_certificate_request_pr(
     Raises ``AppCertificateExistsError`` if ``APP_ID.csr`` or
     ``APP_ID.crt`` already exists on the default branch.
 
-    The commit is authored as Nextcloud App Store with ``dco_email`` and
-    includes a matching ``Signed-off-by`` trailer for DCO.
+    The commit is authored as ``dco_name`` with ``dco_email`` and
+    includes a matching ``Signed-off-by`` trailer for DCO. ``submitter``
+    is the App Store username credited in the pull request body.
 
     Returns the pull request HTML URL.
     """
@@ -217,7 +219,6 @@ def create_app_certificate_request_pr(
     branch = unique_certificate_request_branch(client, owner, repo, app_id)
     client.create_branch(owner, repo, branch, base_sha)
 
-    dco_name = "Nextcloud App Store"
     dco_author = {"name": dco_name, "email": dco_email}
     commit_message = f"Add certificate request for {app_id}\n\nSigned-off-by: {dco_name} <{dco_email}>"
 
