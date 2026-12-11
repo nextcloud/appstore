@@ -64,7 +64,22 @@ class AppSubmitTest(ApiTest):
         self.assertEqual(self._csr.strip(), args.args[3])
         self.assertEqual("https://github.com/example/news", args.args[4])
         self.assertEqual("test", args.args[5])
-        self.assertEqual("test@test.com", args.args[6])
+        self.assertEqual("test", args.args[6])
+        self.assertEqual("test@test.com", args.args[7])
+
+    @override_settings(GITHUB_API_TOKEN="test-token")
+    @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")
+    def test_submit_signs_off_with_full_name(self, create_pr):
+        create_pr.return_value = "https://github.com/nextcloud/app-certificate-requests/pull/1"
+        self.user.first_name = "Test"
+        self.user.last_name = "User"
+        self.user.save()
+        self._login()
+        response = self.api_client.post(self.create_url, data=self._payload, format="json")
+        self.assertEqual(201, response.status_code)
+        args = create_pr.call_args
+        self.assertEqual("test", args.args[5])
+        self.assertEqual("Test User", args.args[6])
 
     @override_settings(GITHUB_API_TOKEN="test-token")
     @patch("nextcloudappstore.api.v1.views.create_app_certificate_request_pr")

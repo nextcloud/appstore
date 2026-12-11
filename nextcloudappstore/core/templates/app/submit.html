@@ -18,7 +18,7 @@
         <p>{% blocktrans %}Provide your app ID, a link to the source repository, and a certificate signing request (CSR). You can generate a private key and CSR in the browser. Store the private key in <code>~/.nextcloud/certificates/</code> or some other secure location and keep it secret.{% endblocktrans %}</p>
         {% url 'user:account' as account_url %}
         {% if email_verified %}
-            <p>{% blocktrans with username=request.user.get_username email=request.user.email %}The certificate request is committed and signed off as <code>{{ username }} &lt;{{ email }}&gt;</code>, so your account email address will be publicly visible on GitHub. You can change your email in your <a href="{{ account_url }}">account settings</a>.{% endblocktrans %}</p>
+            <p>{% blocktrans with name=request.user.get_full_name|default:request.user.get_username email=request.user.email %}The certificate request is committed and signed off as <code>{{ name }} &lt;{{ email }}&gt;</code>, so your name and account email address will be publicly visible on GitHub. You can change your name and email in your <a href="{{ account_url }}">account settings</a>.{% endblocktrans %}</p>
         {% else %}
             <div class="alert alert-warning">{% blocktrans %}Your account does not have a verified email address. Go to your <a href="{{ account_url }}">account settings</a> to add one.{% endblocktrans %}</div>
         {% endif %}
@@ -36,10 +36,12 @@
             <div><div class="alert alert-success global-success-msg" hidden></div></div>
             <div><div class="alert alert-danger global-error-msg" hidden></div></div>
 
-            {% include 'form-fields.html' with addon_field='csr' addon_template='app/partials/generate-csr-button.html' %}
+            <fieldset{% if not email_verified %} disabled{% endif %}>
+                {% include 'form-fields.html' with addon_field='csr' addon_template='app/partials/generate-csr-button.html' %}
 
-            <input type="submit" id="submit" class="btn btn-primary btn-block"
-                   value="{% trans 'Submit for review' %}">
+                <input type="submit" id="submit" class="btn btn-primary btn-block"
+                       value="{% trans 'Submit for review' %}">
+            </fieldset>
         </form>
     </div>
 {% endblock %}

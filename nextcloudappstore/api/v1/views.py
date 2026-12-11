@@ -290,15 +290,16 @@ class AppSubmitView(APIView):
         if not settings.GITHUB_API_TOKEN:
             raise APIException("Certificate request submission is not configured.")
 
+        dco_email = request.user.email
+        if not dco_email or not has_verified_email(request.user, dco_email):
+            raise ValidationError("Your account email address is not verified. Confirm it before submitting.")
+
         app_id = serializer.validated_data["app_id"]
         if App.objects.filter(pk=app_id).exists():
             raise ValidationError({"app_id": "An app with this ID is already registered."})
 
         repository = serializer.validated_data["repository"]
         csr = serializer.validated_data["csr"]
-        dco_email = request.user.email
-        if not dco_email or not has_verified_email(request.user, dco_email):
-            raise ValidationError("Your account email address is not verified. Confirm it before submitting.")
         client = GitHubClient(settings.GITHUB_API_BASE_URL, settings.GITHUB_API_TOKEN)
         try:
             pr_url = create_app_certificate_request_pr(
@@ -308,6 +309,7 @@ class AppSubmitView(APIView):
                 csr,
                 repository,
                 request.user.get_username(),
+                request.user.get_full_name() or request.user.get_username(),
                 dco_email,
             )
         except AppCertificateExistsError as exc:
