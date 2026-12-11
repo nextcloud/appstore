@@ -37,7 +37,7 @@
                 <details{% if forloop.first %} open{% endif %}>
                     <summary class="release-header">
                         <span class="material-symbols-outlined release-toggle" aria-hidden="true">chevron_right</span>
-                        <span class="release-version">{{ release.version }}{% if release.is_nightly %} ({% trans 'nightly' %}){% endif %}</span>
+                        <span class="release-version">{{ release.version }}{% if release.is_nightly %} ({% trans 'nightly' %}){% endif %}{% if release.is_untested_max_version %} <span class="label label-warning">{% trans 'Untested' %}</span>{% endif %}</span>
                     </summary>
                     <div class="release-body">
                         <table class="table table-condensed">
