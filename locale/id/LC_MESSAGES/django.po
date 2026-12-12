@@ -2,7 +2,7 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Fahmi <itsfahmiegerton@live.co.uk>, 2024
 # Ari Ansyah <ariansyah105@gmail.com>, 2026
@@ -21,32 +21,31 @@
 # Muhammad Herdiansyah <herdiansyah@openmailbox.org>, 2026
 # Louis Raymond <blackccxex@gmail.com>, 2026
 # Adek Lanin, 2026
-# Liffindra Angga Zaaldian, 2026
 # Arif Budiman <arifpedia@gmail.com>, 2026
-#
+# Liffindra Angga Zaaldian, 2026
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:34-0600\n"
+"POT-Creation-Date: 2026-12-08 21:21-0600\n"
 "PO-Revision-Date: 2016-09-05 12:43+0000\n"
-"Last-Translator: Arif Budiman <arifpedia@gmail.com>, 2026\n"
-"Language-Team: Indonesian (https://app.transifex.com/nextcloud/teams/64236/"
-"id/)\n"
-"Language: id\n"
+"Last-Translator: Liffindra Angga Zaaldian, 2026\n"
+"Language-Team: Indonesian (https://app.transifex.com/nextcloud/teams/64236/id/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: nextcloudappstore/core/admin.py:84
 msgid "certificate"
-msgstr ""
+msgstr "sertifikat"
 
 #: nextcloudappstore/core/admin.py:89
 msgid "Expires within 60 days"
-msgstr ""
+msgstr "Berakhir dalam 60 hari"
 
 #: nextcloudappstore/core/admin.py:90
 msgid "Expired"
@@ -54,22 +53,22 @@ msgstr "Kedaluwarsa"
 
 #: nextcloudappstore/core/admin.py:147 nextcloudappstore/core/admin.py:157
 msgid "Certificate expires"
-msgstr ""
+msgstr "Sertifikat kedaluwarsa"
 
 #: nextcloudappstore/core/admin.py:166
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:13
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:61
 msgid "Renew certificate"
-msgstr ""
+msgstr "Perbarui sertifikat"
 
 #: nextcloudappstore/core/admin.py:197
 msgid "The certificate was renewed. All releases were kept."
-msgstr ""
+msgstr "Sertifikat telah diperbarui. Semua rilis tetap dipertahankan."
 
 #: nextcloudappstore/core/admin.py:206
 #, python-format
 msgid "Renew certificate: %(app)s"
-msgstr ""
+msgstr "Perbarui sertifikat: %(app)s"
 
 #: nextcloudappstore/core/feeds.py:19
 msgid "Newest app releases"
@@ -123,33 +122,36 @@ msgstr "Per-malam"
 
 #: nextcloudappstore/core/forms.py:55
 msgid "App ID"
-msgstr ""
+msgstr "ID aplikasi"
 
 #: nextcloudappstore/core/forms.py:63
 msgid "e.g. news"
-msgstr ""
+msgstr "mis. berita"
 
 #: nextcloudappstore/core/forms.py:67
 msgid ""
 "Must start with a lowercase letter, contain only lowercase letters, digits, "
 "and underscores, and not end with an underscore (max 32 characters)."
 msgstr ""
+"Harus diawali dengan huruf kecil, hanya boleh berisi huruf kecil, angka, dan"
+" garis bawah, serta tidak boleh diakhiri dengan garis bawah (maks. 32 "
+"karakter)."
 
 #: nextcloudappstore/core/forms.py:72
 msgid "Repository URL"
-msgstr ""
+msgstr "URL repositori"
 
 #: nextcloudappstore/core/forms.py:74
 msgid "https://github.com/nextcloud/app"
-msgstr ""
+msgstr "https://github.com/nextcloud/app"
 
 #: nextcloudappstore/core/forms.py:75
 msgid "Link to the app's source code repository."
-msgstr ""
+msgstr "Tautan ke repositori sumber kode aplikasi."
 
 #: nextcloudappstore/core/forms.py:79
 msgid "Certificate signing request (CSR)"
-msgstr ""
+msgstr "Permintaan penandatanganan sertifikat (CSR)"
 
 #: nextcloudappstore/core/forms.py:81
 msgid ""
@@ -157,6 +159,9 @@ msgid ""
 "the documentation specifies. The private key is downloaded to your device "
 "and never uploaded."
 msgstr ""
+"Buat pasangan kunci di peramban atau tempelkan CSR yang sudah ada yang "
+"dibuat sesuai dengan ketentuan dalam dokumentasi. Kunci privat diunduh ke "
+"perangkat Anda dan tidak pernah diunggah."
 
 #: nextcloudappstore/core/forms.py:90
 msgid "Public certificate"
@@ -166,18 +171,18 @@ msgstr "Sertifikat publik"
 msgid ""
 "Usually stored in ~/.nextcloud/certificates/APP_ID.crt where APP_ID is your "
 "app's ID. If you do not have a certificate you need to create a certificate "
-"sign request (CSR) first, which should be posted on the <a href=\"https://"
-"github.com/nextcloud/app-certificate-requests\" rel=\"noreferrer "
-"noopener\">certificate repository</a> (follow the README). You can generate "
-"the CSR by executing the following command:"
+"sign request (CSR) first, which should be posted on the <a "
+"href=\"https://github.com/nextcloud/app-certificate-requests\" "
+"rel=\"noreferrer noopener\">certificate repository</a> (follow the README). "
+"You can generate the CSR by executing the following command:"
 msgstr ""
 "Biasanya tersimpan di ~/.nextcloud/certificates/APP_ID.crt di mana "
 "ID_APLIKASI adalah ID aplikasi Anda. Jika Anda belum memiliki sertifikat, "
 "Anda harus membuat permintaan penandatanganan sertifikat (CSR) terlebih "
-"dahulu, yang seharusnya tersedia di <a href=\"https://github.com/nextcloud/"
-"app-certificate-requests\" rel=\"noreferrer noopener\">repositorisertifikat</"
-"a> (ikuti README). Anda dapat menghasilkan CSR dengan menjalankan perintah "
-"berikut:"
+"dahulu, yang seharusnya tersedia di <a "
+"href=\"https://github.com/nextcloud/app-certificate-requests\" "
+"rel=\"noreferrer noopener\">repositorisertifikat</a> (ikuti README). Anda "
+"dapat menghasilkan CSR dengan menjalankan perintah berikut:"
 
 #: nextcloudappstore/core/forms.py:105
 msgid "Signature over your app's ID"
@@ -185,9 +190,11 @@ msgstr "Tanda tangan pada ID aplikasi Anda"
 
 #: nextcloudappstore/core/forms.py:107
 msgid ""
-"Generate the signature in the browser from your private key (APP_ID.key), or "
-"paste a signature created with:"
+"Generate the signature in the browser from your private key (APP_ID.key), or"
+" paste a signature created with:"
 msgstr ""
+"Buat tanda tangan di peramban dari kunci privat Anda (APP_ID.key), atau "
+"tempelkan tanda tangan yang telah dibuat dengan:"
 
 #: nextcloudappstore/core/forms.py:113
 msgid "Mark app as enterprise-only"
@@ -219,13 +226,15 @@ msgstr "Komentar"
 #: nextcloudappstore/core/forms.py:162
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:52
 msgid "Renewed certificate"
-msgstr ""
+msgstr "Sertifikat yang diperbarui"
 
 #: nextcloudappstore/core/forms.py:183
 msgid ""
 "The certificate contains a different public key. A renewal keeps the key; a "
 "new key has to be registered by the app owner."
 msgstr ""
+"Sertifikat ini berisi kunci publik yang berbeda. Pembaruan mempertahankan "
+"kunci yang lama; kunci baru harus didaftarkan oleh pemilik aplikasi."
 
 #: nextcloudappstore/core/models.py:143
 msgid "ID"
@@ -452,13 +461,15 @@ msgstr "Balas"
 
 #: nextcloudappstore/core/models.py:465
 msgid ""
-"Reply from the app owner in Markdown. One reply per rating; editing replaces "
-"it."
+"Reply from the app owner in Markdown. One reply per rating; editing replaces"
+" it."
 msgstr ""
+"Balasan dari pemilik aplikasi dalam Markdown. Satu balasan untuk setiap "
+"penilaian; menyunting akan menggantikan balasan sebelumnya."
 
 #: nextcloudappstore/core/models.py:467
 msgid "Replied at"
-msgstr ""
+msgstr "Dibalas pada"
 
 #: nextcloudappstore/core/models.py:471
 msgid "App rating"
@@ -873,8 +884,8 @@ msgstr "Mempunyai rilis"
 
 #: nextcloudappstore/core/models.py:949
 msgid ""
-"If true, this is an actual released Nextcloud version that can be downloaded "
-"as an archive. If false, the release is either a pre-release, or not "
+"If true, this is an actual released Nextcloud version that can be downloaded"
+" as an archive. If false, the release is either a pre-release, or not "
 "available for download anymore."
 msgstr ""
 "Bila benar, ini adalah versi rilis Nextcloud yang benar-benar dapat diunduh "
@@ -933,18 +944,15 @@ msgstr "Terlalu banyak percobaan. Coba lagi dalam beberapa menit."
 msgid ""
 "Greetings from the %(site_name)s!\n"
 "\n"
-"You're receiving this email because user %(user_display)s has linked this "
-"email address to their account at %(site_domain)s.\n"
+"You're receiving this email because user %(user_display)s has linked this email address to their account at %(site_domain)s.\n"
 "\n"
 "To confirm this is correct, go to %(activate_url)s\n"
 "\n"
-"If you do not have an account at %(site_domain)s, simply ignore this "
-"message.\n"
+"If you do not have an account at %(site_domain)s, simply ignore this message.\n"
 msgstr ""
 "Salam dari %(site_name)s!\n"
 "\n"
-"Anda menerima surel ini karena pengguna %(user_display)s telah menautkan "
-"alamat surel ini ke akunnya di %(site_domain)s.\n"
+"Anda menerima surel ini karena pengguna %(user_display)s telah menautkan alamat surel ini ke akunnya di %(site_domain)s.\n"
 "\n"
 "Untuk mengonfirmasi kebenarannya, buka %(activate_url)s\n"
 "\n"
@@ -983,8 +991,8 @@ msgid ""
 "This email confirmation link expired or is invalid. Please <a "
 "href=\"%(email_url)s\">issue a new email confirmation request</a>."
 msgstr ""
-"Tautan konfirmasi surel telah kedaluwarsa atau sudah tidak valid. Silakan <a "
-"href=\"%(email_url)s\">minta konfirmasi surel baru</a>."
+"Tautan konfirmasi surel telah kedaluwarsa atau sudah tidak valid. Silakan <a"
+" href=\"%(email_url)s\">minta konfirmasi surel baru</a>."
 
 #: nextcloudappstore/core/templates/account/login.html:8
 #: nextcloudappstore/core/templates/account/login.html:15
@@ -1044,8 +1052,8 @@ msgid ""
 "spam folder. Otherwise contact us if you do not receive it in a few minutes."
 msgstr ""
 "Kami telah mengirim email kepada Anda. Jika Anda belum menerimanya, periksa "
-"folder spam Anda. Jika tidak, hubungi kami jika Anda belum menerimanya dalam "
-"beberapa menit."
+"folder spam Anda. Jika tidak, hubungi kami jika Anda belum menerimanya dalam"
+" beberapa menit."
 
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:11
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:15
@@ -1064,11 +1072,11 @@ msgstr "Token API Buruk"
 #, python-format
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
-"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
-"a>."
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password "
+"reset</a>."
 msgstr ""
-"Tautan set ulang kata sandi tidak valid, kemungkinan karena telah digunakan. "
-"Tolong membuat permintaan <a href=\"%(passwd_reset_url)s\">set ulang kata "
+"Tautan set ulang kata sandi tidak valid, kemungkinan karena telah digunakan."
+" Tolong membuat permintaan <a href=\"%(passwd_reset_url)s\">set ulang kata "
 "sandi yang baru</a>."
 
 #: nextcloudappstore/core/templates/account/signup.html:15
@@ -1106,7 +1114,7 @@ msgstr "Beranda"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:20
 msgid "Current certificate"
-msgstr ""
+msgstr "Sertifikat saat ini"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:24
 msgid "Expires"
@@ -1118,29 +1126,38 @@ msgstr "Nomor seri"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:36
 msgid "Key fingerprint"
-msgstr ""
+msgstr "Kunci sidik jari"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:39
 msgid ""
 "SHA-256 of the public key. A renewed certificate keeps this fingerprint."
 msgstr ""
+"SHA-256 dari kunci publik. Sertifikat yang diperbarui tetap mempertahankan "
+"sidik jari ini."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:43
 msgid "The current certificate cannot be read, so it cannot be renewed here."
 msgstr ""
+"Sertifikat yang digunakan saat ini tidak dapat dibaca, sehingga tidak dapat "
+"diperbarui di sini."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:54
 msgid ""
 "Paste the renewed public certificate (APP_ID.crt). It must be signed by "
-"Nextcloud, be issued for this app and contain the same key. All releases are "
-"kept."
+"Nextcloud, be issued for this app and contain the same key. All releases are"
+" kept."
 msgstr ""
+"Tempelkan sertifikat publik yang telah diperbarui (APP_ID.crt). Sertifikat "
+"harus ditandatangani oleh Nextcloud, diterbitkan untuk aplikasi ini dan "
+"berisi kunci yang sama. Semua rilis tetap dipertahankan."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:55
 msgid ""
 "A certificate with a different key is refused here. A new key has to be "
 "registered by the app owner, which deletes all releases."
 msgstr ""
+"Sertifikat dengan kunci yang berbeda ditolak. Kunci baru harus didaftarkan "
+"oleh pemilik aplikasi, yang akan menghapus semua rilis."
 
 #: nextcloudappstore/core/templates/app/base.html:12
 msgid "App categories"
@@ -1330,11 +1347,11 @@ msgstr "Ok"
 #: nextcloudappstore/core/templates/app/detail.html:283
 #, python-format
 msgid "Reply from %(owner_name)s (app owner)"
-msgstr ""
+msgstr "Tanggapan dari %(owner_name)s (pemilik aplikasi)"
 
 #: nextcloudappstore/core/templates/app/detail.html:283
 msgid "Reply from the app owner"
-msgstr ""
+msgstr "Tanggapan dari pemilik aplikasi"
 
 #: nextcloudappstore/core/templates/app/detail.html:301
 #: nextcloudappstore/core/templates/app/detail.html:315
@@ -1352,21 +1369,24 @@ msgstr "Hapus komentar spam"
 
 #: nextcloudappstore/core/templates/app/detail.html:325
 msgid "Edit reply"
-msgstr ""
+msgstr "Sunting balasan"
 
 #: nextcloudappstore/core/templates/app/detail.html:329
 msgid "Your reply"
-msgstr ""
+msgstr "Balasan Anda"
 
 #: nextcloudappstore/core/templates/app/detail.html:330
 msgid ""
 "Reply to this comment, for example to say that a reported issue is fixed. "
 "Markdown is supported. You can reply once and edit your reply later."
 msgstr ""
+"Balas komentar ini, misalnya untuk memberitahu bahwa masalah yang dilaporkan"
+" telah diperbaiki. Pemformatan Markdown didukung. Anda dapat membalas satu "
+"kali dan menyunting balasan Anda nanti."
 
 #: nextcloudappstore/core/templates/app/detail.html:332
 msgid "Save reply"
-msgstr ""
+msgstr "Simpan balasan"
 
 #: nextcloudappstore/core/templates/app/detail.html:333
 msgid "Cancel"
@@ -1374,7 +1394,7 @@ msgstr "Batal"
 
 #: nextcloudappstore/core/templates/app/detail.html:336
 msgid "Delete reply"
-msgstr ""
+msgstr "Hapus balasan"
 
 #: nextcloudappstore/core/templates/app/detail.html:348
 msgid "No comments found."
@@ -1398,18 +1418,18 @@ msgstr "Komentar Anda"
 
 #: nextcloudappstore/core/templates/app/detail.html:375
 msgid ""
-"Rating comments support <a rel=\"noopener noreferrer\" href=\"https://"
-"daringfireball.net/projects/markdown/syntax\">Markdown</a>. Do not use "
-"rating comments to report bugs or request features. Neither developers nor "
-"users will be notified of your comment. A rating without a comment still "
-"counts, but will not be listed below."
+"Rating comments support <a rel=\"noopener noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a>. "
+"Do not use rating comments to report bugs or request features. Neither "
+"developers nor users will be notified of your comment. A rating without a "
+"comment still counts, but will not be listed below."
 msgstr ""
-"Komentar peringkat mendukung <a rel=\"noopener noreferrer\" href=\"[https://"
-"daringfireball.net/projects/markdown/syntax](https://daringfireball.net/"
-"projects/markdown/syntax)\">Markdown</a>. Jangan gunakan komentar peringkat "
-"untuk melaporkan bug atau meminta fitur. Baik pengembang maupun pengguna "
-"tidak akan diberi notifikasi tentang komentar Anda. Peringkat tanpa komentar "
-"tetap dihitung, tetapi tidak akan ditampilkan di bawah ini."
+"Komentar peringkat mendukung <a rel=\"noopener noreferrer\" "
+"href=\"[https://daringfireball.net/projects/markdown/syntax](https://daringfireball.net/projects/markdown/syntax)\">Markdown</a>."
+" Jangan gunakan komentar peringkat untuk melaporkan bug atau meminta fitur. "
+"Baik pengembang maupun pengguna tidak akan diberi notifikasi tentang "
+"komentar Anda. Peringkat tanpa komentar tetap dihitung, tetapi tidak akan "
+"ditampilkan di bawah ini."
 
 #: nextcloudappstore/core/templates/app/detail.html:380
 msgid "Update rating"
@@ -1539,16 +1559,15 @@ msgstr ""
 #: nextcloudappstore/core/templates/app/list.html:119
 #, python-format
 msgid "No apps found for search \"<em>%(query)s</em>\"."
-msgstr ""
-"Tidak ada aplikasi yang ditemukan untuk pencarian \"<em>%(query)s</em>\"."
+msgstr "Tidak ada aplikasi yang ditemukan untuk pencarian \"<em>%(query)s</em>\"."
 
 #: nextcloudappstore/core/templates/app/partials/generate-csr-button.html:7
 msgid "Generate key and CSR"
-msgstr ""
+msgstr "Buat kunci dan CSR"
 
 #: nextcloudappstore/core/templates/app/partials/sign-button.html:7
 msgid "Generate signature from private key in browser"
-msgstr ""
+msgstr "Buat tanda tangan dari kunci privat di peramban"
 
 #: nextcloudappstore/core/templates/app/register.html:7
 #: nextcloudappstore/core/templates/app/register.html:16
@@ -1562,22 +1581,33 @@ msgid ""
 "You first need to <a href=\"%(submit_url)s\">submit your app for review</a> "
 "before registering it here."
 msgstr ""
+"Pertama Anda perlu <a href=\"%(submit_url)s\">mengirimkan aplikasi Anda "
+"untuk ditinjau</a>sebelum mendaftarkannya di sini."
 
 #: nextcloudappstore/core/templates/app/register.html:20
 msgid ""
 "For more information on how to obtain the certificate and create the "
-"signature, check out the <a href=\"https://nextcloudappstore.readthedocs.io/"
-"en/latest/developer.html\" rel=\"noopener noreferrer\">app developer guide</"
-"a>."
+"signature, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
+"Untuk informasi lebih lanjut tentang cara mendapatkan sertifikat dan membuat"
+" tanda tangan, kunjungi <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">panduan pengembang aplikasi</a>."
 
 #: nextcloudappstore/core/templates/app/register.html:21
 msgid ""
-"This form can also be used to update existing certificates, however only the "
-"app owner is allowed to do so. Updating an app certificate with a different "
-"key will delete all of its already uploaded releases! A renewed certificate "
-"with the same key keeps them."
+"This form can also be used to update existing certificates, however only the"
+" app owner is allowed to do so. Updating an app certificate with a different"
+" key will delete all of its already uploaded releases! A renewed certificate"
+" with the same key keeps them."
 msgstr ""
+"Formulir ini juga dapat digunakan untuk memperbarui sertifikat yang sudah "
+"ada, akan tetapi hanya pemilik aplikasi yang diizinkan melakukannya. "
+"Memperbarui sertifikat aplikasi dengan kunci yang berbeda akan menghapus "
+"semua rilis yang telah diunggah! Sertifikat yang diperbarui dengan kunci "
+"yang sama mempertahankan semua rilis."
 
 #: nextcloudappstore/core/templates/app/register.html:24
 #, python-format
@@ -1585,6 +1615,8 @@ msgid ""
 "Could not load the public certificate for \"%(app_id)s\" from the "
 "certificate repository. Paste the contents of APP_ID.crt manually."
 msgstr ""
+"Tidak dapat memuat sertifikat publik untuk \"%(app_id)s\" dari repositori "
+"sertifikat. Tempelkan isi dari APP_ID.crt secara manual."
 
 #: nextcloudappstore/core/templates/app/register.html:28
 msgid "Not a public certificate"
@@ -1596,27 +1628,31 @@ msgstr "Aplikasi terdaftar."
 
 #: nextcloudappstore/core/templates/app/register.html:30
 msgid "Paste or load a public certificate first."
-msgstr ""
+msgstr "Tempelkan atau muat sertifikat publik terlebih dahulu."
 
 #: nextcloudappstore/core/templates/app/register.html:31
 msgid "Could not determine the app ID from the certificate."
-msgstr ""
+msgstr "Tidak dapat menentukan ID aplikasi dari sertifikat."
 
 #: nextcloudappstore/core/templates/app/register.html:32
 msgid ""
 "Not a valid RSA private key or could not be parsed by your browser. Confirm "
 "it is the correct file or try locally."
 msgstr ""
+"Bukan kunci privat RSA yang valid atau tidak dapat diuraikan oleh peramban "
+"Anda. Pastikan bahwa ini adalah berkas yang benar atau coba secara lokal."
 
 #: nextcloudappstore/core/templates/app/register.html:33
 msgid ""
 "Could not generate the signature. Check that the private key matches the "
 "certificate."
 msgstr ""
+"Tidak dapat membuat tanda tangan. Periksa apakah kunci privat sudah sesuai "
+"dengan sertifikat."
 
 #: nextcloudappstore/core/templates/app/register.html:34
 msgid "Signature generated."
-msgstr ""
+msgstr "Tanda tangan dibuat."
 
 #: nextcloudappstore/core/templates/app/releases.html:24
 msgid "Change"
@@ -1660,56 +1696,65 @@ msgstr "Hasilkan dan unduh"
 #: nextcloudappstore/core/templates/app/submit.html:15
 #: nextcloudappstore/core/templates/nav.html:43
 msgid "Submit app for review"
-msgstr ""
+msgstr "Kirim aplikasi untuk ditinjau"
 
 #: nextcloudappstore/core/templates/app/submit.html:17
 msgid ""
-"For more details, check out the <a href=\"https://nextcloudappstore."
-"readthedocs.io/en/latest/developer.html\" rel=\"noopener noreferrer\">app "
-"developer guide</a>."
+"For more details, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
+"Untuk rincian lebih lanjut, buka <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">panduan pengembang aplikasi</a>."
 
 #: nextcloudappstore/core/templates/app/submit.html:18
 msgid ""
 "Provide your app ID, a link to the source repository, and a certificate "
 "signing request (CSR). You can generate a private key and CSR in the "
-"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or "
-"some other secure location and keep it secret."
+"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or"
+" some other secure location and keep it secret."
 msgstr ""
+"Berikan ID aplikasi Anda, tautan ke repositori sumber, dan permintaan "
+"penandatanganan sertifikat (CSR). Anda dapat membuat kunci privat dan CSR di"
+" peramban. Simpan kunci privat di <code>~/.nextcloud/certificates/</code> "
+"atau lokasi aman lainnya dan jaga kerahasiaannya."
 
 #: nextcloudappstore/core/templates/app/submit.html:21
 msgid "App submitted for review."
-msgstr ""
+msgstr "Aplikasi telah dikirim untuk ditinjau."
 
 #: nextcloudappstore/core/templates/app/submit.html:22
 msgid "Track the pull request for progress."
-msgstr ""
+msgstr "Lacak permintaan tarik untuk melihat kemajuan."
 
 #: nextcloudappstore/core/templates/app/submit.html:23
 msgid "Not a certificate signing request."
-msgstr ""
+msgstr "Bukan sebuah permintaan penandatanganan sertifikat."
 
 #: nextcloudappstore/core/templates/app/submit.html:24
 msgid "Enter a valid HTTP or HTTPS URL."
-msgstr ""
+msgstr "Isikan URL HTTP atau HTTPS yang valid."
 
 #: nextcloudappstore/core/templates/app/submit.html:25
 msgid "Enter an app ID."
-msgstr ""
+msgstr "Isikan ID aplikasi."
 
 #: nextcloudappstore/core/templates/app/submit.html:26
 msgid ""
 "App ID must start with a lowercase letter, contain only lowercase letters, "
 "digits, and underscores, and not end with an underscore."
 msgstr ""
+"ID aplikasi harus diawali dengan huruf kecil, hanya boleh berisi huruf "
+"kecil, angka, dan garis bawah, dan tidak boleh diakhiri dengan garis bawah."
 
 #: nextcloudappstore/core/templates/app/submit.html:27
 msgid "App ID must be at most 32 characters."
-msgstr ""
+msgstr "ID aplikasi maksimal berisi 32 karakter."
 
 #: nextcloudappstore/core/templates/app/submit.html:28
 msgid "Could not generate key and CSR. Try again or use openssl."
-msgstr ""
+msgstr "Tidak dapat membuat kunci dan CSR. Coba lagi atau gunakan openssl."
 
 #: nextcloudappstore/core/templates/app/submit.html:29
 #, python-brace-format
@@ -1717,10 +1762,12 @@ msgid ""
 "Private key downloaded as {app_id}.key. CSR filled in above. Keep the key "
 "file secret."
 msgstr ""
+"Kunci privat telah diunduh sebagai {app_id}.key. CSR telah diisikan di atas."
+" Jaga kerahasiaan berkas kunci ini."
 
 #: nextcloudappstore/core/templates/app/submit.html:36
 msgid "Submit for review"
-msgstr ""
+msgstr "Kirim untuk ditinjau"
 
 #: nextcloudappstore/core/templates/app/upload.html:8
 #: nextcloudappstore/core/templates/app/upload.html:16
@@ -1835,8 +1882,7 @@ msgstr "Keluar"
 #, python-format
 msgid ""
 "You are about to use your %(provider_name)s account to login to\n"
-"            %(site_name)s. As a final step, please complete the following "
-"form:"
+"            %(site_name)s. As a final step, please complete the following form:"
 msgstr ""
 "Anda akan menggunakan akun %(provider_name)s untuk masuk ke %(site_name)s. "
 "Sebagai langkah terakhir, silakan selesaikan formulir berikut:"
@@ -1879,7 +1925,8 @@ msgstr "Integrasi"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:10
 msgid "Apps that connect Nextcloud with other services and platforms"
-msgstr "Aplikasi yang menghubungkan Nextcloud dengan layanan dan platform lain"
+msgstr ""
+"Aplikasi yang menghubungkan Nextcloud dengan layanan dan platform lain"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:11
 msgid "Monitoring"
@@ -2032,7 +2079,8 @@ msgstr ""
 
 #: nextcloudappstore/scaffolding/forms.py:67
 msgid "Full description of what your app does. Can contain Markdown."
-msgstr "Deskripsi lengkap tentang fungsi aplikasi Anda. Dapat berisi Markdown."
+msgstr ""
+"Deskripsi lengkap tentang fungsi aplikasi Anda. Dapat berisi Markdown."
 
 #: nextcloudappstore/scaffolding/forms.py:71
 msgid ""
@@ -2041,8 +2089,8 @@ msgid ""
 "developer program."
 msgstr ""
 "Saya ikut serta dalam pengumpulan data pribadi saya. Kami kemudian dapat "
-"menghubungi Anda untuk menanyakan rencana Anda atau meminta masukan mengenai "
-"program pengembang kami."
+"menghubungi Anda untuk menanyakan rencana Anda atau meminta masukan mengenai"
+" program pengembang kami."
 
 #: nextcloudappstore/scaffolding/forms.py:80
 #: nextcloudappstore/user/templates/user/integrations.html:16
@@ -2106,7 +2154,8 @@ msgstr "Masuk Via %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:24
 #, python-format
-msgid "You are about to sign in using a third-party account from %(provider)s."
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
 msgstr "Anda akan masuk menggunakan akun pihak ketiga dari %(provider)s."
 
 #: nextcloudappstore/templates/socialaccount/login.html:31
@@ -2164,8 +2213,8 @@ msgid ""
 "not update your password!"
 msgstr ""
 "Diperlukan saat mengubah Nama Depan, Nama Belakang, atau Alamat Email Anda "
-"untuk mencegah perubahan yang tidak sah pada detail akun penting. Bidang ini "
-"tidak memperbarui kata sandi Anda!"
+"untuk mencegah perubahan yang tidak sah pada detail akun penting. Bidang ini"
+" tidak memperbarui kata sandi Anda!"
 
 #: nextcloudappstore/user/forms.py:107
 msgid "This email address is already associated with another account."
@@ -2193,8 +2242,8 @@ msgstr ""
 
 #: nextcloudappstore/user/signals.py:62
 msgid ""
-"Could not send the password change notification email. Your password was not "
-"changed."
+"Could not send the password change notification email. Your password was not"
+" changed."
 msgstr ""
 "Tidak dapat mengirim email notifikasi perubahan kata sandi. Kata sandi Anda "
 "tidak diubah."
@@ -2212,20 +2261,14 @@ msgstr "Token API"
 #: nextcloudappstore/user/templates/user/api-token.html:18
 msgid ""
 "\n"
-"                The API token can be used for authentication when calling "
-"the Nextcloud app store\n"
-"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/"
-"restapi.html\">REST API</a>.\n"
-"                Make sure to keep it secret. A new token can be generated "
-"below, rendering the old token invalid.\n"
+"                The API token can be used for authentication when calling the Nextcloud app store\n"
+"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">REST API</a>.\n"
+"                Make sure to keep it secret. A new token can be generated below, rendering the old token invalid.\n"
 "            "
 msgstr ""
 "\n"
-"Token API dapat digunakan untuk autentikasi saat memanggil <a href=\"https://"
-"nextcloudappstore.readthedocs.io/en/latest/restapi.html\">API REST toko "
-"aplikasi Nextcloud.\n"
-"Pastikan untuk merahasiakannya. Token baru dapat dibuat di bawah, sehingga "
-"token lama menjadi tidak valid."
+"Token API dapat digunakan untuk autentikasi saat memanggil <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">API REST toko aplikasi Nextcloud.\n"
+"Pastikan untuk merahasiakannya. Token baru dapat dibuat di bawah, sehingga token lama menjadi tidak valid."
 
 #: nextcloudappstore/user/templates/user/api-token.html:25
 msgid "Your API token is:"
@@ -2310,15 +2353,15 @@ msgid ""
 "delete your account, insert your email address into the input field and "
 "click the \"Delete account\" button."
 msgstr ""
-"Menghapus akun Anda juga akan menghapus semua aplikasi dan rilis Anda. Untuk "
-"menghapus akun Anda, masukkan alamat surel Anda ke kolom input dan klik "
+"Menghapus akun Anda juga akan menghapus semua aplikasi dan rilis Anda. Untuk"
+" menghapus akun Anda, masukkan alamat surel Anda ke kolom input dan klik "
 "tombol \"Hapus akun\"."
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:13
 msgid ""
 "If an app is superseded by another app, you can mark the prior app as "
-"deprecated here. This will add a warning banner to the app's details page in "
-"the App Store and in Nextcloud Apps."
+"deprecated here. This will add a warning banner to the app's details page in"
+" the App Store and in Nextcloud Apps."
 msgstr ""
 "Jika sebuah aplikasi digantikan oleh aplikasi lain, Anda dapat menandai "
 "aplikasi sebelumnya sebagai deprecated di sini. Tindakan ini akan "
@@ -2327,8 +2370,8 @@ msgstr ""
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:14
 msgid ""
-"Optionally, you can also add the ID of the superseding app, which will add a "
-"link to such app to the warning banner."
+"Optionally, you can also add the ID of the superseding app, which will add a"
+" link to such app to the warning banner."
 msgstr ""
 "Secara opsional, Anda juga dapat menambahkan ID aplikasi yang menggantikan, "
 "yang akan menambahkan tautan ke aplikasi tersebut pada spanduk peringatan."
@@ -2373,11 +2416,11 @@ msgid ""
 "page in the App Store and in Nextcloud Apps. Such support can only be "
 "requested for large Nextcloud installations."
 msgstr ""
-"Jika sebuah aplikasi tersedia untuk menerima dukungan enterprise, Anda dapat "
-"menandai aplikasi tersebut di sini. Tindakan ini akan menambahkan tombol "
+"Jika sebuah aplikasi tersedia untuk menerima dukungan enterprise, Anda dapat"
+" menandai aplikasi tersebut di sini. Tindakan ini akan menambahkan tombol "
 "'Minta penawaran' di halaman detail aplikasi di Toko Aplikasi dan di "
-"Aplikasi Nextcloud. Dukungan seperti itu hanya dapat diminta untuk instalasi "
-"Nextcloud besar."
+"Aplikasi Nextcloud. Dukungan seperti itu hanya dapat diminta untuk instalasi"
+" Nextcloud besar."
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:19
 msgid "Support status"
@@ -2427,12 +2470,12 @@ msgstr "Mengubah kata sandi Anda juga akan menghasilkan ulang token API Anda!"
 
 #: nextcloudappstore/user/templates/user/password.html:25
 msgid ""
-"You seem to be using an account registered with a third-party provider. Your "
-"password can therefore <strong>not</strong> be changed from this page."
+"You seem to be using an account registered with a third-party provider. Your"
+" password can therefore <strong>not</strong> be changed from this page."
 msgstr ""
 "Anda sepertinya menggunakan akun yang didaftarkan dengan penyedia pihak "
-"ketiga. Oleh karena itu, kata sandi Anda <strong>tidak</strong> dapat diubah "
-"dari laman ini."
+"ketiga. Oleh karena itu, kata sandi Anda <strong>tidak</strong> dapat diubah"
+" dari laman ini."
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:8
 #: nextcloudappstore/user/templates/user/transfer-apps.html:11
@@ -2453,12 +2496,12 @@ msgstr ""
 #: nextcloudappstore/user/templates/user/transfer-apps.html:14
 msgid ""
 "Don't have a new owner yet? You can mark the app as orphaned to indicate "
-"that you are looking for a new owner. Once the transfer is complete, the app "
-"will be automatically marked as un-orphaned/maintained again."
+"that you are looking for a new owner. Once the transfer is complete, the app"
+" will be automatically marked as un-orphaned/maintained again."
 msgstr ""
 "Belum memiliki pemilik baru? Anda dapat menandai aplikasi sebagai orphaned "
-"untuk menunjukkan bahwa Anda mencari pemilik baru. Setelah transfer selesai, "
-"aplikasi akan otomatis ditandai kembali sebagai tidak orphaned/dipelihara."
+"untuk menunjukkan bahwa Anda mencari pemilik baru. Setelah transfer selesai,"
+" aplikasi akan otomatis ditandai kembali sebagai tidak orphaned/dipelihara."
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:20
 msgid "Ownership transfer status"
