@@ -67,12 +67,8 @@
     line-height: 40px;
 }
 
-.carousel-inner:not(.fullscreen) .item.active:has(img) {
+.carousel-inner .lightbox-trigger {
     cursor: zoom-in;
-}
-
-.fullscreen  {
-    cursor: zoom-out;
 }
 
 .carousel-inner img,
@@ -91,5 +87,134 @@
 @media screen and (max-width: 991px) {
     span.control-text {
         display: none !important;
+    }
+}
+
+body:has(.lightbox[open]) {
+    overflow: hidden;
+}
+
+.lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 64px 80px;
+    border: 0;
+    background: transparent;
+    color: var(--color-main-text);
+    touch-action: pinch-zoom;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--border-radius-large);
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next,
+.lightbox-counter {
+    position: absolute;
+    margin: 0;
+    border: 0;
+    border-radius: var(--border-radius-pill);
+    background-color: var(--color-main-background);
+    color: var(--color-main-text);
+    box-shadow: 0 0 6px var(--color-box-shadow);
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background-color: var(--color-background-hover);
+}
+
+.lightbox-close {
+    top: 10px;
+    right: 10px;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-prev {
+    left: 18px;
+}
+
+.lightbox-next {
+    right: 18px;
+}
+
+.lightbox-prev .icon,
+.lightbox-next .icon {
+    width: 28px;
+    height: 28px;
+}
+
+.lightbox-counter {
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.lightbox-single .lightbox-prev,
+.lightbox-single .lightbox-next,
+.lightbox-single .lightbox-counter {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+    .lightbox {
+        padding: 64px 8px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        top: auto;
+        bottom: 8px;
+        transform: none;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
     }
 }

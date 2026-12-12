@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import screenfull from 'screenfull';
 import {fetchDescription} from '../../api/Api';
 import {
     getMetaValueOrThrow, id, idOrThrow, queryOrThrow, ready,
 } from '../../dom/Facades';
+import {bindGalleryLightbox} from '../dom/Lightbox';
 import {loadUserRating, loadUserRatings, ratingConfig} from '../dom/Ratings';
 
 ready.then(() => {
@@ -46,18 +46,7 @@ ready.then(() => {
         loadUserRatings(ratingUrl, urlParams.get('bad_comment_lang') || currentLang, fallbackLang, config);
     });
 
-    // fullscreen bindings (images only; skip iframe video slides)
-    id('app-gallery-container', HTMLElement).ifPresent((gallery) => {
-        const item = queryOrThrow('.carousel-inner', HTMLElement, gallery);
-        item.addEventListener('click', (event: MouseEvent) => {
-            const target = event.target as HTMLElement | null;
-            if (target && (target.tagName === 'IFRAME' || target.closest('iframe'))) {
-                return;
-            }
-            if (screenfull && screenfull.isEnabled) {
-                item.classList.toggle('fullscreen');
-                screenfull?.toggle(gallery);
-            }
-        });
+    id('app-gallery-lightbox', HTMLDialogElement).ifPresent((dialog) => {
+        bindGalleryLightbox(idOrThrow('app-gallery', HTMLElement), dialog);
     });
 });
