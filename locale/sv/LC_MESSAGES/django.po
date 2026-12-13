@@ -2,7 +2,7 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Erik Lennartsson, 2026
 # Andy Scherzinger <info@andy-scherzinger.de>, 2026
@@ -24,32 +24,31 @@
 # Yngve Levinsen, 2026
 # Filip Bengtsson, 2026
 # Magnus Höglund, 2026
-# Daniel Nylander <po@danielnylander.se>, 2026
 # Jonatan Nyberg, 2026
-#
+# Daniel Nylander <po@danielnylander.se>, 2026
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:04-0600\n"
+"POT-Creation-Date: 2026-12-08 21:21-0600\n"
 "PO-Revision-Date: 2016-09-05 12:43+0000\n"
-"Last-Translator: Jonatan Nyberg, 2026\n"
-"Language-Team: Swedish (https://app.transifex.com/nextcloud/teams/64236/"
-"sv/)\n"
-"Language: sv\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2026\n"
+"Language-Team: Swedish (https://app.transifex.com/nextcloud/teams/64236/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: nextcloudappstore/core/admin.py:84
 msgid "certificate"
-msgstr ""
+msgstr "certifikat"
 
 #: nextcloudappstore/core/admin.py:89
 msgid "Expires within 60 days"
-msgstr ""
+msgstr "Upphör att gälla inom 60 dagar"
 
 #: nextcloudappstore/core/admin.py:90
 msgid "Expired"
@@ -57,22 +56,22 @@ msgstr "Utgången"
 
 #: nextcloudappstore/core/admin.py:147 nextcloudappstore/core/admin.py:157
 msgid "Certificate expires"
-msgstr ""
+msgstr "Certifikatet upphör att gälla"
 
 #: nextcloudappstore/core/admin.py:166
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:13
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:61
 msgid "Renew certificate"
-msgstr ""
+msgstr "Förnya certifikat"
 
 #: nextcloudappstore/core/admin.py:197
 msgid "The certificate was renewed. All releases were kept."
-msgstr ""
+msgstr "Certifikatet har förnyats. Alla versioner har bevarats."
 
 #: nextcloudappstore/core/admin.py:206
 #, python-format
 msgid "Renew certificate: %(app)s"
-msgstr ""
+msgstr "Förnya certifikat: %(app)s"
 
 #: nextcloudappstore/core/feeds.py:19
 msgid "Newest app releases"
@@ -126,33 +125,35 @@ msgstr "Nattlig"
 
 #: nextcloudappstore/core/forms.py:55
 msgid "App ID"
-msgstr ""
+msgstr "App-ID"
 
 #: nextcloudappstore/core/forms.py:63
 msgid "e.g. news"
-msgstr ""
+msgstr "t.ex. news"
 
 #: nextcloudappstore/core/forms.py:67
 msgid ""
 "Must start with a lowercase letter, contain only lowercase letters, digits, "
 "and underscores, and not end with an underscore (max 32 characters)."
 msgstr ""
+"Måste börja med en liten bokstav, endast innehålla små bokstäver, siffror "
+"och understreck och får inte sluta med ett understreck (högst 32 tecken)."
 
 #: nextcloudappstore/core/forms.py:72
 msgid "Repository URL"
-msgstr ""
+msgstr "URL till kodförrådet"
 
 #: nextcloudappstore/core/forms.py:74
 msgid "https://github.com/nextcloud/app"
-msgstr ""
+msgstr "https://github.com/nextcloud/app"
 
 #: nextcloudappstore/core/forms.py:75
 msgid "Link to the app's source code repository."
-msgstr ""
+msgstr "Länk till appens källkodsförråd."
 
 #: nextcloudappstore/core/forms.py:79
 msgid "Certificate signing request (CSR)"
-msgstr ""
+msgstr "Begäran om certifikatsignering (CSR)"
 
 #: nextcloudappstore/core/forms.py:81
 msgid ""
@@ -160,6 +161,9 @@ msgid ""
 "the documentation specifies. The private key is downloaded to your device "
 "and never uploaded."
 msgstr ""
+"Skapa ett nyckelpar i webbläsaren eller klistra in en befintlig CSR som har "
+"skapats enligt dokumentationen. Den privata nyckeln laddas ned till din "
+"enhet och laddas aldrig upp."
 
 #: nextcloudappstore/core/forms.py:90
 msgid "Public certificate"
@@ -169,17 +173,17 @@ msgstr "Offentligt certifikat"
 msgid ""
 "Usually stored in ~/.nextcloud/certificates/APP_ID.crt where APP_ID is your "
 "app's ID. If you do not have a certificate you need to create a certificate "
-"sign request (CSR) first, which should be posted on the <a href=\"https://"
-"github.com/nextcloud/app-certificate-requests\" rel=\"noreferrer "
-"noopener\">certificate repository</a> (follow the README). You can generate "
-"the CSR by executing the following command:"
+"sign request (CSR) first, which should be posted on the <a "
+"href=\"https://github.com/nextcloud/app-certificate-requests\" "
+"rel=\"noreferrer noopener\">certificate repository</a> (follow the README). "
+"You can generate the CSR by executing the following command:"
 msgstr ""
 "Lagras vanligtvis i ~/.nextcloud/certificates/APP_ID.crt, där APP_ID är "
 "appens ID. Om du inte har något certifikat måste du först skapa en begäran "
-"om certifikatsignering (CSR), som ska publiceras i <a href=\"https://github."
-"com/nextcloud/app-certificate-requests\" rel=\"noreferrer "
-"noopener\">certifikatarkivet</a> (följ instruktionerna i README-filen). Du "
-"kan generera CSR-begäran genom att köra följande kommando:"
+"om certifikatsignering (CSR), som ska publiceras i <a "
+"href=\"https://github.com/nextcloud/app-certificate-requests\" "
+"rel=\"noreferrer noopener\">certifikatarkivet</a> (följ instruktionerna i "
+"README-filen). Du kan generera CSR-begäran genom att köra följande kommando:"
 
 #: nextcloudappstore/core/forms.py:105
 msgid "Signature over your app's ID"
@@ -187,9 +191,11 @@ msgstr "Signatur för appens ID"
 
 #: nextcloudappstore/core/forms.py:107
 msgid ""
-"Generate the signature in the browser from your private key (APP_ID.key), or "
-"paste a signature created with:"
+"Generate the signature in the browser from your private key (APP_ID.key), or"
+" paste a signature created with:"
 msgstr ""
+"Skapa signaturen i webbläsaren med din privata nyckel (APP_ID.key) eller "
+"klistra in en signatur som har skapats med:"
 
 #: nextcloudappstore/core/forms.py:113
 msgid "Mark app as enterprise-only"
@@ -221,13 +227,15 @@ msgstr "Kommentar"
 #: nextcloudappstore/core/forms.py:162
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:52
 msgid "Renewed certificate"
-msgstr ""
+msgstr "Förnyat certifikat"
 
 #: nextcloudappstore/core/forms.py:183
 msgid ""
 "The certificate contains a different public key. A renewal keeps the key; a "
 "new key has to be registered by the app owner."
 msgstr ""
+"Certifikatet innehåller en annan offentlig nyckel. Vid förnyelse behålls "
+"nyckeln; appägaren måste registrera en ny nyckel."
 
 #: nextcloudappstore/core/models.py:143
 msgid "ID"
@@ -377,8 +385,8 @@ msgid ""
 msgstr ""
 "Valfritt, endast för appbutikens administratörer. Visas som datum för den "
 "senaste uppdateringen i stället för datumet för den senaste versionen, "
-"vilket aldrig anges för integrationer eftersom de inte laddar upp versioner. "
-"Används endast för visning, inte för cachelagring, sortering eller API:et."
+"vilket aldrig anges för integrationer eftersom de inte laddar upp versioner."
+" Används endast för visning, inte för cachelagring, sortering eller API:et."
 
 #: nextcloudappstore/core/models.py:190
 #: nextcloudappstore/core/templates/app/releases.html:100
@@ -453,13 +461,15 @@ msgstr "Svara"
 
 #: nextcloudappstore/core/models.py:465
 msgid ""
-"Reply from the app owner in Markdown. One reply per rating; editing replaces "
-"it."
+"Reply from the app owner in Markdown. One reply per rating; editing replaces"
+" it."
 msgstr ""
+"Svar från appägaren i Markdown. Ett svar per omdöme; om du redigerar svaret "
+"ersätts det."
 
 #: nextcloudappstore/core/models.py:467
 msgid "Replied at"
-msgstr ""
+msgstr "Besvarat"
 
 #: nextcloudappstore/core/models.py:471
 msgid "App rating"
@@ -872,8 +882,8 @@ msgstr "Har en version"
 
 #: nextcloudappstore/core/models.py:949
 msgid ""
-"If true, this is an actual released Nextcloud version that can be downloaded "
-"as an archive. If false, the release is either a pre-release, or not "
+"If true, this is an actual released Nextcloud version that can be downloaded"
+" as an archive. If false, the release is either a pre-release, or not "
 "available for download anymore."
 msgstr ""
 "Om det är sant är detta en faktisk släppt Nextcloud-version som kan hämtas "
@@ -931,18 +941,15 @@ msgstr "För många försök. Försök igen om några minuter."
 msgid ""
 "Greetings from the %(site_name)s!\n"
 "\n"
-"You're receiving this email because user %(user_display)s has linked this "
-"email address to their account at %(site_domain)s.\n"
+"You're receiving this email because user %(user_display)s has linked this email address to their account at %(site_domain)s.\n"
 "\n"
 "To confirm this is correct, go to %(activate_url)s\n"
 "\n"
-"If you do not have an account at %(site_domain)s, simply ignore this "
-"message.\n"
+"If you do not have an account at %(site_domain)s, simply ignore this message.\n"
 msgstr ""
 "Hej från %(site_name)s!\n"
 "\n"
-"Du får det här e-postmeddelandet eftersom användaren %(user_display)s har "
-"kopplat e-postadressen till sitt konto på %(site_domain)s.\n"
+"Du får det här e-postmeddelandet eftersom användaren %(user_display)s har kopplat e-postadressen till sitt konto på %(site_domain)s.\n"
 "\n"
 "Bekräfta att detta stämmer genom att gå till %(activate_url)s\n"
 "\n"
@@ -981,8 +988,8 @@ msgid ""
 "This email confirmation link expired or is invalid. Please <a "
 "href=\"%(email_url)s\">issue a new email confirmation request</a>."
 msgstr ""
-"Bekräftelselänken för e-postadressen har upphört att gälla eller är ogiltig. "
-"<a href=\"%(email_url)s\">Begär en ny bekräftelselänk</a>."
+"Bekräftelselänken för e-postadressen har upphört att gälla eller är ogiltig."
+" <a href=\"%(email_url)s\">Begär en ny bekräftelselänk</a>."
 
 #: nextcloudappstore/core/templates/account/login.html:8
 #: nextcloudappstore/core/templates/account/login.html:15
@@ -1024,8 +1031,8 @@ msgid ""
 "Forgotten your password? Enter your email address below, and we'll send you "
 "an email allowing you to reset it."
 msgstr ""
-"Har du glömt ditt lösenord? Ange din e-postadress nedan så skickar vi ett e-"
-"postmeddelande med information om hur du återställer det."
+"Har du glömt ditt lösenord? Ange din e-postadress nedan så skickar vi ett "
+"e-postmeddelande med information om hur du återställer det."
 
 #: nextcloudappstore/core/templates/account/password_reset.html:27
 msgid "Reset My Password"
@@ -1040,9 +1047,9 @@ msgid ""
 "We have sent you an email. If you have not received it please check your "
 "spam folder. Otherwise contact us if you do not receive it in a few minutes."
 msgstr ""
-"Vi har skickat ett e-postmeddelande till dig. Kontrollera skräppostmappen om "
-"du inte har fått det. Kontakta oss om det fortfarande inte kommer inom några "
-"minuter."
+"Vi har skickat ett e-postmeddelande till dig. Kontrollera skräppostmappen om"
+" du inte har fått det. Kontakta oss om det fortfarande inte kommer inom "
+"några minuter."
 
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:11
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:15
@@ -1061,8 +1068,8 @@ msgstr "Ogiltig API-token"
 #, python-format
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
-"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
-"a>."
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password "
+"reset</a>."
 msgstr ""
 "Länken för lösenordsåterställning var ogiltig, möjligen eftersom den redan "
 "hade använts. Begär en <a href=\"%(passwd_reset_url)s\">ny "
@@ -1103,7 +1110,7 @@ msgstr "Hem"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:20
 msgid "Current certificate"
-msgstr ""
+msgstr "Aktuellt certifikat"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:24
 msgid "Expires"
@@ -1115,29 +1122,38 @@ msgstr "Serienummer"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:36
 msgid "Key fingerprint"
-msgstr ""
+msgstr "Nyckelns fingeravtryck"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:39
 msgid ""
 "SHA-256 of the public key. A renewed certificate keeps this fingerprint."
 msgstr ""
+"SHA-256-hash av den offentliga nyckeln. Fingeravtrycket behålls när "
+"certifikatet förnyas."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:43
 msgid "The current certificate cannot be read, so it cannot be renewed here."
 msgstr ""
+"Det går inte att läsa det aktuella certifikatet, så det kan inte förnyas "
+"här."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:54
 msgid ""
 "Paste the renewed public certificate (APP_ID.crt). It must be signed by "
-"Nextcloud, be issued for this app and contain the same key. All releases are "
-"kept."
+"Nextcloud, be issued for this app and contain the same key. All releases are"
+" kept."
 msgstr ""
+"Klistra in det förnyade offentliga certifikatet (APP_ID.crt). Det måste vara"
+" signerat av Nextcloud, utfärdat för den här appen och innehålla samma "
+"nyckel. Alla versioner bevaras."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:55
 msgid ""
 "A certificate with a different key is refused here. A new key has to be "
 "registered by the app owner, which deletes all releases."
 msgstr ""
+"Ett certifikat med en annan nyckel godtas inte här. Appägaren måste "
+"registrera den nya nyckeln, vilket tar bort alla versioner."
 
 #: nextcloudappstore/core/templates/app/base.html:12
 msgid "App categories"
@@ -1181,8 +1197,8 @@ msgid ""
 "the Nextcloud Server the app will be updated to the latest version "
 "automatically."
 msgstr ""
-"Den distribueras inte längre aktivt via appbutiken, men när Nextcloud Server "
-"uppdateras uppdateras appen automatiskt till den senaste versionen."
+"Den distribueras inte längre aktivt via appbutiken, men när Nextcloud Server"
+" uppdateras uppdateras appen automatiskt till den senaste versionen."
 
 #: nextcloudappstore/core/templates/app/detail.html:75
 msgid "This app has been marked as deprecated."
@@ -1327,11 +1343,11 @@ msgstr "OK"
 #: nextcloudappstore/core/templates/app/detail.html:283
 #, python-format
 msgid "Reply from %(owner_name)s (app owner)"
-msgstr ""
+msgstr "Svar från %(owner_name)s (appägare)"
 
 #: nextcloudappstore/core/templates/app/detail.html:283
 msgid "Reply from the app owner"
-msgstr ""
+msgstr "Svar från appägaren"
 
 #: nextcloudappstore/core/templates/app/detail.html:301
 #: nextcloudappstore/core/templates/app/detail.html:315
@@ -1349,21 +1365,24 @@ msgstr "Ta bort spamkommentar"
 
 #: nextcloudappstore/core/templates/app/detail.html:325
 msgid "Edit reply"
-msgstr ""
+msgstr "Redigera svar"
 
 #: nextcloudappstore/core/templates/app/detail.html:329
 msgid "Your reply"
-msgstr ""
+msgstr "Ditt svar"
 
 #: nextcloudappstore/core/templates/app/detail.html:330
 msgid ""
 "Reply to this comment, for example to say that a reported issue is fixed. "
 "Markdown is supported. You can reply once and edit your reply later."
 msgstr ""
+"Svara på den här kommentaren, till exempel för att berätta att ett "
+"rapporterat problem har åtgärdats. Markdown stöds. Du kan svara en gång och "
+"redigera svaret senare."
 
 #: nextcloudappstore/core/templates/app/detail.html:332
 msgid "Save reply"
-msgstr ""
+msgstr "Spara svar"
 
 #: nextcloudappstore/core/templates/app/detail.html:333
 msgid "Cancel"
@@ -1371,7 +1390,7 @@ msgstr "Avbryt"
 
 #: nextcloudappstore/core/templates/app/detail.html:336
 msgid "Delete reply"
-msgstr ""
+msgstr "Ta bort svar"
 
 #: nextcloudappstore/core/templates/app/detail.html:348
 msgid "No comments found."
@@ -1395,17 +1414,18 @@ msgstr "Din kommentar"
 
 #: nextcloudappstore/core/templates/app/detail.html:375
 msgid ""
-"Rating comments support <a rel=\"noopener noreferrer\" href=\"https://"
-"daringfireball.net/projects/markdown/syntax\">Markdown</a>. Do not use "
-"rating comments to report bugs or request features. Neither developers nor "
-"users will be notified of your comment. A rating without a comment still "
-"counts, but will not be listed below."
+"Rating comments support <a rel=\"noopener noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a>. "
+"Do not use rating comments to report bugs or request features. Neither "
+"developers nor users will be notified of your comment. A rating without a "
+"comment still counts, but will not be listed below."
 msgstr ""
-"Betygskommentarer har stöd för <a rel=\"noopener noreferrer\" href=\"https://"
-"daringfireball.net/projects/markdown/syntax\">Markdown</a>. Använd inte "
-"betygskommentarer för att rapportera fel eller föreslå funktioner. Varken "
-"utvecklare eller användare får någon avisering om kommentaren. Ett betyg "
-"utan kommentar räknas fortfarande, men visas inte nedan."
+"Betygskommentarer har stöd för <a rel=\"noopener noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a>. "
+"Använd inte betygskommentarer för att rapportera fel eller föreslå "
+"funktioner. Varken utvecklare eller användare får någon avisering om "
+"kommentaren. Ett betyg utan kommentar räknas fortfarande, men visas inte "
+"nedan."
 
 #: nextcloudappstore/core/templates/app/detail.html:380
 msgid "Update rating"
@@ -1437,8 +1457,8 @@ msgid ""
 "Download counts are retrieved live from GitHub and reflect the total number "
 "of times each release asset has been downloaded."
 msgstr ""
-"Nedladdningsantal hämtas direkt från GitHub och visar hur många gånger varje "
-"resurs i en utgåva har laddats ner."
+"Nedladdningsantal hämtas direkt från GitHub och visar hur många gånger varje"
+" resurs i en utgåva har laddats ner."
 
 #: nextcloudappstore/core/templates/app/downloads.html:25
 msgid "Channel"
@@ -1529,7 +1549,8 @@ msgstr "Mina appar"
 #: nextcloudappstore/core/templates/app/list.html:117
 #, python-format
 msgid "No apps found for search \"<em>%(query)s</em>\" in %(category)s."
-msgstr "Inga appar hittades för sökningen ”<em>%(query)s</em>” i %(category)s."
+msgstr ""
+"Inga appar hittades för sökningen ”<em>%(query)s</em>” i %(category)s."
 
 #: nextcloudappstore/core/templates/app/list.html:119
 #, python-format
@@ -1538,11 +1559,11 @@ msgstr "Inga appar hittades för sökningen ”<em>%(query)s</em>”."
 
 #: nextcloudappstore/core/templates/app/partials/generate-csr-button.html:7
 msgid "Generate key and CSR"
-msgstr ""
+msgstr "Skapa nyckel och CSR"
 
 #: nextcloudappstore/core/templates/app/partials/sign-button.html:7
 msgid "Generate signature from private key in browser"
-msgstr ""
+msgstr "Skapa signatur från den privata nyckeln i webbläsaren"
 
 #: nextcloudappstore/core/templates/app/register.html:7
 #: nextcloudappstore/core/templates/app/register.html:16
@@ -1556,22 +1577,31 @@ msgid ""
 "You first need to <a href=\"%(submit_url)s\">submit your app for review</a> "
 "before registering it here."
 msgstr ""
+"Du måste först <a href=\"%(submit_url)s\">skicka in appen för granskning</a>"
+" innan du registrerar den här."
 
 #: nextcloudappstore/core/templates/app/register.html:20
 msgid ""
 "For more information on how to obtain the certificate and create the "
-"signature, check out the <a href=\"https://nextcloudappstore.readthedocs.io/"
-"en/latest/developer.html\" rel=\"noopener noreferrer\">app developer guide</"
-"a>."
+"signature, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
+"Mer information om hur du får certifikatet och skapar signaturen finns i <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">utvecklarguiden för appar</a>."
 
 #: nextcloudappstore/core/templates/app/register.html:21
 msgid ""
-"This form can also be used to update existing certificates, however only the "
-"app owner is allowed to do so. Updating an app certificate with a different "
-"key will delete all of its already uploaded releases! A renewed certificate "
-"with the same key keeps them."
+"This form can also be used to update existing certificates, however only the"
+" app owner is allowed to do so. Updating an app certificate with a different"
+" key will delete all of its already uploaded releases! A renewed certificate"
+" with the same key keeps them."
 msgstr ""
+"Formuläret kan även användas för att uppdatera befintliga certifikat, men "
+"bara appägaren får göra det. Om appcertifikatet uppdateras med en annan "
+"nyckel tas alla redan uppladdade versioner bort! Ett förnyat certifikat med "
+"samma nyckel bevarar dem."
 
 #: nextcloudappstore/core/templates/app/register.html:24
 #, python-format
@@ -1579,6 +1609,8 @@ msgid ""
 "Could not load the public certificate for \"%(app_id)s\" from the "
 "certificate repository. Paste the contents of APP_ID.crt manually."
 msgstr ""
+"Det gick inte att läsa in det offentliga certifikatet för \"%(app_id)s\" "
+"från certifikatarkivet. Klistra in innehållet i APP_ID.crt manuellt."
 
 #: nextcloudappstore/core/templates/app/register.html:28
 msgid "Not a public certificate"
@@ -1590,27 +1622,31 @@ msgstr "Appen har registrerats."
 
 #: nextcloudappstore/core/templates/app/register.html:30
 msgid "Paste or load a public certificate first."
-msgstr ""
+msgstr "Klistra först in eller läs in ett offentligt certifikat."
 
 #: nextcloudappstore/core/templates/app/register.html:31
 msgid "Could not determine the app ID from the certificate."
-msgstr ""
+msgstr "Det gick inte att fastställa app-ID:t från certifikatet."
 
 #: nextcloudappstore/core/templates/app/register.html:32
 msgid ""
 "Not a valid RSA private key or could not be parsed by your browser. Confirm "
 "it is the correct file or try locally."
 msgstr ""
+"Det här är inte en giltig privat RSA-nyckel eller så kunde webbläsaren inte "
+"tolka den. Kontrollera att det är rätt fil eller försök lokalt."
 
 #: nextcloudappstore/core/templates/app/register.html:33
 msgid ""
 "Could not generate the signature. Check that the private key matches the "
 "certificate."
 msgstr ""
+"Det gick inte att skapa signaturen. Kontrollera att den privata nyckeln "
+"motsvarar certifikatet."
 
 #: nextcloudappstore/core/templates/app/register.html:34
 msgid "Signature generated."
-msgstr ""
+msgstr "Signaturen har skapats."
 
 #: nextcloudappstore/core/templates/app/releases.html:24
 msgid "Change"
@@ -1654,56 +1690,68 @@ msgstr "Generera och hämta"
 #: nextcloudappstore/core/templates/app/submit.html:15
 #: nextcloudappstore/core/templates/nav.html:43
 msgid "Submit app for review"
-msgstr ""
+msgstr "Skicka in appen för granskning"
 
 #: nextcloudappstore/core/templates/app/submit.html:17
 msgid ""
-"For more details, check out the <a href=\"https://nextcloudappstore."
-"readthedocs.io/en/latest/developer.html\" rel=\"noopener noreferrer\">app "
-"developer guide</a>."
+"For more details, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
+"Mer information finns i <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">utvecklarguiden för appar</a>."
 
 #: nextcloudappstore/core/templates/app/submit.html:18
 msgid ""
 "Provide your app ID, a link to the source repository, and a certificate "
 "signing request (CSR). You can generate a private key and CSR in the "
-"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or "
-"some other secure location and keep it secret."
+"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or"
+" some other secure location and keep it secret."
 msgstr ""
+"Ange app-ID, en länk till källkodsförrådet och en begäran om "
+"certifikatsignering (CSR). Du kan skapa en privat nyckel och CSR i "
+"webbläsaren. Spara den privata nyckeln i "
+"<code>~/.nextcloud/certificates/</code> eller på en annan säker plats och "
+"håll den hemlig."
 
 #: nextcloudappstore/core/templates/app/submit.html:21
 msgid "App submitted for review."
-msgstr ""
+msgstr "Appen har skickats in för granskning."
 
 #: nextcloudappstore/core/templates/app/submit.html:22
 msgid "Track the pull request for progress."
-msgstr ""
+msgstr "Följ pull-begäran för att se hur det går."
 
 #: nextcloudappstore/core/templates/app/submit.html:23
 msgid "Not a certificate signing request."
-msgstr ""
+msgstr "Det här är ingen begäran om certifikatsignering."
 
 #: nextcloudappstore/core/templates/app/submit.html:24
 msgid "Enter a valid HTTP or HTTPS URL."
-msgstr ""
+msgstr "Ange en giltig HTTP- eller HTTPS-URL."
 
 #: nextcloudappstore/core/templates/app/submit.html:25
 msgid "Enter an app ID."
-msgstr ""
+msgstr "Ange ett app-ID."
 
 #: nextcloudappstore/core/templates/app/submit.html:26
 msgid ""
 "App ID must start with a lowercase letter, contain only lowercase letters, "
 "digits, and underscores, and not end with an underscore."
 msgstr ""
+"App-ID:t måste börja med en liten bokstav, endast innehålla små bokstäver, "
+"siffror och understreck och inte sluta med ett understreck."
 
 #: nextcloudappstore/core/templates/app/submit.html:27
 msgid "App ID must be at most 32 characters."
-msgstr ""
+msgstr "App-ID:t får vara högst 32 tecken långt."
 
 #: nextcloudappstore/core/templates/app/submit.html:28
 msgid "Could not generate key and CSR. Try again or use openssl."
 msgstr ""
+"Det gick inte att skapa nyckeln och CSR:en. Försök igen eller använd "
+"OpenSSL."
 
 #: nextcloudappstore/core/templates/app/submit.html:29
 #, python-brace-format
@@ -1711,10 +1759,12 @@ msgid ""
 "Private key downloaded as {app_id}.key. CSR filled in above. Keep the key "
 "file secret."
 msgstr ""
+"Den privata nyckeln har laddats ned som {app_id}.key. CSR-fältet ovan har "
+"fyllts i. Håll nyckelfilen hemlig."
 
 #: nextcloudappstore/core/templates/app/submit.html:36
 msgid "Submit for review"
-msgstr ""
+msgstr "Skicka in för granskning"
 
 #: nextcloudappstore/core/templates/app/upload.html:8
 #: nextcloudappstore/core/templates/app/upload.html:16
@@ -1733,9 +1783,9 @@ msgid ""
 "href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
 "rel=\"noopener norefferer\">app developer guide</a>."
 msgstr ""
-"Mer information om hur du skapar signaturen finns i <a href=\"https://"
-"nextcloudappstore.readthedocs.io/en/latest/developer.html\" rel=\"noopener "
-"norefferer\">guiden för apputvecklare</a>."
+"Mer information om hur du skapar signaturen finns i <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener norefferer\">guiden för apputvecklare</a>."
 
 #: nextcloudappstore/core/templates/app/upload.html:28
 msgid "Upload"
@@ -1829,8 +1879,7 @@ msgstr "Logga ut"
 #, python-format
 msgid ""
 "You are about to use your %(provider_name)s account to login to\n"
-"            %(site_name)s. As a final step, please complete the following "
-"form:"
+"            %(site_name)s. As a final step, please complete the following form:"
 msgstr ""
 "Du håller på att använda ditt %(provider_name)s-konto för att logga in på\n"
 "            %(site_name)s. Fyll i följande formulär som ett sista steg:"
@@ -2097,7 +2146,8 @@ msgstr "Logga in via %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:24
 #, python-format
-msgid "You are about to sign in using a third-party account from %(provider)s."
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
 msgstr "Du håller på att logga in med ett tredjepartskonto från %(provider)s."
 
 #: nextcloudappstore/templates/socialaccount/login.html:31
@@ -2121,8 +2171,8 @@ msgid ""
 "I would like to receive app developer news and updates from Nextcloud by "
 "email"
 msgstr ""
-"Jag vill få nyheter och uppdateringar för apputvecklare från Nextcloud via e-"
-"post."
+"Jag vill få nyheter och uppdateringar för apputvecklare från Nextcloud via "
+"e-post."
 
 #: nextcloudappstore/user/forms.py:43
 msgid "Your email address"
@@ -2184,8 +2234,8 @@ msgstr ""
 
 #: nextcloudappstore/user/signals.py:62
 msgid ""
-"Could not send the password change notification email. Your password was not "
-"changed."
+"Could not send the password change notification email. Your password was not"
+" changed."
 msgstr ""
 "Det gick inte att skicka e-postmeddelandet om lösenordsändringen. Ditt "
 "lösenord ändrades inte."
@@ -2203,21 +2253,15 @@ msgstr "API-token"
 #: nextcloudappstore/user/templates/user/api-token.html:18
 msgid ""
 "\n"
-"                The API token can be used for authentication when calling "
-"the Nextcloud app store\n"
-"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/"
-"restapi.html\">REST API</a>.\n"
-"                Make sure to keep it secret. A new token can be generated "
-"below, rendering the old token invalid.\n"
+"                The API token can be used for authentication when calling the Nextcloud app store\n"
+"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">REST API</a>.\n"
+"                Make sure to keep it secret. A new token can be generated below, rendering the old token invalid.\n"
 "            "
 msgstr ""
 "\n"
-"                API-tokenen kan användas för autentisering vid anrop till "
-"Nextcloud-appbutikens\n"
-"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/"
-"restapi.html\">REST-API</a>.\n"
-"                Håll den hemlig. En ny token kan genereras nedan, vilket gör "
-"den gamla tokenen ogiltig.\n"
+"                API-tokenen kan användas för autentisering vid anrop till Nextcloud-appbutikens\n"
+"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">REST-API</a>.\n"
+"                Håll den hemlig. En ny token kan genereras nedan, vilket gör den gamla tokenen ogiltig.\n"
 "            "
 
 #: nextcloudappstore/user/templates/user/api-token.html:25
@@ -2309,8 +2353,8 @@ msgstr ""
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:13
 msgid ""
 "If an app is superseded by another app, you can mark the prior app as "
-"deprecated here. This will add a warning banner to the app's details page in "
-"the App Store and in Nextcloud Apps."
+"deprecated here. This will add a warning banner to the app's details page in"
+" the App Store and in Nextcloud Apps."
 msgstr ""
 "Om en app ersätts av en annan kan du markera den tidigare appen som "
 "föråldrad här. Då visas en varningsbanderoll på appens detaljsida i "
@@ -2318,11 +2362,11 @@ msgstr ""
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:14
 msgid ""
-"Optionally, you can also add the ID of the superseding app, which will add a "
-"link to such app to the warning banner."
+"Optionally, you can also add the ID of the superseding app, which will add a"
+" link to such app to the warning banner."
 msgstr ""
-"Du kan även lägga till ID för den efterträdande appen, vilket skapar en länk "
-"till den appen från varningsmeddelandet."
+"Du kan även lägga till ID för den efterträdande appen, vilket skapar en länk"
+" till den appen från varningsmeddelandet."
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:20
 msgid "Status"
@@ -2419,11 +2463,11 @@ msgstr "Om du ändrar lösenordet genereras även en ny API-token!"
 
 #: nextcloudappstore/user/templates/user/password.html:25
 msgid ""
-"You seem to be using an account registered with a third-party provider. Your "
-"password can therefore <strong>not</strong> be changed from this page."
+"You seem to be using an account registered with a third-party provider. Your"
+" password can therefore <strong>not</strong> be changed from this page."
 msgstr ""
-"Du verkar använda ett konto som är registrerat hos en tredjepartsleverantör. "
-"Ditt lösenord kan därför <strong>inte</strong> ändras från den här sidan."
+"Du verkar använda ett konto som är registrerat hos en tredjepartsleverantör."
+" Ditt lösenord kan därför <strong>inte</strong> ändras från den här sidan."
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:8
 #: nextcloudappstore/user/templates/user/transfer-apps.html:11
@@ -2437,14 +2481,14 @@ msgid ""
 "page in the app developer menu."
 msgstr ""
 "För att överföra en app till en ny ägare måste du först låsa upp appen. Den "
-"nya ägaren kan sedan ta kontroll över den genom att registrera appen på nytt "
-"på registreringssidan i menyn för apputvecklare."
+"nya ägaren kan sedan ta kontroll över den genom att registrera appen på nytt"
+" på registreringssidan i menyn för apputvecklare."
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:14
 msgid ""
 "Don't have a new owner yet? You can mark the app as orphaned to indicate "
-"that you are looking for a new owner. Once the transfer is complete, the app "
-"will be automatically marked as un-orphaned/maintained again."
+"that you are looking for a new owner. Once the transfer is complete, the app"
+" will be automatically marked as un-orphaned/maintained again."
 msgstr ""
 "Har du ingen ny ägare ännu? Du kan markera appen som övergiven för att visa "
 "att du söker en ny ägare. När överföringen är klar markeras appen "
