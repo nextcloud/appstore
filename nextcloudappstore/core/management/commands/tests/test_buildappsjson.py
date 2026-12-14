@@ -89,7 +89,14 @@ class BuildAppsJsonTest(TestCase):
             self.assertEqual(0o644, os.stat(path).st_mode & 0o777)
             self.assertEqual(0o644, os.stat(path + ".gz").st_mode & 0o777)
         self.assertEqual(
-            ["community.json", "community.json.gz", "enterprise.json", "enterprise.json.gz"],
+            [
+                "community.json",
+                "community.json.gz",
+                "enterprise.json",
+                "enterprise.json.gz",
+                "screenshots.json",
+                "screenshots.json.gz",
+            ],
             sorted(os.listdir(self.directory)),
         )
 
@@ -100,6 +107,54 @@ class BuildAppsJsonTest(TestCase):
         self.build()
         self.assertEqual(["news"], self.ids(self.community))
         self.assertEqual(["news"], self.ids(self.enterprise))
+
+    def test_writes_the_screenshots_of_all_apps_next_to_the_community_list(self):
+        news = create_app(self.user, "news")
+        governance = create_app(self.user, "governance", is_enterprise_only=True)
+        draft = App.objects.create(pk="draft", owner=self.user)
+        Screenshot.objects.create(app=news, url="https://usercontent.example/news-2", ordering=2)
+        Screenshot.objects.create(app=news, url="https://usercontent.example/news-1", ordering=1)
+        Screenshot.objects.create(
+            app=governance,
+            url="https://usercontent.example/governance",
+            small_thumbnail="https://usercontent.example/governance-small",
+            ordering=1,
+        )
+        Screenshot.objects.create(app=draft, url="https://usercontent.example/draft", ordering=1)
+        output = self.build()
+        screenshots = os.path.join(self.directory, "screenshots.json")
+        self.assertEqual(
+            [
+                {"id": "draft", "screenshots": [{"url": "https://usercontent.example/draft", "smallThumbnail": ""}]},
+                {
+                    "id": "governance",
+                    "screenshots": [
+                        {
+                            "url": "https://usercontent.example/governance",
+                            "smallThumbnail": "https://usercontent.example/governance-small",
+                        }
+                    ],
+                },
+                {
+                    "id": "news",
+                    "screenshots": [
+                        {"url": "https://usercontent.example/news-1", "smallThumbnail": ""},
+                        {"url": "https://usercontent.example/news-2", "smallThumbnail": ""},
+                    ],
+                },
+            ],
+            json.loads(self.read(screenshots)),
+        )
+        self.assertEqual(self.read(screenshots), gzip.decompress(self.read(screenshots + ".gz")))
+        self.assertIn("screenshots: 3 apps with 4 screenshots", output)
+        inode = os.stat(screenshots).st_ino
+        self.assertIn("screenshots: 3 apps with 4 screenshots, unchanged in", self.build(now=1_800_000_100))
+        self.assertEqual(inode, os.stat(screenshots).st_ino)
+
+    def test_writes_no_screenshots_without_the_community_list(self):
+        create_app(self.user, "news")
+        call_command("buildappsjson", f"--enterprise={self.enterprise}", stdout=StringIO())
+        self.assertEqual(["enterprise.json", "enterprise.json.gz"], sorted(os.listdir(self.directory)))
 
     def test_lists_integrations_without_releases(self):
         App.objects.create(pk="outlook", owner=self.user, is_integration=True)
@@ -448,10 +503,14 @@ class BuildAppsJsonTest(TestCase):
         with self.assertRaisesMessage(CommandError, f"{self.directory} is a directory"):
             call_command("buildappsjson", f"--community={self.directory}", stdout=StringIO())
 
-    def test_needs_different_files_for_the_two_lists(self):
+    def test_needs_different_files_for_the_two_lists_and_the_screenshots(self):
         create_app(self.user, "governance", is_enterprise_only=True)
-        for same in (os.path.join(self.directory, ".", "community.json"), self.community + ".gz"):
-            with self.assertRaisesMessage(CommandError, "--community and --enterprise must be different files"):
+        for same in (
+            os.path.join(self.directory, ".", "community.json"),
+            self.community + ".gz",
+            os.path.join(self.directory, "screenshots.json"),
+        ):
+            with self.assertRaisesMessage(CommandError, "--community, --enterprise and the screenshots.json"):
                 call_command(
                     "buildappsjson", f"--community={self.community}", f"--enterprise={same}", stdout=StringIO()
                 )
@@ -468,7 +527,14 @@ class BuildAppsJsonTest(TestCase):
             stdout=StringIO(),
         )
         self.assertEqual(
-            ["community.json", "community.json.gz", "enterprise.json", "enterprise.json.gz"],
+            [
+                "community.json",
+                "community.json.gz",
+                "enterprise.json",
+                "enterprise.json.gz",
+                "screenshots.json",
+                "screenshots.json.gz",
+            ],
             sorted(os.listdir(os.path.join(self.directory, "real"))),
         )
 
@@ -530,7 +596,7 @@ class BuildAppsJsonTest(TestCase):
             patch("os.replace", replace_and_try_locks),
         ):
             self.build()
-        self.assertEqual([True] * 10, locked)
+        self.assertEqual([True] * 14, locked)
 
     def test_keeps_the_temporary_files_of_the_run_that_holds_the_lock(self):
         create_app(self.user, "news")
@@ -552,7 +618,15 @@ class BuildAppsJsonTest(TestCase):
                 file.write("partial")
         self.build()
         self.assertEqual(
-            [".other.json.jkl", "community.json", "community.json.gz", "enterprise.json", "enterprise.json.gz"],
+            [
+                ".other.json.jkl",
+                "community.json",
+                "community.json.gz",
+                "enterprise.json",
+                "enterprise.json.gz",
+                "screenshots.json",
+                "screenshots.json.gz",
+            ],
             sorted(os.listdir(self.directory)),
         )
 
@@ -567,7 +641,14 @@ class BuildAppsJsonTest(TestCase):
         self.assertTrue(any(name.startswith(".community.json.") for name in os.listdir(self.directory)))
         self.build()
         self.assertEqual(
-            ["community.json", "community.json.gz", "enterprise.json", "enterprise.json.gz"],
+            [
+                "community.json",
+                "community.json.gz",
+                "enterprise.json",
+                "enterprise.json.gz",
+                "screenshots.json",
+                "screenshots.json.gz",
+            ],
             sorted(os.listdir(self.directory)),
         )
 
@@ -583,7 +664,8 @@ class BuildAppsJsonTest(TestCase):
             stdout=StringIO(),
         )
         self.assertEqual(
-            ["community.json", "community.json.gz"], sorted(os.listdir(os.path.join(self.directory, "site[1]")))
+            ["community.json", "community.json.gz", "screenshots.json", "screenshots.json.gz"],
+            sorted(os.listdir(os.path.join(self.directory, "site[1]"))),
         )
         self.assertEqual([".community.json.abc123"], os.listdir(os.path.join(self.directory, "site1")))
 
@@ -610,7 +692,7 @@ class BuildAppsJsonTest(TestCase):
 
         with patch("os.replace", record):
             self.build()
-        self.assertEqual([True] * 4, sources)
+        self.assertEqual([True] * 6, sources)
 
     def test_leaves_no_temporary_file_when_a_write_fails(self):
         create_app(self.user, "news")
@@ -620,7 +702,14 @@ class BuildAppsJsonTest(TestCase):
             self.build(now=1_800_000_900)
         self.assertEqual(["news"], self.ids(self.community))
         self.assertEqual(
-            ["community.json", "community.json.gz", "enterprise.json", "enterprise.json.gz"],
+            [
+                "community.json",
+                "community.json.gz",
+                "enterprise.json",
+                "enterprise.json.gz",
+                "screenshots.json",
+                "screenshots.json.gz",
+            ],
             sorted(os.listdir(self.directory)),
         )
 
