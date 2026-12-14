@@ -42,39 +42,31 @@ def get_last_modified(pairs: list[tuple[QuerySet, str]]) -> datetime.datetime | 
 
 
 def apps_etag(request: Any, version: str) -> str:
-    return create_etag(
-        [
-            (filter_enterprise(App.objects.all(), request), "last_release"),
-            (AppReleaseDeleteLog.objects.all(), "last_modified"),
-        ]
-    )
+    return create_etag([
+        (filter_enterprise(App.objects.all(), request), "last_release"),
+        (AppReleaseDeleteLog.objects.all(), "last_modified"),
+    ])
 
 
 def apps_last_modified(request: Any, version: str) -> datetime.datetime | None:
-    return get_last_modified(
-        [
-            (filter_enterprise(App.objects.all(), request), "last_release"),
-            (AppReleaseDeleteLog.objects.all(), "last_modified"),
-        ]
-    )
+    return get_last_modified([
+        (filter_enterprise(App.objects.all(), request), "last_release"),
+        (AppReleaseDeleteLog.objects.all(), "last_modified"),
+    ])
 
 
 def apps_all_etag(request: Any) -> str:
-    return create_etag(
-        [
-            (filter_enterprise(App.objects.all(), request), "last_release"),
-            (AppReleaseDeleteLog.objects.all(), "last_modified"),
-        ]
-    )
+    return create_etag([
+        (filter_enterprise(App.objects.all(), request), "last_release"),
+        (AppReleaseDeleteLog.objects.all(), "last_modified"),
+    ])
 
 
 def apps_all_last_modified(request: Any) -> datetime.datetime | None:
-    return get_last_modified(
-        [
-            (filter_enterprise(App.objects.all(), request), "last_release"),
-            (AppReleaseDeleteLog.objects.all(), "last_modified"),
-        ]
-    )
+    return get_last_modified([
+        (filter_enterprise(App.objects.all(), request), "last_release"),
+        (AppReleaseDeleteLog.objects.all(), "last_modified"),
+    ])
 
 
 def app_etag(request: Any, id: str) -> str:
@@ -83,12 +75,10 @@ def app_etag(request: Any, id: str) -> str:
 
 
 def app_rating_etag(request: Any, id: str) -> str:
-    return create_etag(
-        [
-            (AppRating.objects.filter(app__id=id), "last_modified"),
-            (AppRatingDeleteLog.objects.all(), "last_modified"),
-        ]
-    )
+    return create_etag([
+        (AppRating.objects.filter(app__id=id), "last_modified"),
+        (AppRatingDeleteLog.objects.all(), "last_modified"),
+    ])
 
 
 def categories_etag(request: Any) -> str:
