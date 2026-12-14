@@ -194,6 +194,7 @@ class CreateCertificateRequestPrTest(TestCase):
             csr,
             "https://github.com/example/news",
             "alice",
+            "Alice Smith",
             "dco@nextcloud.com",
         )
 
@@ -201,13 +202,13 @@ class CreateCertificateRequestPrTest(TestCase):
         self.assertEqual("appstore-news", client.create_branch.call_args.args[2])
         self.assertEqual("news/news.csr", client.create_file.call_args.args[2])
         message = client.create_file.call_args.args[4]
-        self.assertIn("Signed-off-by: Nextcloud App Store <dco@nextcloud.com>", message)
+        self.assertIn("Signed-off-by: Alice Smith <dco@nextcloud.com>", message)
         self.assertEqual(
-            {"name": "Nextcloud App Store", "email": "dco@nextcloud.com"},
+            {"name": "Alice Smith", "email": "dco@nextcloud.com"},
             client.create_file.call_args.kwargs["author"],
         )
         self.assertEqual(
-            {"name": "Nextcloud App Store", "email": "dco@nextcloud.com"},
+            {"name": "Alice Smith", "email": "dco@nextcloud.com"},
             client.create_file.call_args.kwargs["committer"],
         )
         client.create_branch.assert_called_once()
@@ -236,6 +237,7 @@ class CreateCertificateRequestPrTest(TestCase):
                 "-----BEGIN CERTIFICATE REQUEST-----\nX\n-----END CERTIFICATE REQUEST-----",
                 "https://github.com/example/news",
                 "alice",
+                "Alice Smith",
                 "dco@nextcloud.com",
             )
 
@@ -257,6 +259,7 @@ class CreateCertificateRequestPrTest(TestCase):
                 "-----BEGIN CERTIFICATE REQUEST-----\nX\n-----END CERTIFICATE REQUEST-----",
                 "https://github.com/example/news",
                 "alice",
+                "Alice Smith",
                 "dco@nextcloud.com",
             )
 
@@ -280,6 +283,7 @@ class CreateCertificateRequestPrTest(TestCase):
                 "-----BEGIN CERTIFICATE REQUEST-----\nX\n-----END CERTIFICATE REQUEST-----",
                 "https://github.com/example/news",
                 "alice",
+                "Alice Smith",
                 "dco@nextcloud.com",
             )
 
@@ -298,6 +302,7 @@ class CreateCertificateRequestPrTest(TestCase):
                 "-----BEGIN CERTIFICATE REQUEST-----\nX\n-----END CERTIFICATE REQUEST-----",
                 "https://github.com/example/news",
                 "alice",
+                "Alice Smith",
                 "dco@nextcloud.com",
             )
 

@@ -6,6 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 import json
 from urllib.parse import urlencode, urlparse
 
+from allauth.account.utils import has_verified_email
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
@@ -390,6 +391,8 @@ class AppSubmitView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["form"] = AppSubmitForm()
+        email = self.request.user.email
+        context["email_verified"] = bool(email) and has_verified_email(self.request.user, email)
         return context
 
 

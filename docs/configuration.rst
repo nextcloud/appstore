@@ -89,8 +89,6 @@ In order to get up a minimal production configuration you can extend the base pr
     # GITHUB_API_TOKEN = None
     # repository that certificate requests are submitted to and certificates are loaded from
     # GITHUB_APP_CERTIFICATE_REPO = 'nextcloud/app-certificate-requests'
-    # author, committer and Signed-off-by email of the certificate request commits
-    # GITHUB_DCO_EMAIL = 'dco@nextcloud.com'
 
     # Only set this parameter if you want to use a different tmp directory for app downloads
     # RELEASE_DOWNLOAD_ROOT = '/other/tmp'

@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from functools import cmp_to_key
 
 import requests
+from allauth.account.utils import has_verified_email
 from django.conf import settings
 from django.db import connection, transaction
 from django.db.models import Count, Prefetch, Q, QuerySet
@@ -305,6 +306,10 @@ class AppSubmitView(APIView):
         if not settings.GITHUB_API_TOKEN:
             raise APIException("Certificate request submission is not configured.")
 
+        dco_email = request.user.email
+        if not dco_email or not has_verified_email(request.user, dco_email):
+            raise ValidationError("Your account email address is not verified. Confirm it before submitting.")
+
         app_id = serializer.validated_data["app_id"]
         if App.objects.filter(pk=app_id).exists():
             raise ValidationError({"app_id": "An app with this ID is already registered."})
@@ -320,7 +325,8 @@ class AppSubmitView(APIView):
                 csr,
                 repository,
                 request.user.get_username(),
-                settings.GITHUB_DCO_EMAIL,
+                request.user.get_full_name() or request.user.get_username(),
+                dco_email,
             )
         except AppCertificateExistsError as exc:
             raise ValidationError("An app with this ID already has a certificate.") from exc
