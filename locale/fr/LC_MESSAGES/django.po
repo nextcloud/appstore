@@ -2,9 +2,8 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
-# Gwendal Raballand <gwendal.raballand@gmail.com>, 2026
 # GreNa, 2026
 # guillaume lewalle <guillaume@lewalle.fr>, 2026
 # Regis Perdreau, 2026
@@ -60,22 +59,21 @@
 # Jérôme HERBINET, 2026
 # Xavier, 2026
 # Yohan HARROCH, 2026
-#
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:46-0600\n"
+"POT-Creation-Date: 2026-12-08 21:21-0600\n"
 "PO-Revision-Date: 2016-09-05 12:43+0000\n"
 "Last-Translator: Yohan HARROCH, 2026\n"
 "Language-Team: French (https://app.transifex.com/nextcloud/teams/64236/fr/)\n"
-"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
-"1000000 == 0 ? 1 : 2;\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 #: nextcloudappstore/core/admin.py:84
 msgid "certificate"
@@ -83,7 +81,7 @@ msgstr "certificat"
 
 #: nextcloudappstore/core/admin.py:89
 msgid "Expires within 60 days"
-msgstr "Expire dans 60 jours"
+msgstr "Expire dans les 60 prochains jours"
 
 #: nextcloudappstore/core/admin.py:90
 msgid "Expired"
@@ -101,7 +99,8 @@ msgstr "Renouveler le certificat"
 
 #: nextcloudappstore/core/admin.py:197
 msgid "The certificate was renewed. All releases were kept."
-msgstr "Le certificat a été renouvelé. Toutes les versions ont été conservées."
+msgstr ""
+"Le certificat a été renouvelé. Toutes les versions ont été conservées."
 
 #: nextcloudappstore/core/admin.py:206
 #, python-format
@@ -209,18 +208,18 @@ msgstr "Certificat public"
 msgid ""
 "Usually stored in ~/.nextcloud/certificates/APP_ID.crt where APP_ID is your "
 "app's ID. If you do not have a certificate you need to create a certificate "
-"sign request (CSR) first, which should be posted on the <a href=\"https://"
-"github.com/nextcloud/app-certificate-requests\" rel=\"noreferrer "
-"noopener\">certificate repository</a> (follow the README). You can generate "
-"the CSR by executing the following command:"
+"sign request (CSR) first, which should be posted on the <a "
+"href=\"https://github.com/nextcloud/app-certificate-requests\" "
+"rel=\"noreferrer noopener\">certificate repository</a> (follow the README). "
+"You can generate the CSR by executing the following command:"
 msgstr ""
 "Habituellement stocké dans ~/.nextcloud/certificates/APP_ID.crt où APP_ID "
-"est l’ID de votre application. Si vous ne disposez pas d’un certificat, vous "
-"devez d’abord créer une demande de signature de certificat (CSR) qui doit "
+"est l’ID de votre application. Si vous ne disposez pas d’un certificat, vous"
+" devez d’abord créer une demande de signature de certificat (CSR) qui doit "
 "être publiée dans le <a href=\"https://github.com/nextcloud/app-certificate-"
-"requests\" rel=\"noreferrer noopener\">dépôt des certificats</a> (suivez les "
-"instructions du README). Vous pouvez générer la CSR en exécutant la commande "
-"suivante :"
+"requests\" rel=\"noreferrer noopener\">dépôt des certificats</a> (suivez les"
+" instructions du README). Vous pouvez générer la CSR en exécutant la "
+"commande suivante :"
 
 #: nextcloudappstore/core/forms.py:105
 msgid "Signature over your app's ID"
@@ -228,11 +227,11 @@ msgstr "Signature sur l’ID de votre application"
 
 #: nextcloudappstore/core/forms.py:107
 msgid ""
-"Generate the signature in the browser from your private key (APP_ID.key), or "
-"paste a signature created with:"
+"Generate the signature in the browser from your private key (APP_ID.key), or"
+" paste a signature created with:"
 msgstr ""
-"Générez la signature dans le navigateur à partir de votre clé privée (APP_ID."
-"key) ou collez une signature créée avec :"
+"Générez la signature dans le navigateur à partir de votre clé privée "
+"(APP_ID.key) ou collez une signature créée avec :"
 
 #: nextcloudappstore/core/forms.py:113
 msgid "Mark app as enterprise-only"
@@ -254,8 +253,8 @@ msgid ""
 "<b>Important</b>: Changing the language will clear your current comment. "
 "Changes will not be saved!"
 msgstr ""
-"<b>Important</b>: Modifier la langue va effacer votre commentaire actuel. "
-"Les changements ne seront pas sauvegardés !"
+"<b>Important</b>: Changer de langue effacera votre commentaire actuel. Les "
+"modifications ne seront pas enregistrées !"
 
 #: nextcloudappstore/core/forms.py:139
 msgid "Comment"
@@ -375,7 +374,7 @@ msgstr "En vedette"
 
 #: nextcloudappstore/core/models.py:171
 msgid "Orphan"
-msgstr "Orphelin"
+msgstr "Orpheline"
 
 #: nextcloudappstore/core/models.py:172
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:28
@@ -422,8 +421,8 @@ msgid ""
 "ordering or the API."
 msgstr ""
 "Facultatif, réservé aux administrateurs du magasin d’applications. Cette "
-"valeur est affichée comme date de dernière mise à jour à la place de la date "
-"de la dernière publication, que les intégrations ne renseignent jamais "
+"valeur est affichée comme date de dernière mise à jour à la place de la date"
+" de la dernière publication, que les intégrations ne renseignent jamais "
 "puisqu’elles ne téléversent pas de versions. À titre purement informatif : "
 "elle n’est utilisée ni pour la mise en cache, ni pour le tri, ni par l’API."
 
@@ -435,7 +434,7 @@ msgstr "Certificat"
 
 #: nextcloudappstore/core/models.py:192
 msgid "Ownership transfer enabled"
-msgstr "Transfert de propriétaire activé"
+msgstr "Transfert de propriété activé"
 
 #: nextcloudappstore/core/models.py:195
 msgid ""
@@ -500,8 +499,8 @@ msgstr "Répondre"
 
 #: nextcloudappstore/core/models.py:465
 msgid ""
-"Reply from the app owner in Markdown. One reply per rating; editing replaces "
-"it."
+"Reply from the app owner in Markdown. One reply per rating; editing replaces"
+" it."
 msgstr ""
 "Réponse du propriétaire de l’application en Markdown. Une seule réponse par "
 "évaluation ; toute modification remplace la réponse existante."
@@ -592,8 +591,8 @@ msgid ""
 msgstr ""
 "Facultatif, réservé aux administrateurs du magasin d’applications. Cette "
 "valeur est affichée à la place de l’horodatage du téléversement lorsque les "
-"deux diffèrent. À titre purement informatif : elle n’est utilisée ni pour la "
-"mise en cache, ni pour le tri, ni par l’API."
+"deux diffèrent. À titre purement informatif : elle n’est utilisée ni pour la"
+" mise en cache, ni pour le tri, ni par l’API."
 
 #: nextcloudappstore/core/models.py:562
 msgid "A signature using the app's certificate"
@@ -621,8 +620,9 @@ msgid ""
 "Whether the application is system-wide (i.e. can impersonate the user "
 "without him interacting with the application)"
 msgstr ""
-"Si l'application est à l'échelle du système (c'est-à-dire qu'elle peut se "
-"faire passer pour l'utilisateur sans qu'il interagisse avec l'application)"
+"Indique si l’application fonctionne à l’échelle du système (c’est-à-dire si "
+"elle peut agir au nom de l’utilisateur sans que celui-ci interagisse avec "
+"l’application)"
 
 #: nextcloudappstore/core/models.py:581 nextcloudappstore/core/models.py:623
 #: nextcloudappstore/core/models.py:644 nextcloudappstore/core/models.py:819
@@ -765,7 +765,7 @@ msgstr "Commandes Shell"
 #: nextcloudappstore/core/models.py:755 nextcloudappstore/core/models.py:781
 #: nextcloudappstore/core/models.py:801
 msgid "Id"
-msgstr "Id"
+msgstr "ID"
 
 #: nextcloudappstore/core/models.py:756
 msgid "Category ID used to identify the category an app is uploaded to"
@@ -916,8 +916,9 @@ msgid ""
 "Only one version can be the current one. This field is used to pre-select "
 "dropdowns for app generation, etc."
 msgstr ""
-"Seule une version peut être la version courante. Ce champ est utilisé pour "
-"pré-sélectionner les menus déroulants pour la génération d’applications, etc."
+"Seule une version peut être la version courante. Ce champ permet de "
+"présélectionner une valeur dans les listes déroulantes, notamment lors de la"
+" génération d’applications."
 
 #: nextcloudappstore/core/models.py:947
 msgid "Has a release"
@@ -925,8 +926,8 @@ msgstr "Version publiée"
 
 #: nextcloudappstore/core/models.py:949
 msgid ""
-"If true, this is an actual released Nextcloud version that can be downloaded "
-"as an archive. If false, the release is either a pre-release, or not "
+"If true, this is an actual released Nextcloud version that can be downloaded"
+" as an archive. If false, the release is either a pre-release, or not "
 "available for download anymore."
 msgstr ""
 "Si vrai, il s’agit d’une version de Nextcloud effectivement publiée et "
@@ -985,23 +986,19 @@ msgstr "Trop de tentatives. Réessayez dans quelques minutes."
 msgid ""
 "Greetings from the %(site_name)s!\n"
 "\n"
-"You're receiving this email because user %(user_display)s has linked this "
-"email address to their account at %(site_domain)s.\n"
+"You're receiving this email because user %(user_display)s has linked this email address to their account at %(site_domain)s.\n"
 "\n"
 "To confirm this is correct, go to %(activate_url)s\n"
 "\n"
-"If you do not have an account at %(site_domain)s, simply ignore this "
-"message.\n"
+"If you do not have an account at %(site_domain)s, simply ignore this message.\n"
 msgstr ""
 "Salutations de %(site_name)s !\n"
 "\n"
-"Vous recevez cet e-mail, car l’utilisateur %(user_display)s a lié cette "
-"adresse e-mail à son compte sur %(site_domain)s.\n"
+"Vous recevez cet e-mail, car l’utilisateur %(user_display)s a lié cette adresse e-mail à son compte sur %(site_domain)s.\n"
 "\n"
 "Pour confirmer que ceci est correct, allez sur %(activate_url)s\n"
 "\n"
-"Si vous n’avez pas de compte sur %(site_domain)s, vous pouvez simplement "
-"ignorer ce message.\n"
+"Si vous n’avez pas de compte sur %(site_domain)s, vous pouvez simplement ignorer ce message.\n"
 
 #: nextcloudappstore/core/templates/account/email/email_confirmation_message.txt:9
 #, python-format
@@ -1079,8 +1076,8 @@ msgid ""
 "Forgotten your password? Enter your email address below, and we'll send you "
 "an email allowing you to reset it."
 msgstr ""
-"Mot de passe oublié ? Saisissez votre adresse e-mail ci-dessous et nous vous "
-"enverrons un e-mail permettant de le réinitialiser."
+"Mot de passe oublié ? Saisissez votre adresse e-mail ci-dessous et nous vous"
+" enverrons un e-mail permettant de le réinitialiser."
 
 #: nextcloudappstore/core/templates/account/password_reset.html:27
 msgid "Reset My Password"
@@ -1098,8 +1095,8 @@ msgid ""
 "spam folder. Otherwise contact us if you do not receive it in a few minutes."
 msgstr ""
 "Nous vous avons envoyé un e-mail. Si vous ne l’avez pas reçu, veuillez "
-"vérifier votre dossier des e-mails indésirables. Sinon, contactez-nous si "
-"vous ne l’avez pas reçu en quelques minutes."
+"consulter votre dossier de courriers indésirables. Si vous ne le recevez "
+"toujours pas dans les prochaines minutes, contactez-nous."
 
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:11
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:15
@@ -1118,10 +1115,10 @@ msgstr "Jeton d’API non valide"
 #, python-format
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
-"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
-"a>."
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password "
+"reset</a>."
 msgstr ""
-"Le lien de réinitialisation du mot de passe n’est pas valide, probablement "
+"Le lien de réinitialisation du mot de passe n’est pas valide, peut-être "
 "parce qu’il a déjà été utilisé. Veuillez faire une nouvelle demande de <a "
 "href=\"%(passwd_reset_url)s\">réinitialisation du mot de passe</a>."
 
@@ -1190,12 +1187,12 @@ msgstr ""
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:54
 msgid ""
 "Paste the renewed public certificate (APP_ID.crt). It must be signed by "
-"Nextcloud, be issued for this app and contain the same key. All releases are "
-"kept."
+"Nextcloud, be issued for this app and contain the same key. All releases are"
+" kept."
 msgstr ""
 "Collez le certificat public renouvelé (APP_ID.crt). Il doit être signé par "
-"Nextcloud, avoir été délivré pour cette application et contenir la même clé. "
-"Toutes les versions sont conservées."
+"Nextcloud, avoir été délivré pour cette application et contenir la même clé."
+" Toutes les versions sont conservées."
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:55
 msgid ""
@@ -1250,9 +1247,9 @@ msgid ""
 "the Nextcloud Server the app will be updated to the latest version "
 "automatically."
 msgstr ""
-"Elle n’est plus distribuée activement via l’App Store, mais elle sera "
-"automatiquement mise à jour vers la dernière version lors de la mise à jour "
-"de Nextcloud Server."
+"Elle n’est plus distribuée activement via le magasin d’applications, mais "
+"elle sera automatiquement mise à jour vers la dernière version lors de la "
+"mise à jour de Nextcloud Server."
 
 #: nextcloudappstore/core/templates/app/detail.html:75
 msgid "This app has been marked as deprecated."
@@ -1469,19 +1466,20 @@ msgstr "Votre commentaire"
 
 #: nextcloudappstore/core/templates/app/detail.html:375
 msgid ""
-"Rating comments support <a rel=\"noopener noreferrer\" href=\"https://"
-"daringfireball.net/projects/markdown/syntax\">Markdown</a>. Do not use "
-"rating comments to report bugs or request features. Neither developers nor "
-"users will be notified of your comment. A rating without a comment still "
-"counts, but will not be listed below."
+"Rating comments support <a rel=\"noopener noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a>. "
+"Do not use rating comments to report bugs or request features. Neither "
+"developers nor users will be notified of your comment. A rating without a "
+"comment still counts, but will not be listed below."
 msgstr ""
 "Les commentaires d’évaluation prennent en charge le <a rel=\"noopener "
-"noreferrer\" href=\"https://daringfireball.net/projects/markdown/"
-"syntax\">Markdown</a>. N’utilisez pas les commentaires d’évaluation pour "
-"signaler des bugs ou demander de nouvelles fonctionnalités. Ni les "
-"développeurs ni les utilisateurs ne seront informés de votre commentaire. "
-"Une évaluation sans commentaire est tout de même prise en compte, mais ne "
-"sera pas affichée ci-dessous."
+"noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a>. "
+"N’utilisez pas les commentaires d’évaluation pour signaler des bugs ou "
+"demander de nouvelles fonctionnalités. Ni les développeurs ni les "
+"utilisateurs ne seront informés de votre commentaire. Une évaluation sans "
+"commentaire est tout de même prise en compte, mais ne sera pas affichée ci-"
+"dessous."
 
 #: nextcloudappstore/core/templates/app/detail.html:380
 msgid "Update rating"
@@ -1514,8 +1512,8 @@ msgid ""
 "of times each release asset has been downloaded."
 msgstr ""
 "Les compteurs de téléchargement sont récupérés en direct depuis GitHub et "
-"indiquent le nombre total de téléchargements de chaque fichier associé à une "
-"version."
+"indiquent le nombre total de téléchargements de chaque fichier associé à une"
+" version."
 
 #: nextcloudappstore/core/templates/app/downloads.html:25
 msgid "Channel"
@@ -1560,7 +1558,7 @@ msgstr "Aucune version trouvée pour cette application."
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:11
 #: nextcloudappstore/core/templates/nav.html:69
 msgid "Register integration"
-msgstr "Inscrire l’intégration"
+msgstr "Enregistrer l’intégration"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:7
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:11
@@ -1630,7 +1628,7 @@ msgstr "Générer la signature à partir de la clé privée dans le navigateur"
 #: nextcloudappstore/core/templates/app/register.html:16
 #: nextcloudappstore/core/templates/nav.html:57
 msgid "Register app"
-msgstr "Inscrire une application"
+msgstr "Enregistrer une application"
 
 #: nextcloudappstore/core/templates/app/register.html:19
 #, python-format
@@ -1644,24 +1642,24 @@ msgstr ""
 #: nextcloudappstore/core/templates/app/register.html:20
 msgid ""
 "For more information on how to obtain the certificate and create the "
-"signature, check out the <a href=\"https://nextcloudappstore.readthedocs.io/"
-"en/latest/developer.html\" rel=\"noopener noreferrer\">app developer guide</"
-"a>."
+"signature, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
 "Pour plus d’informations sur l’obtention du certificat et la création de la "
-"signature, consultez le <a href=\"https://nextcloudappstore.readthedocs.io/"
-"en/latest/developer.html\" rel=\"noopener noreferrer\">guide du développeur "
-"d’applications</a>."
+"signature, consultez le <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">guide du développeur d’applications</a>."
 
 #: nextcloudappstore/core/templates/app/register.html:21
 msgid ""
-"This form can also be used to update existing certificates, however only the "
-"app owner is allowed to do so. Updating an app certificate with a different "
-"key will delete all of its already uploaded releases! A renewed certificate "
-"with the same key keeps them."
+"This form can also be used to update existing certificates, however only the"
+" app owner is allowed to do so. Updating an app certificate with a different"
+" key will delete all of its already uploaded releases! A renewed certificate"
+" with the same key keeps them."
 msgstr ""
-"Ce formulaire peut également être utilisé pour mettre à jour les certificats "
-"existants, cependant seul le propriétaire de l’application y est autorisé. "
+"Ce formulaire peut également être utilisé pour mettre à jour les certificats"
+" existants, cependant seul le propriétaire de l’application y est autorisé. "
 "Mettre à jour le certificat d’une application avec une clé différente "
 "supprimera toutes les versions déjà téléversées de celle-ci ! Un certificat "
 "renouvelé avec la même clé les conservera."
@@ -1672,8 +1670,8 @@ msgid ""
 "Could not load the public certificate for \"%(app_id)s\" from the "
 "certificate repository. Paste the contents of APP_ID.crt manually."
 msgstr ""
-"Impossible de charger le certificat public de « %(app_id)s » depuis le dépôt "
-"des certificats. Collez manuellement le contenu de APP_ID.crt."
+"Impossible de charger le certificat public de « %(app_id)s » depuis le dépôt"
+" des certificats. Collez manuellement le contenu de APP_ID.crt."
 
 #: nextcloudappstore/core/templates/app/register.html:28
 msgid "Not a public certificate"
@@ -1681,7 +1679,7 @@ msgstr "Ce n’est pas un certificat public"
 
 #: nextcloudappstore/core/templates/app/register.html:29
 msgid "App registered."
-msgstr "Application inscrite."
+msgstr "Application enregistrée."
 
 #: nextcloudappstore/core/templates/app/register.html:30
 msgid "Paste or load a public certificate first."
@@ -1689,7 +1687,8 @@ msgstr "Collez ou chargez d’abord un certificat public."
 
 #: nextcloudappstore/core/templates/app/register.html:31
 msgid "Could not determine the app ID from the certificate."
-msgstr "Impossible de déterminer l’ID de l’application à partir du certificat."
+msgstr ""
+"Impossible de déterminer l’ID de l’application à partir du certificat."
 
 #: nextcloudappstore/core/templates/app/register.html:32
 msgid ""
@@ -1705,8 +1704,8 @@ msgid ""
 "Could not generate the signature. Check that the private key matches the "
 "certificate."
 msgstr ""
-"Impossible de générer la signature. Vérifiez que la clé privée correspond au "
-"certificat."
+"Impossible de générer la signature. Vérifiez que la clé privée correspond au"
+" certificat."
 
 #: nextcloudappstore/core/templates/app/register.html:34
 msgid "Signature generated."
@@ -1738,7 +1737,7 @@ msgstr "PHP"
 
 #: nextcloudappstore/core/templates/app/releases.html:104
 msgid "Signature digest"
-msgstr "Signature"
+msgstr "Algorithme de hachage de signature"
 
 #: nextcloudappstore/core/templates/app/scaffold.html:7
 #: nextcloudappstore/core/templates/app/scaffold.html:11
@@ -1758,26 +1757,26 @@ msgstr "Soumettre l’application à validation"
 
 #: nextcloudappstore/core/templates/app/submit.html:17
 msgid ""
-"For more details, check out the <a href=\"https://nextcloudappstore."
-"readthedocs.io/en/latest/developer.html\" rel=\"noopener noreferrer\">app "
-"developer guide</a>."
+"For more details, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
-"Pour plus de détails, consultez le <a href=\"https://nextcloudappstore."
-"readthedocs.io/en/latest/developer.html\" rel=\"noopener noreferrer\">guide "
-"du développeur d’applications</a>."
+"Pour plus de détails, consultez le <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">guide du développeur d’applications</a>."
 
 #: nextcloudappstore/core/templates/app/submit.html:18
 msgid ""
 "Provide your app ID, a link to the source repository, and a certificate "
 "signing request (CSR). You can generate a private key and CSR in the "
-"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or "
-"some other secure location and keep it secret."
+"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or"
+" some other secure location and keep it secret."
 msgstr ""
 "Indiquez l’ID de votre application, un lien vers le dépôt du code source et "
 "une demande de signature de certificat (CSR). Vous pouvez générer une clé "
-"privée et une CSR dans le navigateur. Conservez la clé privée dans <code>~/."
-"nextcloud/certificates/</code> ou dans un autre emplacement sécurisé et "
-"gardez-la secrète."
+"privée et une CSR dans le navigateur. Conservez la clé privée dans "
+"<code>~/.nextcloud/certificates/</code> ou dans un autre emplacement "
+"sécurisé et gardez-la secrète."
 
 #: nextcloudappstore/core/templates/app/submit.html:21
 msgid "App submitted for review."
@@ -1815,7 +1814,8 @@ msgstr "L’ID de l’application doit comporter au maximum 32 caractères."
 
 #: nextcloudappstore/core/templates/app/submit.html:28
 msgid "Could not generate key and CSR. Try again or use openssl."
-msgstr "Impossible de générer la clé et la CSR. Réessayez ou utilisez openssl."
+msgstr ""
+"Impossible de générer la clé et la CSR. Réessayez ou utilisez openssl."
 
 #: nextcloudappstore/core/templates/app/submit.html:29
 #, python-brace-format
@@ -1847,9 +1847,10 @@ msgid ""
 "href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
 "rel=\"noopener norefferer\">app developer guide</a>."
 msgstr ""
-"Pour plus d’informations sur la création d’une signature, veuillez consulter "
-"le <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer."
-"html\" rel=\"noopener norefferer\">guide du développeur d’applications</a>."
+"Pour plus d’informations sur la création d’une signature, veuillez consulter"
+" le <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener norefferer\">guide du développeur d’applications</a>."
 
 #: nextcloudappstore/core/templates/app/upload.html:28
 msgid "Upload"
@@ -1943,8 +1944,7 @@ msgstr "Se déconnecter"
 #, python-format
 msgid ""
 "You are about to use your %(provider_name)s account to login to\n"
-"            %(site_name)s. As a final step, please complete the following "
-"form:"
+"            %(site_name)s. As a final step, please complete the following form:"
 msgstr ""
 "Vous allez utiliser votre compte %(provider_name)s pour vous connecter sur\n"
 "%(site_name)s. Dernière étape, merci de compléter le formulaire suivant :"
@@ -2029,7 +2029,7 @@ msgstr "Applications de gestion du temps, de listes de tâches et d’agendas"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:20
 msgid "Search related apps"
-msgstr "Rechercher des applications similaires"
+msgstr "Applications liées à la recherche"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:21
 msgid "Security"
@@ -2194,8 +2194,8 @@ msgstr ""
 #: nextcloudappstore/scaffolding/forms.py:116
 msgid "Full description of what your integration does. Can contain Markdown."
 msgstr ""
-"Description complète des fonctionnalités de votre intégration. Peut contenir "
-"du Markdown."
+"Description complète des fonctionnalités de votre intégration. Peut contenir"
+" du Markdown."
 
 #: nextcloudappstore/templates/socialaccount/authentication_error.html:7
 #: nextcloudappstore/templates/socialaccount/authentication_error.html:11
@@ -2206,7 +2206,8 @@ msgstr "Échec de la connexion via un compte tiers"
 msgid ""
 "An error occurred while attempting to login via your third-party account."
 msgstr ""
-"Une erreur est survenue en tentant de vous connecter via votre compte tiers."
+"Une erreur est survenue lors de votre tentative de connexion via votre "
+"compte tiers."
 
 #: nextcloudappstore/templates/socialaccount/login.html:9
 msgid "Sign In"
@@ -2215,13 +2216,13 @@ msgstr "Se connecter"
 #: nextcloudappstore/templates/socialaccount/login.html:14
 #, python-format
 msgid "Connect %(provider)s"
-msgstr "Connecter %(provider)s"
+msgstr "Associer un compte %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:17
 #, python-format
 msgid "You are about to connect a new third-party account from %(provider)s."
 msgstr ""
-"Vous êtes sur le point de connecter un nouveau compte tiers fourni par "
+"Vous êtes sur le point d’associer un nouveau compte tiers fourni par "
 "%(provider)s."
 
 #: nextcloudappstore/templates/socialaccount/login.html:21
@@ -2231,7 +2232,8 @@ msgstr "Se connecter avec %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:24
 #, python-format
-msgid "You are about to sign in using a third-party account from %(provider)s."
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
 msgstr ""
 "Vous êtes sur le point de vous connecter avec un compte tiers fourni par "
 "%(provider)s."
@@ -2290,8 +2292,8 @@ msgid ""
 "prevent unauthorized changes to critical account details. This field does "
 "not update your password!"
 msgstr ""
-"Ce champ est requis lorsque vous modifiez votre prénom, votre nom de famille "
-"ou votre adresse e-mail afin d'éviter toute modification non autorisée des "
+"Ce champ est requis lorsque vous modifiez votre prénom, votre nom de famille"
+" ou votre adresse e-mail afin d'éviter toute modification non autorisée des "
 "données essentielles de votre compte. Ce champ ne permet pas de mettre à "
 "jour votre mot de passe !"
 
@@ -2322,11 +2324,11 @@ msgstr ""
 
 #: nextcloudappstore/user/signals.py:62
 msgid ""
-"Could not send the password change notification email. Your password was not "
-"changed."
+"Could not send the password change notification email. Your password was not"
+" changed."
 msgstr ""
-"Impossible d'envoyer l'e-mail de notification de changement de mot de passe. "
-"Votre mot de passe n'a pas été modifié."
+"Impossible d'envoyer l'e-mail de notification de changement de mot de passe."
+" Votre mot de passe n'a pas été modifié."
 
 #: nextcloudappstore/user/templates/user/account.html:18
 #: nextcloudappstore/user/templates/user/video-preferences.html:18
@@ -2341,21 +2343,15 @@ msgstr "Jeton d’API"
 #: nextcloudappstore/user/templates/user/api-token.html:18
 msgid ""
 "\n"
-"                The API token can be used for authentication when calling "
-"the Nextcloud app store\n"
-"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/"
-"restapi.html\">REST API</a>.\n"
-"                Make sure to keep it secret. A new token can be generated "
-"below, rendering the old token invalid.\n"
+"                The API token can be used for authentication when calling the Nextcloud app store\n"
+"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">REST API</a>.\n"
+"                Make sure to keep it secret. A new token can be generated below, rendering the old token invalid.\n"
 "            "
 msgstr ""
 "\n"
-"  Le jeton d’API peut être utilisé pour l’authentification lors de l’appel "
-"à \n"
-"l’<a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi."
-"html\">API REST</a> du magasin d’applications.\n"
-"Assurez-vous de le garder secret. Un nouveau jeton peut être généré ci-"
-"dessous, rendant l’ancien invalide."
+"  Le jeton d’API peut être utilisé pour l’authentification lors de l’appel à \n"
+"l’<a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">API REST</a> du magasin d’applications.\n"
+"Assurez-vous de le garder secret. Un nouveau jeton peut être généré ci-dessous, rendant l’ancien invalide."
 
 #: nextcloudappstore/user/templates/user/api-token.html:25
 msgid "Your API token is:"
@@ -2393,7 +2389,7 @@ msgstr "Intégrations"
 
 #: nextcloudappstore/user/templates/user/base.html:29
 msgid "Transfer app ownership"
-msgstr "Transférer les droits sur l’application"
+msgstr "Transférer la propriété de l’application"
 
 #: nextcloudappstore/user/templates/user/base.html:35
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:8
@@ -2441,25 +2437,25 @@ msgid ""
 "click the \"Delete account\" button."
 msgstr ""
 "La suppression de votre compte supprimera également toutes vos applications "
-"et leurs versions. Pour supprimer votre compte, saisissez votre adresse e-"
-"mail dans le champ de saisie, puis cliquez sur le bouton « Supprimer le "
+"et leurs versions. Pour supprimer votre compte, saisissez votre adresse "
+"e-mail dans le champ de saisie, puis cliquez sur le bouton « Supprimer le "
 "compte »."
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:13
 msgid ""
 "If an app is superseded by another app, you can mark the prior app as "
-"deprecated here. This will add a warning banner to the app's details page in "
-"the App Store and in Nextcloud Apps."
+"deprecated here. This will add a warning banner to the app's details page in"
+" the App Store and in Nextcloud Apps."
 msgstr ""
 "Lorsqu’une application est remplacée par une autre, vous pouvez marquer "
-"l’ancienne application comme obsolète ici. Une bannière d’avertissement sera "
-"alors ajoutée à sa page de détails dans l’App Store et dans les applications "
-"Nextcloud."
+"l’ancienne application comme obsolète ici. Une bannière d’avertissement sera"
+" alors ajoutée à sa page de détails dans le magasin d’applications et dans "
+"la page Applications de Nextcloud."
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:14
 msgid ""
-"Optionally, you can also add the ID of the superseding app, which will add a "
-"link to such app to the warning banner."
+"Optionally, you can also add the ID of the superseding app, which will add a"
+" link to such app to the warning banner."
 msgstr ""
 "Vous pouvez également ajouter l’identifiant de l’application qui la "
 "remplace. Un lien vers cette application sera alors ajouté à la bannière "
@@ -2481,7 +2477,7 @@ msgstr "Prise en charge"
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:37
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:38
 msgid "Mark as supported"
-msgstr "Marquer comme pris en charge"
+msgstr "Marquer comme prise en charge"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:39
 msgid "Mark as deprecated"
@@ -2507,8 +2503,9 @@ msgid ""
 msgstr ""
 "Si une application peut bénéficier du support Enterprise, vous pouvez "
 "l’indiquer ici. Cela ajoutera un bouton « Demander un devis » à la page de "
-"détails de l’application dans l’App Store et dans Nextcloud Apps. Ce support "
-"ne peut être demandé que pour les installations Nextcloud de grande taille."
+"détails de l’application dans le magasin d’applications et dans la page "
+"Applications de Nextcloud. Ce support ne peut être demandé que pour les "
+"installations Nextcloud de grande taille."
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:19
 msgid "Support status"
@@ -2520,11 +2517,11 @@ msgstr "Modifier le statut du support"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:29
 msgid "Unsupported"
-msgstr "Non pris en charge"
+msgstr "Non prise en charge"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:36
 msgid "Mark as unsupported"
-msgstr "Marquer comme non pris en charge"
+msgstr "Marquer comme non prise en charge"
 
 #: nextcloudappstore/user/templates/user/integrations.html:12
 msgid "Pending approval"
@@ -2560,8 +2557,8 @@ msgstr "Changer votre mot de passe régénérera également votre jeton d’API�
 
 #: nextcloudappstore/user/templates/user/password.html:25
 msgid ""
-"You seem to be using an account registered with a third-party provider. Your "
-"password can therefore <strong>not</strong> be changed from this page."
+"You seem to be using an account registered with a third-party provider. Your"
+" password can therefore <strong>not</strong> be changed from this page."
 msgstr ""
 "Vous semblez utiliser un compte enregistré auprès d’un fournisseur tiers. "
 "Votre mot de passe ne peut donc <strong>pas</strong> être modifié depuis "
@@ -2579,15 +2576,15 @@ msgid ""
 "page in the app developer menu."
 msgstr ""
 "Pour transférer une application à un nouveau propriétaire, vous devez "
-"d’abord la déverrouiller. Un utilisateur peut ensuite en prendre le contrôle "
-"en l’inscrivant de nouveau depuis la page « Inscrire une application » du "
-"menu « Ressources pour les développeurs »."
+"d’abord la déverrouiller. Un utilisateur peut ensuite en prendre le contrôle"
+" en l’enregistrant de nouveau depuis la page « Enregistrer une application »"
+" du menu « Ressources pour les développeurs »."
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:14
 msgid ""
 "Don't have a new owner yet? You can mark the app as orphaned to indicate "
-"that you are looking for a new owner. Once the transfer is complete, the app "
-"will be automatically marked as un-orphaned/maintained again."
+"that you are looking for a new owner. Once the transfer is complete, the app"
+" will be automatically marked as un-orphaned/maintained again."
 msgstr ""
 "Vous n’avez pas encore de nouveau propriétaire ? Vous pouvez marquer "
 "l’application comme « orpheline » pour indiquer que vous recherchez un "
@@ -2597,7 +2594,7 @@ msgstr ""
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:20
 msgid "Ownership transfer status"
-msgstr "Statut du transfert des droits"
+msgstr "Statut du transfert de propriété"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:21
 msgid "App status"
@@ -2605,7 +2602,7 @@ msgstr "Statut de l'application"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:22
 msgid "Change ownership transfer status"
-msgstr "Modifier le statut du transfert des droits"
+msgstr "Modifier le statut du transfert de propriété"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:23
 msgid "Change app status"
@@ -2629,11 +2626,11 @@ msgstr "Maintenue"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:46
 msgid "Lock ownership transfer"
-msgstr "Verrouiller le transfert des droits"
+msgstr "Verrouiller le transfert de propriété"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:48
 msgid "Unlock ownership transfer"
-msgstr "Déverrouiller le transfert des droits"
+msgstr "Déverrouiller le transfert de propriété"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:56
 msgid "Mark as maintained"
