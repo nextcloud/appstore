@@ -272,7 +272,7 @@ This route will return all releases to display inside Nextcloud's apps admin are
 
 * **Headers**:
 
-  * **X-NC-Subscription-Key**: string: Nextcloud Enterprise subscription key. If it is valid, enterprise-only apps will also be returned.
+  * **X-NC-Subscription-Key**: string: Nextcloud Enterprise subscription key. If it is valid, the enterprise-only apps of ISV partners will also be returned.
 
 * **Authentication**: None
 
@@ -497,7 +497,7 @@ This route will return all releases to display inside Nextcloud's apps admin are
 * **Url**: GET /api/v1/apps.json
 * **Headers**:
 
-  * **X-NC-Subscription-Key**: string: Nextcloud Enterprise subscription key. If it is valid, enterprise-only apps will also be returned.
+  * **X-NC-Subscription-Key**: string: Nextcloud Enterprise subscription key. If it is valid, the enterprise-only apps of ISV partners will also be returned.
 
 * **Authentication**: None
 
@@ -779,7 +779,7 @@ Before you can upload release you first need to register its app ID. To do that 
 
         echo -n "APP_ID" | openssl dgst -sha512 -sign ~/.nextcloud/certificates/APP_ID.key | openssl base64
 
-  * **is_enterprise_only**: A boolean flag to control whether or not to designate the app as enterprise-only. This cannot be changed after initial app registration
+  * **is_enterprise_only**: A boolean flag to control whether or not to designate the app as enterprise-only. This cannot be changed after initial app registration. Enterprise-only apps are only offered to Nextcloud servers with a subscription, and only if your account belongs to a Nextcloud ISV partner. Otherwise the app is offered to no server
 
   .. code-block:: json
 

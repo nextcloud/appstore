@@ -112,7 +112,11 @@ class AppRegisterForm(Form):
     is_enterprise_only = BooleanField(
         label=_("Mark app as enterprise-only"),
         required=False,
-        help_text=_("This setting only applies to new apps. Existing apps are not affected."),
+        help_text=_(
+            "Enterprise-only apps are only offered to Nextcloud servers with a subscription, and only if your account "
+            "belongs to a Nextcloud ISV partner. Otherwise the app is offered to no server. This setting only applies "
+            "to new apps. Existing apps are not affected."
+        ),
     )
     safe_help_fields = ["certificate"]
 

@@ -21,6 +21,7 @@ from nextcloudappstore.api.v1.views import (
     apps_json_snapshot,
     selectable_release_ids,
 )
+from nextcloudappstore.core.enterprise import isv_publishers
 from nextcloudappstore.core.files import directory_of, replace_file, temporary_prefix
 
 # Each list keeps file times of its own parity. A web server that derives the ETag from file time and size then never
@@ -80,9 +81,16 @@ class Command(BaseCommand):
         with apps_json_snapshot():
             apps = list(apps_json_queryset(selectable_release_ids()))
             data = AppSerializer(apps, many=True).data
+            publishers = set(isv_publishers().values_list("id", flat=True))
         enterprise_only = {app.id for app in apps if app.is_enterprise_only}
+        # Enterprise-only apps of accounts that are not ISV publishers are in neither list.
+        unpublished = {app.id for app in apps if app.is_enterprise_only and app.owner_id not in publishers}
         community = [item for item in data if item["id"] not in enterprise_only]
-        lists = {"community": community, "enterprise": data if settings.ENABLE_ENTERPRISE_ONLY_APPS else community}
+        enterprise = [item for item in data if item["id"] not in unpublished]
+        lists = {
+            "community": community,
+            "enterprise": enterprise if settings.ENABLE_ENTERPRISE_ONLY_APPS else community,
+        }
 
         if not force:
             for tier, path in paths.items():

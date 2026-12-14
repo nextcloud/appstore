@@ -7,7 +7,7 @@ import datetime
 from unittest.mock import patch
 from urllib.request import Request
 
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 from django.test import RequestFactory, TestCase
 from django.utils import timezone
 from django.utils.translation import override
@@ -22,6 +22,7 @@ from nextcloudappstore.core.caching import (
     categories_etag,
     nextcloud_release_etag,
 )
+from nextcloudappstore.core.enterprise import ISV_PUBLISHERS_GROUP
 from nextcloudappstore.core.models import App, AppRating, Category, NextcloudRelease
 
 
@@ -80,6 +81,7 @@ class AppsCachingTestBase(TestCase):
     def setUp(self):
         self.factory = RequestFactory()
         self.user = User.objects.create(username="hi")
+        Group.objects.get_or_create(name=ISV_PUBLISHERS_GROUP)[0].user_set.add(self.user)
         self.t1 = timezone.now()
         self.app = App.objects.create(id="news", owner=self.user, last_release=self.t1)
 

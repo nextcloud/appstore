@@ -7,6 +7,7 @@ from unittest import skipUnless
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.db import connection, connections, transaction
 from django.db.models.signals import post_init
 from django.test import TransactionTestCase
@@ -15,6 +16,7 @@ from rest_framework.test import APIClient
 
 from nextcloudappstore.api.v1.tests.api import ApiTest
 from nextcloudappstore.api.v1.views import selectable_release_ids
+from nextcloudappstore.core.enterprise import ISV_PUBLISHERS_GROUP
 from nextcloudappstore.core.models import App, AppRelease
 
 
@@ -24,10 +26,42 @@ class AppTest(ApiTest):
         response = self.api_client.get(url)
         self.assertEqual(200, response.status_code)
 
-    def _create_app_with_release(self, pk, is_enterprise_only=False, aa_is_system=None):
-        app = App.objects.create(pk=pk, owner=self.user, is_enterprise_only=is_enterprise_only)
+    def setUp(self):
+        super().setUp()
+        Group.objects.get_or_create(name=ISV_PUBLISHERS_GROUP)[0].user_set.add(self.user)
+        self.candidate = get_user_model().objects.create_user(username="candidate", password="test")
+
+    def _create_app_with_release(self, pk, is_enterprise_only=False, aa_is_system=None, owner=None):
+        app = App.objects.create(pk=pk, owner=owner or self.user, is_enterprise_only=is_enterprise_only)
         AppRelease.objects.create(app=app, version="10.1", platform_version_spec=">=9.1.1", aa_is_system=aa_is_system)
         return app
+
+    def _ids_with_valid_key(self, url):
+        with patch("nextcloudappstore.core.enterprise.validate_subscription_key", return_value=True):
+            response = self.api_client.get(url, HTTP_X_NC_SUBSCRIPTION_KEY="valid")
+        self.assertEqual(200, response.status_code)
+        return [app["id"] for app in response.data]
+
+    def test_valid_key_gets_no_enterprise_only_app_of_an_account_outside_the_isv_publishers(self):
+        for url, aa_is_system in (
+            (reverse("api:v1:apps"), None),
+            (reverse("api:v1:app", kwargs={"version": "9.1.1"}), None),
+            (reverse("api:v1:appapi_apps"), False),
+        ):
+            with self.subTest(url=url):
+                App.objects.all().delete()
+                self._create_app_with_release("news", aa_is_system=aa_is_system)
+                self._create_app_with_release("enterprise", is_enterprise_only=True, aa_is_system=aa_is_system)
+                self._create_app_with_release(
+                    "mailer", is_enterprise_only=True, aa_is_system=aa_is_system, owner=self.candidate
+                )
+                self.assertEqual({"news", "enterprise"}, set(self._ids_with_valid_key(url)))
+
+    def test_valid_key_lists_each_app_once_when_the_publisher_is_in_more_groups(self):
+        Group.objects.create(name="Reviewers").user_set.add(self.user)
+        self._create_app_with_release("news")
+        self._create_app_with_release("enterprise", is_enterprise_only=True)
+        self.assertEqual(["enterprise", "news"], sorted(self._ids_with_valid_key(reverse("api:v1:apps"))))
 
     def test_apps_excludes_enterprise_by_default(self):
         self._create_app_with_release("news")

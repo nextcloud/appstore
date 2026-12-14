@@ -51,6 +51,7 @@ from nextcloudappstore.core.enterprise import (
     enterprise_enabled,
     filter_enterprise,
     has_synced_subscription_key,
+    isv_publishers,
 )
 from nextcloudappstore.core.facades import read_file_contents
 from nextcloudappstore.core.github import (
@@ -251,8 +252,8 @@ class PlatformAppsView(GenericAPIView):
     def get(self, request, *args, **kwargs):
         version = self.kwargs["version"]
         working_apps = App.objects.get_compatible(version, prefetch=APP_PREFETCH_LIST)
-        if not enterprise_enabled(request):
-            working_apps = [app for app in working_apps if not app.is_enterprise_only]
+        publishers = set(isv_publishers().values_list("id", flat=True)) if enterprise_enabled(request) else set()
+        working_apps = [app for app in working_apps if not app.is_enterprise_only or app.owner_id in publishers]
         serializer = self.get_serializer(working_apps, many=True)
         data = self._filter_releases(serializer.data, version)
         return Response(data)

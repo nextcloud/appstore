@@ -11,11 +11,16 @@ import os
 
 import requests
 from django.conf import settings
-from django.db.models import QuerySet
+from django.contrib.auth import get_user_model
+from django.db.models import Q, QuerySet
 
 logger = logging.getLogger(__name__)
 
 VALIDATION_TIMEOUT = 10  # seconds
+
+# Only enterprise-only apps of accounts in this group reach servers with a subscription. Enterprise-only apps of
+# other accounts reach no server. Admins add the accounts of ISV partners in the Django admin.
+ISV_PUBLISHERS_GROUP = "ISV publishers"
 
 
 def is_enterprise_feature_enabled() -> bool:
@@ -49,11 +54,16 @@ def enterprise_enabled(request) -> bool:
     return request._enterprise_enabled
 
 
+def isv_publishers() -> QuerySet:
+    """The accounts whose enterprise-only apps servers with a subscription get."""
+    return get_user_model().objects.filter(groups__name=ISV_PUBLISHERS_GROUP)
+
+
 def filter_enterprise(queryset: QuerySet, request) -> QuerySet:
-    """Filter out enterprise-only apps unless a valid subscription key is provided."""
-    if not enterprise_enabled(request):
-        queryset = queryset.filter(is_enterprise_only=False)
-    return queryset
+    """Filter out enterprise-only apps, except those of ISV publishers if a valid subscription key is provided."""
+    if enterprise_enabled(request):
+        return queryset.filter(Q(is_enterprise_only=False) | Q(owner__in=isv_publishers()))
+    return queryset.filter(is_enterprise_only=False)
 
 
 def subscription_key_digest(subscription_key: str) -> str:
