@@ -75,12 +75,10 @@ def subscribe_user_to_news(user_email: str, user_name: str):
         settings.ODOO_PASSWORD,
         "mailing.contact.subscription",
         "search",
-        [
-            [
-                ("contact_id", "=", contact_id),
-                ("list_id", "=", settings.ODOO_MAILING_LIST_ID),
-            ]
-        ],
+        [[
+            ("contact_id", "=", contact_id),
+            ("list_id", "=", settings.ODOO_MAILING_LIST_ID),
+        ]],
     )
 
     if not subscription_ids:
@@ -142,12 +140,10 @@ def unsubscribe_user_from_news(user_email: str):
         settings.ODOO_PASSWORD,
         "mailing.contact.subscription",
         "search",
-        [
-            [
-                ("contact_id", "=", contact_id),
-                ("list_id", "=", settings.ODOO_MAILING_LIST_ID),
-            ]
-        ],
+        [[
+            ("contact_id", "=", contact_id),
+            ("list_id", "=", settings.ODOO_MAILING_LIST_ID),
+        ]],
     )
 
     if not subscription_ids:
