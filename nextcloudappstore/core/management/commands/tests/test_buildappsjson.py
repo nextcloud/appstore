@@ -13,6 +13,7 @@ from unittest import skipUnless
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.core.management import CommandError, call_command
 from django.db import connection, connections
 from django.test import TestCase, TransactionTestCase, override_settings
@@ -20,6 +21,7 @@ from django.urls import reverse
 from rest_framework.test import APIClient
 
 from nextcloudappstore.api.v1.views import selectable_release_ids
+from nextcloudappstore.core.enterprise import ISV_PUBLISHERS_GROUP
 from nextcloudappstore.core.models import (
     App,
     AppAuthor,
@@ -57,6 +59,8 @@ def create_app(owner, pk, is_enterprise_only=False, versions=("1.0.0",)):
 class BuildAppsJsonTest(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(username="test", password="test", email="test@test.com")
+        self.publishers = Group.objects.get_or_create(name=ISV_PUBLISHERS_GROUP)[0]
+        self.publishers.user_set.add(self.user)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.directory = directory.name
@@ -161,9 +165,32 @@ class BuildAppsJsonTest(TestCase):
         self.build()
         self.assertEqual(["outlook"], self.ids(self.community))
 
+    def test_lists_enterprise_only_apps_of_other_accounts_in_neither_list(self):
+        candidate = get_user_model().objects.create_user(username="candidate", password="test")
+        create_app(self.user, "news")
+        create_app(self.user, "governance", is_enterprise_only=True)
+        create_app(candidate, "mailer", is_enterprise_only=True)
+        self.build()
+        self.assertEqual(["news"], self.ids(self.community))
+        self.assertEqual(["governance", "news"], self.ids(self.enterprise))
+
+    def test_lists_the_apps_of_an_account_after_it_joins_or_leaves_the_isv_publishers(self):
+        create_app(self.user, "news")
+        create_app(self.user, "governance", is_enterprise_only=True)
+        self.build(now=1_800_000_000)
+        self.publishers.user_set.remove(self.user)
+        self.build(now=1_800_000_100)
+        self.assertEqual(["news"], self.ids(self.enterprise))
+        self.publishers.user_set.add(self.user)
+        self.build(now=1_800_000_200)
+        self.assertEqual(["governance", "news"], self.ids(self.enterprise))
+        self.assertEqual(["news"], self.ids(self.community))
+
     def test_lists_are_what_the_api_returns_without_and_with_a_valid_key(self):
+        candidate = get_user_model().objects.create_user(username="candidate", password="test")
         create_app(self.user, "news", versions=("1.0.0", "1.1.0"))
         create_app(self.user, "governance", is_enterprise_only=True)
+        create_app(candidate, "mailer", is_enterprise_only=True)
         self.build()
         client = APIClient()
         self.assertEqual(self.read(self.community), client.get(reverse("api:v1:apps")).content)

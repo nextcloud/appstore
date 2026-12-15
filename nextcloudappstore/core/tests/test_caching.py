@@ -7,7 +7,7 @@ import datetime
 from unittest.mock import patch
 from urllib.request import Request
 
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, User
 from django.test import RequestFactory, TestCase
 from django.utils import timezone
 from django.utils.translation import override
@@ -22,6 +22,7 @@ from nextcloudappstore.core.caching import (
     categories_etag,
     nextcloud_release_etag,
 )
+from nextcloudappstore.core.enterprise import ISV_PUBLISHERS_GROUP
 from nextcloudappstore.core.models import App, AppRating, Category, NextcloudRelease
 
 
@@ -80,6 +81,7 @@ class AppsCachingTestBase(TestCase):
     def setUp(self):
         self.factory = RequestFactory()
         self.user = User.objects.create(username="hi")
+        Group.objects.get_or_create(name=ISV_PUBLISHERS_GROUP)[0].user_set.add(self.user)
         self.t1 = timezone.now()
         self.app = App.objects.create(id="news", owner=self.user, last_release=self.t1)
 
@@ -107,7 +109,7 @@ class AppsAllCachingTest(AppsCachingTestBase):
 
         with self._patch_valid_key():
             enterprise_etag = apps_all_etag(self._request("valid"))
-        self.assertEqual(str(ent.last_release), enterprise_etag)
+        self.assertTrue(enterprise_etag.startswith(str(ent.last_release) + "-"), enterprise_etag)
 
     def test_enterprise_app_change_does_not_bust_default_etag(self):
         default_before = apps_all_etag(self._request())
@@ -151,6 +153,22 @@ class AppsAllCachingTest(AppsCachingTestBase):
             result = apps_all_last_modified(self._request("valid"))
         self.assertEqual(ent.last_release, result)
 
+    def test_etag_with_a_valid_key_changes_when_the_isv_publishers_change(self):
+        self._create_enterprise_app()
+        partner = User.objects.create(username="partner")
+        default_before = apps_all_etag(self._request())
+        with self._patch_valid_key():
+            before = apps_all_etag(self._request("valid"))
+            Group.objects.get(name=ISV_PUBLISHERS_GROUP).user_set.add(partner)
+            after_adding = apps_all_etag(self._request("valid"))
+            Group.objects.get(name=ISV_PUBLISHERS_GROUP).user_set.remove(partner)
+            after_removing = apps_all_etag(self._request("valid"))
+            platform = apps_etag(self._request("valid"), "9.1.1")
+        self.assertNotEqual(before, after_adding)
+        self.assertEqual(before, after_removing)
+        self.assertEqual(before, platform)
+        self.assertEqual(default_before, apps_all_etag(self._request()))
+
 
 class AppsPlatformCachingTest(AppsCachingTestBase):
     """apps_etag/apps_last_modified back the /platform/{version}/apps.json route."""
@@ -165,7 +183,7 @@ class AppsPlatformCachingTest(AppsCachingTestBase):
 
         with self._patch_valid_key():
             result = apps_etag(self._request("valid"), "9.1.1")
-        self.assertEqual(str(ent.last_release), result)
+        self.assertTrue(result.startswith(str(ent.last_release) + "-"), result)
 
     def test_enterprise_app_change_does_not_bust_default_etag(self):
         default_before = apps_etag(self._request(), "9.1.1")

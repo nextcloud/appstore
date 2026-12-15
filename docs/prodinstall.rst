@@ -309,6 +309,8 @@ With ``--community`` the command also writes **screenshots.json** and a gzipped 
 
 .. note:: The enterprise file is meant for a web server that checks the subscription key itself. Keep it outside the web root. It lists the enterprise-only apps only while **ENABLE_ENTERPRISE_ONLY_APPS** is on, and otherwise holds the same list as the community file.
 
+Any developer can mark a new app as enterprise-only, but only the enterprise-only apps of ISV partners reach servers with a subscription. Add the accounts of ISV partners to the **ISV publishers** group in the admin interface. The enterprise-only apps of other accounts are in neither list. A change of the group shows in the lists after the next run of the command.
+
 Checking Subscription Keys
 --------------------------
 
