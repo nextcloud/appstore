@@ -22,6 +22,7 @@ from nextcloudappstore.api.v1.views import (
     selectable_release_ids,
 )
 from nextcloudappstore.core.files import directory_of, replace_file, temporary_prefix
+from nextcloudappstore.core.models import Screenshot
 
 # Each list keeps file times of its own parity. A web server that derives the ETag from file time and size then never
 # gives both lists the same ETag, so a server whose key becomes valid or invalid gets the other list, not a 304.
@@ -30,11 +31,16 @@ TIERS = (("community", 0), ("enterprise", 1))
 # A list with more than this share fewer apps or releases than the file it replaces is not written without --force.
 MAX_SHRINK = 0.1
 
+# Written next to the community list: the screenshots of every app, including enterprise-only ones, for the image
+# proxy to download. The app pages show all of them, so the file makes nothing public that is not already.
+SCREENSHOTS_FILE = "screenshots.json"
+
 
 class Command(BaseCommand):
     help = (
         "Builds apps.json without and with enterprise-only apps from one snapshot of the database, and writes each "
-        "list with a gzipped copy next to it for the web server to serve. A list that has not changed is not rewritten."
+        "list with a gzipped copy next to it for the web server to serve. A list that has not changed is not "
+        f"rewritten. With --community it also writes {SCREENSHOTS_FILE}, the screenshots of all apps, next to it."
     )
 
     def add_arguments(self, parser):
@@ -54,9 +60,11 @@ class Command(BaseCommand):
         paths = {tier: options[tier] for tier, _ in TIERS if options[tier]}
         if not paths:
             raise CommandError("Give --community, --enterprise or both")
+        if "community" in paths:
+            paths["screenshots"] = os.path.join(directory_of(paths["community"]), SCREENSHOTS_FILE)
         files = [file for path in paths.values() for file in (path, path + ".gz")]
         if len({os.path.realpath(file) for file in files}) < len(files):
-            raise CommandError("--community and --enterprise must be different files")
+            raise CommandError(f"--community, --enterprise and the {SCREENSHOTS_FILE} next to --community must differ")
         for path in paths.values():
             if os.path.isdir(path):
                 raise CommandError(f"{path} is a directory")
@@ -86,15 +94,20 @@ class Command(BaseCommand):
 
         if not force:
             for tier, path in paths.items():
-                _check_size(tier, path, lists[tier], enterprise_only)
+                if tier in lists:
+                    _check_size(tier, path, lists[tier], enterprise_only)
 
         renderer = CamelCaseJSONRenderer()
         for tier, parity in TIERS:
             if tier in paths:
                 self._publish(tier, paths[tier], renderer.render(lists[tier]), _size(lists[tier]), parity)
+        if "screenshots" in paths:
+            screenshots = _screenshots()
+            size = (len(screenshots), sum(len(app["screenshots"]) for app in screenshots))
+            self._publish("screenshots", paths["screenshots"], renderer.render(screenshots), size, 0, "screenshots")
 
-    def _publish(self, tier, path, body, size, parity):
-        listed = f"{tier}: {size[0]} apps with {size[1]} releases"
+    def _publish(self, tier, path, body, size, parity, unit="releases"):
+        listed = f"{tier}: {size[0]} apps with {size[1]} {unit}"
         mtime, gz_mtime = _mtime(path), _mtime(path + ".gz")
         if mtime is not None and mtime % 2 == parity and mtime == gz_mtime and _holds(path, body):
             if self.verbosity:
@@ -111,6 +124,16 @@ class Command(BaseCommand):
         replace_file(path, body, new_mtime)
         if self.verbosity:
             self.stdout.write(f"{listed}, {len(body)} bytes, {len(compressed)} gzipped, written to {path}")
+
+
+def _screenshots():
+    """The screenshots of all apps in the shape of apps.json, so a reader of apps.json can read them."""
+    apps = {}
+    for app_id, url, small_thumbnail in Screenshot.objects.order_by("app_id", "ordering", "id").values_list(
+        "app_id", "url", "small_thumbnail"
+    ):
+        apps.setdefault(app_id, []).append({"url": url, "small_thumbnail": small_thumbnail})
+    return [{"id": app_id, "screenshots": screenshots} for app_id, screenshots in apps.items()]
 
 
 @contextmanager

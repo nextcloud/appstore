@@ -305,6 +305,8 @@ If a list is empty, or has more than 10% fewer apps or releases than the file it
 
 Schedule the command as a cronjob, for instance every 15 minutes, as a user that may write to the directories of both files, and let the web server answer **/api/v1/apps.json** from the community file. No other job may write these files. A run that starts while another one writes to the same directory stops. A failed run exits with status 1 and says why on stderr, so make sure the cron mail or your monitoring sees it. With ``--verbosity 0`` a successful run prints nothing.
 
+With ``--community`` the command also writes **screenshots.json** and a gzipped copy next to that list: the screenshots of all apps, including enterprise-only apps and apps without a release, in the shape of apps.json. The `image proxy <https://github.com/nextcloud/usercontent.apps.nextcloud.com>`_ reads it to know which images to download, since the app pages show the screenshots of all these apps. It is replaced in one step and not rewritten when it has not changed, like the lists. Let the web server answer **/api/v1/screenshots.json** from it as a plain file, as it does for the community list.
+
 .. note:: The enterprise file is meant for a web server that checks the subscription key itself. Keep it outside the web root. It lists the enterprise-only apps only while **ENABLE_ENTERPRISE_ONLY_APPS** is on, and otherwise holds the same list as the community file.
 
 Checking Subscription Keys
