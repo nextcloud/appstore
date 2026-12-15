@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:42-0600\n"
+"POT-Creation-Date: 2026-12-14 21:56-0600\n"
 "PO-Revision-Date: 2016-09-05 12:43+0000\n"
 "Last-Translator: enolp <enolp@softastur.org>, 2026\n"
 "Language-Team: Asturian (https://app.transifex.com/nextcloud/teams/64236/"
@@ -1640,47 +1640,63 @@ msgid ""
 msgstr ""
 
 #: nextcloudappstore/core/templates/app/submit.html:21
-msgid "App submitted for review."
-msgstr ""
-
-#: nextcloudappstore/core/templates/app/submit.html:22
-msgid "Track the pull request for progress."
+#, python-format
+msgid ""
+"The certificate request is committed and signed off as <code>%(name)s &lt;"
+"%(email)s&gt;</code>, so your name and account email address will be "
+"publicly visible on GitHub. You can change your name and email in your <a "
+"href=\"%(account_url)s\">account settings</a>."
 msgstr ""
 
 #: nextcloudappstore/core/templates/app/submit.html:23
+#, python-format
+msgid ""
+"Your account does not have a verified email address. Go to your <a "
+"href=\"%(account_url)s\">account settings</a> to add one."
+msgstr ""
+
+#: nextcloudappstore/core/templates/app/submit.html:27
+msgid "App submitted for review."
+msgstr ""
+
+#: nextcloudappstore/core/templates/app/submit.html:28
+msgid "Track the pull request for progress."
+msgstr ""
+
+#: nextcloudappstore/core/templates/app/submit.html:29
 msgid "Not a certificate signing request."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:24
+#: nextcloudappstore/core/templates/app/submit.html:30
 msgid "Enter a valid HTTP or HTTPS URL."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:25
+#: nextcloudappstore/core/templates/app/submit.html:31
 msgid "Enter an app ID."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:26
+#: nextcloudappstore/core/templates/app/submit.html:32
 msgid ""
 "App ID must start with a lowercase letter, contain only lowercase letters, "
 "digits, and underscores, and not end with an underscore."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:27
+#: nextcloudappstore/core/templates/app/submit.html:33
 msgid "App ID must be at most 32 characters."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:28
+#: nextcloudappstore/core/templates/app/submit.html:34
 msgid "Could not generate key and CSR. Try again or use openssl."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:29
+#: nextcloudappstore/core/templates/app/submit.html:35
 #, python-brace-format
 msgid ""
 "Private key downloaded as {app_id}.key. CSR filled in above. Keep the key "
 "file secret."
 msgstr ""
 
-#: nextcloudappstore/core/templates/app/submit.html:36
+#: nextcloudappstore/core/templates/app/submit.html:43
 msgid "Submit for review"
 msgstr ""
 
