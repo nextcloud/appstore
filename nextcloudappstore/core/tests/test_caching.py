@@ -109,7 +109,7 @@ class AppsAllCachingTest(AppsCachingTestBase):
 
         with self._patch_valid_key():
             enterprise_etag = apps_all_etag(self._request("valid"))
-        self.assertEqual(str(ent.last_release), enterprise_etag)
+        self.assertTrue(enterprise_etag.startswith(str(ent.last_release) + "-"), enterprise_etag)
 
     def test_enterprise_app_change_does_not_bust_default_etag(self):
         default_before = apps_all_etag(self._request())
@@ -153,6 +153,22 @@ class AppsAllCachingTest(AppsCachingTestBase):
             result = apps_all_last_modified(self._request("valid"))
         self.assertEqual(ent.last_release, result)
 
+    def test_etag_with_a_valid_key_changes_when_the_isv_publishers_change(self):
+        self._create_enterprise_app()
+        partner = User.objects.create(username="partner")
+        default_before = apps_all_etag(self._request())
+        with self._patch_valid_key():
+            before = apps_all_etag(self._request("valid"))
+            Group.objects.get(name=ISV_PUBLISHERS_GROUP).user_set.add(partner)
+            after_adding = apps_all_etag(self._request("valid"))
+            Group.objects.get(name=ISV_PUBLISHERS_GROUP).user_set.remove(partner)
+            after_removing = apps_all_etag(self._request("valid"))
+            platform = apps_etag(self._request("valid"), "9.1.1")
+        self.assertNotEqual(before, after_adding)
+        self.assertEqual(before, after_removing)
+        self.assertEqual(before, platform)
+        self.assertEqual(default_before, apps_all_etag(self._request()))
+
 
 class AppsPlatformCachingTest(AppsCachingTestBase):
     """apps_etag/apps_last_modified back the /platform/{version}/apps.json route."""
@@ -167,7 +183,7 @@ class AppsPlatformCachingTest(AppsCachingTestBase):
 
         with self._patch_valid_key():
             result = apps_etag(self._request("valid"), "9.1.1")
-        self.assertEqual(str(ent.last_release), result)
+        self.assertTrue(result.startswith(str(ent.last_release) + "-"), result)
 
     def test_enterprise_app_change_does_not_bust_default_etag(self):
         default_before = apps_etag(self._request(), "9.1.1")

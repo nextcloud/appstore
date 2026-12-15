@@ -12,7 +12,11 @@ from django.conf import settings  # type: ignore
 from django.db.models import Max, QuerySet
 from django.utils.translation import get_language
 
-from nextcloudappstore.core.enterprise import filter_enterprise
+from nextcloudappstore.core.enterprise import (
+    enterprise_enabled,
+    filter_enterprise,
+    isv_publishers,
+)
 from nextcloudappstore.core.models import (
     App,
     AppRating,
@@ -41,13 +45,24 @@ def get_last_modified(pairs: list[tuple[QuerySet, str]]) -> datetime.datetime | 
     return max(result, default=None)
 
 
+def isv_publishers_etag(request: Any) -> str:
+    """
+    Joining or leaving the ISV publishers changes which apps a server with a valid key gets, but no release date, so
+    the ETag of such a server also depends on them.
+    """
+    if not enterprise_enabled(request):
+        return ""
+    publishers = ",".join(str(user_id) for user_id in isv_publishers().order_by("id").values_list("id", flat=True))
+    return "-" + hashlib.sha256(publishers.encode()).hexdigest()[:16]
+
+
 def apps_etag(request: Any, version: str) -> str:
     return create_etag(
         [
             (filter_enterprise(App.objects.all(), request), "last_release"),
             (AppReleaseDeleteLog.objects.all(), "last_modified"),
         ]
-    )
+    ) + isv_publishers_etag(request)
 
 
 def apps_last_modified(request: Any, version: str) -> datetime.datetime | None:
@@ -65,7 +80,7 @@ def apps_all_etag(request: Any) -> str:
             (filter_enterprise(App.objects.all(), request), "last_release"),
             (AppReleaseDeleteLog.objects.all(), "last_modified"),
         ]
-    )
+    ) + isv_publishers_etag(request)
 
 
 def apps_all_last_modified(request: Any) -> datetime.datetime | None:
