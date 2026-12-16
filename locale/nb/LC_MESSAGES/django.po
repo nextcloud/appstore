@@ -35,7 +35,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 21:56-0600\n"
+"POT-Creation-Date: 2026-12-15 21:39-0600\n"
 "PO-Revision-Date: 2016-09-05 12:43+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>, 2026\n"
 "Language-Team: Norwegian Bokmål (Norway) (https://app.transifex.com/"
@@ -198,18 +198,20 @@ msgstr ""
 msgid "Mark app as enterprise-only"
 msgstr "Merk appen som kun for virksomheter"
 
-#: nextcloudappstore/core/forms.py:115
-msgid "This setting only applies to new apps. Existing apps are not affected."
+#: nextcloudappstore/core/forms.py:116
+msgid ""
+"Enterprise-only apps are only offered to Nextcloud servers with a "
+"subscription, and only if your account belongs to a Nextcloud ISV partner. "
+"Otherwise the app is offered to no server. This setting only applies to new "
+"apps. Existing apps are not affected."
 msgstr ""
-"Denne innstillingen gjelder kun for nye apper. Eksisterende apper blir ikke "
-"påvirket."
 
-#: nextcloudappstore/core/forms.py:133
+#: nextcloudappstore/core/forms.py:137
 #: nextcloudappstore/user/templates/user/set-language.html:16
 msgid "Language"
 msgstr "Språk"
 
-#: nextcloudappstore/core/forms.py:136
+#: nextcloudappstore/core/forms.py:140
 msgid ""
 "<b>Important</b>: Changing the language will clear your current comment. "
 "Changes will not be saved!"
@@ -217,16 +219,16 @@ msgstr ""
 "<b>Viktig</b>: Endring av språk vil tømme gjeldende kommentar. Endringer vil "
 "ikke bli lagret!"
 
-#: nextcloudappstore/core/forms.py:139
+#: nextcloudappstore/core/forms.py:143
 msgid "Comment"
 msgstr "Kommentar"
 
-#: nextcloudappstore/core/forms.py:162
+#: nextcloudappstore/core/forms.py:166
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:52
 msgid "Renewed certificate"
 msgstr ""
 
-#: nextcloudappstore/core/forms.py:183
+#: nextcloudappstore/core/forms.py:187
 msgid ""
 "The certificate contains a different public key. A renewal keeps the key; a "
 "new key has to be registered by the app owner."
@@ -2528,3 +2530,9 @@ msgstr "For mange forsøk på å endre e-postadresse Vennligst prøv igjen sener
 #: nextcloudappstore/user/views.py:214
 msgid "Video preferences saved."
 msgstr "Videopreferanser lagret."
+
+#~ msgid ""
+#~ "This setting only applies to new apps. Existing apps are not affected."
+#~ msgstr ""
+#~ "Denne innstillingen gjelder kun for nye apper. Eksisterende apper blir "
+#~ "ikke påvirket."
