@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+## [5.2.1] - 2026-12-15
+
+### Changed
+
+- Certificate requests are committed and signed off with the name and the verified email address of the developer. #2024
+- Only the enterprise-only apps of ISV partners reach servers with a subscription. Admins add their accounts to the new ISV publishers group. #2029
+
+### Fixed
+
+- Screenshots of enterprise-only apps are shown: the image proxy gets a list of the screenshots of all apps. #2030
+
 ## [5.2.0] - 2026-12-10
 
 ### Added
