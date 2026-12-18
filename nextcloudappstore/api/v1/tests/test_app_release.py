@@ -127,6 +127,50 @@ class AppReleaseTest(ApiTest):
             AppRelease.objects.get(version="9.0.0", app__id="news0")
 
     @patch.object(AppReleaseProvider, "get_release_info")
+    def test_create_new_release(self, get_release_info):
+        App.objects.create(id="news0", owner=self.user)
+        self._login()
+
+        get_release_info.return_value = (self.app_args, "checksum")
+        with self.settings(VALIDATE_CERTIFICATES=False):
+            response = self.api_client.post(
+                self.create_url,
+                data={
+                    "download": "https://download.com/somefile.tar.gz",
+                    "signature": "sign",
+                },
+                format="json",
+            )
+            self.assertEqual(201, response.status_code)
+            self.assertEqual(
+                {"appId": "news0", "version": "9.0.0", "nightly": False, "replaced": False},
+                response.json(),
+            )
+            AppRelease.objects.get(version="9.0.0", app__id="news0")
+
+    @patch.object(AppReleaseProvider, "get_release_info")
+    def test_create_replaces_release(self, get_release_info):
+        self.create_release(self.user)
+        self._login()
+
+        get_release_info.return_value = (self.app_args, "checksum")
+        with self.settings(VALIDATE_CERTIFICATES=False):
+            response = self.api_client.post(
+                self.create_url,
+                data={
+                    "download": "https://download.com/somefile.tar.gz",
+                    "signature": "sign",
+                },
+                format="json",
+            )
+            self.assertEqual(200, response.status_code)
+            self.assertEqual(
+                {"appId": "news0", "version": "9.0.0", "nightly": False, "replaced": True},
+                response.json(),
+            )
+            self.assertEqual(1, AppRelease.objects.filter(version="9.0.0", app__id="news0").count())
+
+    @patch.object(AppReleaseProvider, "get_release_info")
     def test_no_app(self, get_release_info):
         self._login()
         get_release_info.return_value = (self.app_args, "checksum")
