@@ -121,3 +121,13 @@ class CompatibilityTest(TestCase):
         AppRelease.objects.create(app=self.app2, version="2.0.0", platform_version_spec=">=10.0.0,<11.0.0")
         AppRelease.objects.create(app=self.app2, version="3.0.0", platform_version_spec=">=11.0.0,<12.0.0")
         AppRelease.objects.create(app=self.app2, version="4.0.0", platform_version_spec=">=11.0.0,<12.0.0")
+
+    def test_untested_max_version(self):
+        NextcloudRelease.objects.create(version="30.0.0", has_release=True)
+        normal = AppRelease.objects.create(app=self.app1, version="1.0.0", platform_version_spec=">=28.0.0,<31.0.0")
+        future = AppRelease.objects.create(app=self.app1, version="2.0.0", platform_version_spec=">=28.0.0,<100.0.0")
+        unbounded = AppRelease.objects.create(app=self.app1, version="3.0.0", platform_version_spec=">=28.0.0")
+
+        self.assertFalse(normal.is_untested_max_version)
+        self.assertTrue(future.is_untested_max_version)
+        self.assertFalse(unbounded.is_untested_max_version)
