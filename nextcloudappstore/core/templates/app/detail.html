@@ -49,7 +49,9 @@
                         {% endfor %}
                         {% for screenshot in screenshots %}
                             <div class="item {% if not videos and forloop.first %}active{% endif %}">
-                                <img src="{{ screenshot.url }}" alt="{% trans 'Screenshot' %}">
+                                <a class="lightbox-trigger" href="{{ screenshot.url }}" aria-haspopup="dialog">
+                                    <img src="{{ screenshot.url }}" alt="{% trans 'Screenshot' %}">
+                                </a>
                             </div>
                         {% endfor %}
                     </div>
@@ -59,6 +61,21 @@
                 </div>
             </div>
         </section>
+        {% if screenshots %}
+            <dialog id="app-gallery-lightbox" class="lightbox" aria-label="{% trans 'Screenshots' %}">
+                <button type="button" class="lightbox-close" aria-label="{% trans 'Close' %}" autofocus>
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <button type="button" class="lightbox-prev" aria-label="{% trans 'Previous' %}">
+                    <span class="icon icon-chevron-left" aria-hidden="true"></span>
+                </button>
+                <img class="lightbox-image" alt="{% trans 'Screenshot' %}">
+                <button type="button" class="lightbox-next" aria-label="{% trans 'Next' %}">
+                    <span class="icon icon-chevron-right" aria-hidden="true"></span>
+                </button>
+                <p class="lightbox-counter" aria-live="polite"></p>
+            </dialog>
+        {% endif %}
     {% endif %}
     {% endwith %}
     {% endwith %}
