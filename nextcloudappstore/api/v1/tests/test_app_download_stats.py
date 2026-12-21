@@ -14,12 +14,10 @@ from nextcloudappstore.core.models import App, AppRelease
 GITHUB_URL = "https://github.com/nextcloud-releases/spreed/releases/download/v29.0.0/spreed.tar.gz"
 OTHER_URL = "https://example.com/spreed-28.0.0.tar.gz"
 
-MOCK_GH_RELEASES = [
-    {
-        "tag_name": "v29.0.0",
-        "assets": [{"name": "spreed.tar.gz", "download_count": 13832}],
-    }
-]
+MOCK_GH_RELEASES = [{
+    "tag_name": "v29.0.0",
+    "assets": [{"name": "spreed.tar.gz", "download_count": 13832}],
+}]
 
 
 class AppDownloadStatsTest(ApiTest):
