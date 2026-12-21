@@ -132,12 +132,10 @@ class BuildAppsJsonTest(TestCase):
                 {"id": "draft", "screenshots": [{"url": "https://usercontent.example/draft", "smallThumbnail": ""}]},
                 {
                     "id": "governance",
-                    "screenshots": [
-                        {
-                            "url": "https://usercontent.example/governance",
-                            "smallThumbnail": "https://usercontent.example/governance-small",
-                        }
-                    ],
+                    "screenshots": [{
+                        "url": "https://usercontent.example/governance",
+                        "smallThumbnail": "https://usercontent.example/governance-small",
+                    }],
                 },
                 {
                     "id": "news",
