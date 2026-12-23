@@ -99,6 +99,7 @@ describe('Screenshot lightbox', () => {
     });
 
     it('closes on the close button and returns focus to the screenshot', () => {
+        // tslint:disable-next-line:variable-name
         withGallery(urls, (_lightbox, dialog, links) => {
             links[1].click();
             queryOrThrow('.lightbox-close', HTMLButtonElement, dialog).click();
@@ -108,6 +109,7 @@ describe('Screenshot lightbox', () => {
     });
 
     it('closes on a click on the backdrop but not on the image', () => {
+        // tslint:disable-next-line:variable-name
         withGallery(urls, (_lightbox, dialog, links) => {
             links[0].click();
             queryOrThrow('.lightbox-image', HTMLImageElement, dialog).click();
