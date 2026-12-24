@@ -127,7 +127,8 @@ class VersioningTest(TestCase):
 
     def test_is_max_version_above_latest(self):
         self.assertTrue(is_max_version_above_latest(">=28.0.0,<100.0.0", "30.0.0"))
-        self.assertTrue(is_max_version_above_latest(">=28.0.0,<32.0.0", "30.0.0"))
+        self.assertTrue(is_max_version_above_latest(">=28.0.0,<33.0.0", "30.0.0"))
+        self.assertFalse(is_max_version_above_latest(">=28.0.0,<32.0.0", "30.0.0"))
         self.assertFalse(is_max_version_above_latest(">=28.0.0,<31.0.0", "30.0.0"))
         self.assertFalse(is_max_version_above_latest(">=28.0.0", "30.0.0"))
         self.assertFalse(is_max_version_above_latest("", "30.0.0"))

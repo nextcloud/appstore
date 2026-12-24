@@ -94,7 +94,7 @@
             <h2>{% trans "Highest Nextcloud version" %}</h2>
             {% with latest_releases_by_platform_v|sort_by_version:'asc'|last as latest_release %}
                 <p>
-                    Nextcloud {{ latest_release.0 }} <br />
+                    Nextcloud {{ latest_release.0 }}{% if latest_release.1.stable.is_untested_max_version or latest_release.1.unstable.is_untested_max_version %} <span class="label label-warning">{% trans 'Untested' %}</span>{% endif %} <br />
                     <a href="{% url 'app-releases' object.id %}#releases">{% trans "Show all releases" %}</a>
                 </p>
             {% endwith %}

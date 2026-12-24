@@ -577,6 +577,14 @@ class AppRelease(TranslatableModel):
         null=True,
         default=None,
     )
+    has_untested_max_version = BooleanField(
+        default=False,
+        verbose_name=_("Has untested max version"),
+        help_text=_(
+            "True if the release declared a max Nextcloud version at least two major releases "
+            "past the current Nextcloud release when it was created."
+        ),
+    )
 
     class Meta:
         verbose_name = _("App release")
@@ -616,15 +624,23 @@ class AppRelease(TranslatableModel):
 
         return bool(Version(self.version).prerelease)
 
+    def save(self, *args, **kwargs):
+        if self._state.adding and not self.has_untested_max_version:
+            current_version = (
+                NextcloudRelease.objects.filter(is_current=True)
+                .values_list("version", flat=True)
+                .first()
+            )
+            if current_version:
+                self.has_untested_max_version = is_max_version_above_latest(
+                    self.platform_version_spec, current_version
+                )
+        super().save(*args, **kwargs)
+
     @property
     def is_untested_max_version(self) -> bool:
-        """Returns True if max-version exceeds the latest released Nextcloud version."""
-        released = list(NextcloudRelease.objects.filter(has_release=True).values_list("version", flat=True))
-        if not released:
-            return False
-
-        latest_version = max(released, key=lambda v: Version(pad_min_version(v)))
-        return is_max_version_above_latest(self.platform_version_spec, latest_version)
+        """Returns True if max-version was at least two major versions past current at release time."""
+        return self.has_untested_max_version
 
 
 class AppApiReleaseDeployMethod(Model):

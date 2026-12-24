@@ -284,7 +284,7 @@ def php_version_compare(version1: str, version2: str) -> int:
 def is_max_version_above_latest(platform_version_spec: str, latest_platform_version: str) -> bool:
     """
     Returns True if a release's platform_version_spec defines an explicit upper bound
-    (e.g. max-version="99") above the latest released Nextcloud major version.
+    (e.g. max-version="99") at least two major versions past the current Nextcloud release.
     """
     if not platform_version_spec or not latest_platform_version or "<" not in platform_version_spec:
         return False
@@ -292,7 +292,7 @@ def is_max_version_above_latest(platform_version_spec: str, latest_platform_vers
     try:
         spec = Spec(platform_version_spec)
         latest = Version(pad_min_version(latest_platform_version))
-        next_unreleased = Version(f"{latest.major + 1}.0.0")
+        next_unreleased = Version(f"{latest.major + 2}.0.0")
     except ValueError:
         return False
 
