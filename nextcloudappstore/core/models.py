@@ -626,15 +626,9 @@ class AppRelease(TranslatableModel):
 
     def save(self, *args, **kwargs):
         if self._state.adding and not self.has_untested_max_version:
-            current_version = (
-                NextcloudRelease.objects.filter(is_current=True)
-                .values_list("version", flat=True)
-                .first()
-            )
+            current_version = NextcloudRelease.objects.filter(is_current=True).values_list("version", flat=True).first()
             if current_version:
-                self.has_untested_max_version = is_max_version_above_latest(
-                    self.platform_version_spec, current_version
-                )
+                self.has_untested_max_version = is_max_version_above_latest(self.platform_version_spec, current_version)
         super().save(*args, **kwargs)
 
     @property
