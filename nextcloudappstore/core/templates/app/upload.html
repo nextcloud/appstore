@@ -19,7 +19,9 @@
         <p>{% blocktrans %}For more information on how to create the signature check out the <a href="https://nextcloudappstore.readthedocs.io/en/latest/developer.html" rel="noopener norefferer">app developer guide</a>.{% endblocktrans %}</p>
         <form id="app-upload-form" method="post" action="{% url 'api:v1:app-release-create' %}">
             <span data-l10n-id="msg-form-success" hidden>{% trans 'App release successfully uploaded.' %}</span>
+            <span data-l10n-id="msg-release-replaced" hidden>{% trans 'Version {version} already existed and has been replaced.' %}</span>
             <div><div class="alert alert-success global-success-msg" hidden></div></div>
+            <div><div id="release-replaced-msg" class="alert alert-warning" hidden></div></div>
             <div><div class="alert alert-danger global-error-msg" hidden></div></div>
 
             {% csrf_token %}
