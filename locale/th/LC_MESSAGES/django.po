@@ -2,15 +2,19 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
-# Surasak Suksathit <cybergigz@gmail.com>, 2022
-# JJ Jateniphat, 2023
-# Nattha Pakdee <nattha.pakdee@gmail.com>, 2023
-# daf9a3bef94549192358462a8bb20263_a023b71 <69530ed134884b79b067e9214de553f8_465041>, 2023
 # Transifex Bot <>, 2025
+# Nextcloud Bot <bot@nextcloud.com>, 2026
+# Nattha Pakdee <nattha.pakdee@gmail.com>, 2026
+# daf9a3bef94549192358462a8bb20263_a023b71 <69530ed134884b79b067e9214de553f8_465041>, 2026
+# JJ Jateniphat, 2026
+# Surasak Suksathit <cybergigz@gmail.com>, 2026
+# Mohammad Hadi Amini, 2026
 # Phongpanot Phairat <ppnplus@protonmail.com>, 2026
-#
+# Andy Scherzinger <info@andy-scherzinger.de>, 2026
+# Sunchai Paejaroenchai, 2026
+# 
 #, fuzzy
 msgid ""
 msgstr ""
@@ -18,51 +22,44 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 21:39-0600\n"
 "PO-Revision-Date: 2016-09-05 12:43+0000\n"
-"Last-Translator: Phongpanot Phairat <ppnplus@protonmail.com>, 2026\n"
-"Language-Team: Thai (Thailand) (https://app.transifex.com/nextcloud/"
-"teams/64236/th_TH/)\n"
-"Language: th_TH\n"
+"Last-Translator: Sunchai Paejaroenchai, 2026\n"
+"Language-Team: Thai (Thailand) (https://app.transifex.com/nextcloud/teams/64236/th_TH/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: th_TH\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: nextcloudappstore/core/admin.py:84
-#, fuzzy
-#| msgid "Certificate"
 msgid "certificate"
 msgstr "ใบรับรอง"
 
 #: nextcloudappstore/core/admin.py:89
 msgid "Expires within 60 days"
-msgstr ""
+msgstr "จะหมดอายุภายใน 60 วัน"
 
 #: nextcloudappstore/core/admin.py:90
 msgid "Expired"
-msgstr ""
+msgstr "หมดอายุแล้ว"
 
 #: nextcloudappstore/core/admin.py:147 nextcloudappstore/core/admin.py:157
-#, fuzzy
-#| msgid "Certificate"
 msgid "Certificate expires"
-msgstr "ใบรับรอง"
+msgstr "ใบรับรองหมดอายุ"
 
 #: nextcloudappstore/core/admin.py:166
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:13
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:61
-#, fuzzy
-#| msgid "Certificate"
 msgid "Renew certificate"
-msgstr "ใบรับรอง"
+msgstr "ต่ออายุใบรับรอง"
 
 #: nextcloudappstore/core/admin.py:197
 msgid "The certificate was renewed. All releases were kept."
-msgstr ""
+msgstr "ต่ออายุใบรับรองแล้ว รุ่นทั้งหมดถูกเก็บไว้"
 
 #: nextcloudappstore/core/admin.py:206
 #, python-format
 msgid "Renew certificate: %(app)s"
-msgstr ""
+msgstr "ต่ออายุใบรับรอง: %(app)s"
 
 #: nextcloudappstore/core/feeds.py:19
 msgid "Newest app releases"
@@ -88,7 +85,7 @@ msgstr "ไม่ดี"
 
 #: nextcloudappstore/core/forms.py:33
 msgid "OK"
-msgstr "ตกลง"
+msgstr "OK"
 
 #: nextcloudappstore/core/forms.py:33
 #: nextcloudappstore/core/templates/app/detail.html:270
@@ -116,35 +113,36 @@ msgstr "ทุกคืน"
 
 #: nextcloudappstore/core/forms.py:55
 msgid "App ID"
-msgstr ""
+msgstr "รหัสแอป (App ID)"
 
 #: nextcloudappstore/core/forms.py:63
 msgid "e.g. news"
-msgstr ""
+msgstr "เช่น news"
 
 #: nextcloudappstore/core/forms.py:67
 msgid ""
 "Must start with a lowercase letter, contain only lowercase letters, digits, "
 "and underscores, and not end with an underscore (max 32 characters)."
 msgstr ""
+"ต้องขึ้นต้นด้วยตัวอักษรพิมพ์เล็ก ประกอบด้วยตัวอักษรพิมพ์เล็ก ตัวเลข "
+"และเครื่องหมายขีดล่างเท่านั้น และห้ามลงท้ายด้วยเครื่องหมายขีดล่าง (ไม่เกิน "
+"32 ตัวอักษร)"
 
 #: nextcloudappstore/core/forms.py:72
 msgid "Repository URL"
-msgstr ""
+msgstr "URL ที่เก็บซอร์สโค้ด"
 
 #: nextcloudappstore/core/forms.py:74
 msgid "https://github.com/nextcloud/app"
-msgstr ""
+msgstr "https://github.com/nextcloud/app"
 
 #: nextcloudappstore/core/forms.py:75
 msgid "Link to the app's source code repository."
-msgstr ""
+msgstr "ลิงก์ไปยังที่เก็บซอร์สโค้ดของแอป"
 
 #: nextcloudappstore/core/forms.py:79
-#, fuzzy
-#| msgid "Certificate"
 msgid "Certificate signing request (CSR)"
-msgstr "ใบรับรอง"
+msgstr "คำขอลงนามใบรับรอง (CSR)"
 
 #: nextcloudappstore/core/forms.py:81
 msgid ""
@@ -152,6 +150,8 @@ msgid ""
 "the documentation specifies. The private key is downloaded to your device "
 "and never uploaded."
 msgstr ""
+"สร้างคู่คีย์ในเบราว์เซอร์ หรือวาง CSR ที่มีอยู่ซึ่งสร้างตามเอกสารที่ระบุไว้ "
+"คีย์ส่วนตัวจะถูกดาวน์โหลดไปยังอุปกรณ์ของคุณและไม่ถูกอัปโหลดขึ้นเซิร์ฟเวอร์"
 
 #: nextcloudappstore/core/forms.py:90
 msgid "Public certificate"
@@ -161,25 +161,32 @@ msgstr "ใบรับรองสาธารณะ"
 msgid ""
 "Usually stored in ~/.nextcloud/certificates/APP_ID.crt where APP_ID is your "
 "app's ID. If you do not have a certificate you need to create a certificate "
-"sign request (CSR) first, which should be posted on the <a href=\"https://"
-"github.com/nextcloud/app-certificate-requests\" rel=\"noreferrer "
-"noopener\">certificate repository</a> (follow the README). You can generate "
-"the CSR by executing the following command:"
+"sign request (CSR) first, which should be posted on the <a "
+"href=\"https://github.com/nextcloud/app-certificate-requests\" "
+"rel=\"noreferrer noopener\">certificate repository</a> (follow the README). "
+"You can generate the CSR by executing the following command:"
 msgstr ""
+"โดยปกติจะเก็บไว้ที่ ~/.nextcloud/certificates/APP_ID.crt โดย APP_ID "
+"คือรหัสแอปของคุณ หากยังไม่มีใบรับรอง คุณต้องสร้างคำขอลงนามใบรับรอง (CSR) "
+"ก่อน แล้วโพสต์ไปยัง <a href=\"https://github.com/nextcloud/app-certificate-"
+"requests\" rel=\"noreferrer noopener\">ที่เก็บคำขอใบรับรอง</a> (ทำตาม "
+"README) คุณสามารถสร้าง CSR ได้โดยรันคำสั่งต่อไปนี้:"
 
 #: nextcloudappstore/core/forms.py:105
 msgid "Signature over your app's ID"
-msgstr ""
+msgstr "ลายเซ็นของรหัสแอปของคุณ"
 
 #: nextcloudappstore/core/forms.py:107
 msgid ""
-"Generate the signature in the browser from your private key (APP_ID.key), or "
-"paste a signature created with:"
+"Generate the signature in the browser from your private key (APP_ID.key), or"
+" paste a signature created with:"
 msgstr ""
+"สร้างลายเซ็นในเบราว์เซอร์จากคีย์ส่วนตัวของคุณ (APP_ID.key) "
+"หรือวางลายเซ็นที่สร้างด้วย:"
 
 #: nextcloudappstore/core/forms.py:113
 msgid "Mark app as enterprise-only"
-msgstr ""
+msgstr "ทำเครื่องหมายแอปเป็นแบบองค์กรเท่านั้น"
 
 #: nextcloudappstore/core/forms.py:116
 msgid ""
@@ -188,6 +195,10 @@ msgid ""
 "Otherwise the app is offered to no server. This setting only applies to new "
 "apps. Existing apps are not affected."
 msgstr ""
+"แอปแบบองค์กรเท่านั้นจะถูกเสนอให้กับเซิร์ฟเวอร์ Nextcloud ที่มีการสมัครสมาชิก"
+" และเฉพาะเมื่อบัญชีของคุณเป็นของพาร์ตเนอร์ ISV ของ Nextcloud เท่านั้น "
+"ไม่เช่นนั้นแอปจะไม่ถูกเสนอให้เซิร์ฟเวอร์ใด ๆ "
+"การตั้งค่านี้ใช้กับแอปใหม่เท่านั้น แอปที่มีอยู่แล้วไม่ได้รับผลกระทบ"
 
 #: nextcloudappstore/core/forms.py:137
 #: nextcloudappstore/user/templates/user/set-language.html:16
@@ -199,7 +210,8 @@ msgid ""
 "<b>Important</b>: Changing the language will clear your current comment. "
 "Changes will not be saved!"
 msgstr ""
-"<b>สำคัญ</b>: การเปลี่ยนภาษาจะล้างความคิดเห็นปัจจุบันของคุณ การเปลี่ยนแปลงจะไม่ถูกบันทึก!"
+"<b>สำคัญ</b>: การเปลี่ยนภาษาจะล้างความคิดเห็นปัจจุบันของคุณ "
+"การเปลี่ยนแปลงจะไม่ถูกบันทึก!"
 
 #: nextcloudappstore/core/forms.py:143
 msgid "Comment"
@@ -207,16 +219,16 @@ msgstr "ความคิดเห็น"
 
 #: nextcloudappstore/core/forms.py:166
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:52
-#, fuzzy
-#| msgid "Certificate"
 msgid "Renewed certificate"
-msgstr "ใบรับรอง"
+msgstr "ใบรับรองที่ต่ออายุแล้ว"
 
 #: nextcloudappstore/core/forms.py:187
 msgid ""
 "The certificate contains a different public key. A renewal keeps the key; a "
 "new key has to be registered by the app owner."
 msgstr ""
+"ใบรับรองมีคีย์สาธารณะที่แตกต่างกัน การต่ออายุจะคงคีย์เดิมไว้ "
+"ส่วนคีย์ใหม่ต้องให้เจ้าของแอปลงทะเบียน"
 
 #: nextcloudappstore/core/models.py:143
 msgid "ID"
@@ -224,7 +236,7 @@ msgstr "ID"
 
 #: nextcloudappstore/core/models.py:144
 msgid "app ID, identical to folder name"
-msgstr ""
+msgstr "รหัสแอป เหมือนกับชื่อโฟลเดอร์"
 
 #: nextcloudappstore/core/models.py:146 nextcloudappstore/core/models.py:768
 msgid "Category"
@@ -237,17 +249,17 @@ msgstr "ชื่อ"
 
 #: nextcloudappstore/core/models.py:148
 msgid "Rendered app name for users"
-msgstr ""
+msgstr "ชื่อแอปที่แสดงให้ผู้ใช้เห็น"
 
 #: nextcloudappstore/core/models.py:150
 #: nextcloudappstore/scaffolding/forms.py:61
 #: nextcloudappstore/scaffolding/forms.py:95
 msgid "Summary"
-msgstr ""
+msgstr "สรุป"
 
 #: nextcloudappstore/core/models.py:150
 msgid "Short text describing the app's purpose"
-msgstr ""
+msgstr "ข้อความสั้น ๆ ที่อธิบายวัตถุประสงค์ของแอป"
 
 #: nextcloudappstore/core/models.py:152 nextcloudappstore/core/models.py:666
 #: nextcloudappstore/core/models.py:764
@@ -258,25 +270,25 @@ msgstr "รายละเอียด"
 
 #: nextcloudappstore/core/models.py:152 nextcloudappstore/core/models.py:764
 msgid "Will be rendered as Markdown"
-msgstr ""
+msgstr "จะถูกแสดงผลเป็น Markdown"
 
 #: nextcloudappstore/core/models.py:155
 msgid "User documentation URL"
-msgstr ""
+msgstr "URL เอกสารสำหรับผู้ใช้"
 
 #: nextcloudappstore/core/models.py:156
 msgid "Admin documentation URL"
-msgstr ""
+msgstr "URL เอกสารสำหรับผู้ดูแลระบบ"
 
 #: nextcloudappstore/core/models.py:157
 msgid "Developer documentation URL"
-msgstr ""
+msgstr "URL เอกสารสำหรับนักพัฒนา"
 
 #: nextcloudappstore/core/models.py:158
 #: nextcloudappstore/scaffolding/forms.py:51
 #: nextcloudappstore/scaffolding/forms.py:83
 msgid "Issue tracker URL"
-msgstr ""
+msgstr "URL ระบบติดตามปัญหา"
 
 #: nextcloudappstore/core/models.py:159 nextcloudappstore/core/models.py:516
 #: nextcloudappstore/core/templates/app/detail.html:157
@@ -285,7 +297,7 @@ msgstr "หน้าเว็บไซต์หลัก"
 
 #: nextcloudappstore/core/models.py:160
 msgid "Forum"
-msgstr "ฟอรั่ม"
+msgstr "ฟอรัม"
 
 #: nextcloudappstore/core/models.py:161 nextcloudappstore/core/models.py:551
 #: nextcloudappstore/core/models.py:758
@@ -318,22 +330,20 @@ msgstr "แนะนำ"
 
 #: nextcloudappstore/core/models.py:171
 msgid "Orphan"
-msgstr ""
+msgstr "ไม่มีผู้ดูแล"
 
 #: nextcloudappstore/core/models.py:172
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:28
-#, fuzzy
-#| msgid "Created at"
 msgid "Deprecated"
-msgstr "สร้างเมื่อ"
+msgstr "เลิกใช้งานแล้ว"
 
 #: nextcloudappstore/core/models.py:173
 msgid "Enterprise supported"
-msgstr ""
+msgstr "รองรับระดับองค์กร"
 
 #: nextcloudappstore/core/models.py:174
 msgid "Enterprise only"
-msgstr ""
+msgstr "องค์กรเท่านั้น"
 
 #: nextcloudappstore/core/models.py:175
 msgid "Recent rating"
@@ -356,10 +366,8 @@ msgid "Last release at"
 msgstr "ออกล่าสุดเมื่อ"
 
 #: nextcloudappstore/core/models.py:183 nextcloudappstore/core/models.py:556
-#, fuzzy
-#| msgid "Last release at"
 msgid "Release date"
-msgstr "ออกล่าสุดเมื่อ"
+msgstr "วันที่ออก"
 
 #: nextcloudappstore/core/models.py:185
 msgid ""
@@ -368,6 +376,10 @@ msgid ""
 "not upload releases. Purely presentational: it is not used for caching, "
 "ordering or the API."
 msgstr ""
+"ไม่บังคับ สำหรับผู้ดูแล App Store เท่านั้น "
+"แสดงเป็นวันที่อัปเดตล่าสุดแทนการออกเวอร์ชันล่าสุด "
+"ซึ่งการผสานรวมไม่เคยตั้งค่าเพราะไม่ได้ทำการอัปโหลดรุ่น "
+"เป็นเพียงการแสดงผลเท่านั้น ไม่ได้ใช้สำหรับแคช การจัดลำดับ หรือ API"
 
 #: nextcloudappstore/core/models.py:190
 #: nextcloudappstore/core/templates/app/releases.html:100
@@ -377,21 +389,24 @@ msgstr "ใบรับรอง"
 
 #: nextcloudappstore/core/models.py:192
 msgid "Ownership transfer enabled"
-msgstr ""
+msgstr "เปิดใช้งานการโอนความเป็นเจ้าของ"
 
 #: nextcloudappstore/core/models.py:195
 msgid ""
 "If enabled, a user can try to register the same app again using the public "
 "certificate and signature. If he does, the app will be transferred to him."
 msgstr ""
+"หากเปิดใช้งาน "
+"ผู้ใช้สามารถลองลงทะเบียนแอปเดียวกันอีกครั้งโดยใช้ใบรับรองสาธารณะและลายเซ็น "
+"หากทำสำเร็จ แอปจะถูกโอนไปให้ผู้ใช้นั้น"
 
 #: nextcloudappstore/core/models.py:200
 msgid "Integration (i.e. Outlook plugin)"
-msgstr ""
+msgstr "การผสานรวม (เช่น ปลั๊กอิน Outlook)"
 
 #: nextcloudappstore/core/models.py:201
 msgid "Used to approve integrations"
-msgstr ""
+msgstr "ใช้สำหรับอนุมัติการผสานรวม"
 
 #: nextcloudappstore/core/models.py:204 nextcloudappstore/core/models.py:450
 #: nextcloudappstore/core/models.py:533 nextcloudappstore/core/models.py:683
@@ -422,40 +437,40 @@ msgstr "คะแนนจาก 0.0 (แย่ที่สุด) ถึง 1.0
 
 #: nextcloudappstore/core/models.py:457
 msgid "Rating comment"
-msgstr ""
+msgstr "ความคิดเห็นคะแนน"
 
 #: nextcloudappstore/core/models.py:457
 msgid "Rating comment in Markdown"
-msgstr ""
+msgstr "ความคิดเห็นคะแนนในรูปแบบ Markdown"
 
 #: nextcloudappstore/core/models.py:460
 msgid "Appeal"
-msgstr ""
+msgstr "อุทธรณ์"
 
 #: nextcloudappstore/core/models.py:462
 #: nextcloudappstore/core/templates/app/detail.html:325
 msgid "Reply"
-msgstr ""
+msgstr "ตอบกลับ"
 
 #: nextcloudappstore/core/models.py:465
 msgid ""
-"Reply from the app owner in Markdown. One reply per rating; editing replaces "
-"it."
+"Reply from the app owner in Markdown. One reply per rating; editing replaces"
+" it."
 msgstr ""
+"การตอบกลับจากเจ้าของแอปในรูปแบบ Markdown มีได้หนึ่งการตอบกลับต่อคะแนน "
+"การแก้ไขจะแทนที่ของเดิม"
 
 #: nextcloudappstore/core/models.py:467
-#, fuzzy
-#| msgid "Created at"
 msgid "Replied at"
-msgstr "สร้างเมื่อ"
+msgstr "ตอบกลับเมื่อ"
 
 #: nextcloudappstore/core/models.py:471
 msgid "App rating"
-msgstr ""
+msgstr "คะแนนแอป"
 
 #: nextcloudappstore/core/models.py:472
 msgid "App ratings"
-msgstr ""
+msgstr "คะแนนแอป"
 
 #: nextcloudappstore/core/models.py:515
 msgid "Full name"
@@ -467,7 +482,7 @@ msgstr "อีเมล"
 
 #: nextcloudappstore/core/models.py:527
 msgid "App author"
-msgstr ""
+msgstr "ผู้สร้างแอป"
 
 #: nextcloudappstore/core/models.py:532
 #: nextcloudappstore/core/templates/app/downloads.html:24
@@ -476,15 +491,15 @@ msgstr "รุ่น"
 
 #: nextcloudappstore/core/models.py:532
 msgid "Version follows Semantic Versioning"
-msgstr ""
+msgstr "รุ่นเป็นไปตาม Semantic Versioning"
 
 #: nextcloudappstore/core/models.py:536 nextcloudappstore/core/models.py:859
 msgid "PHP extension dependency"
-msgstr ""
+msgstr "การพึ่งพาส่วนขยาย PHP"
 
 #: nextcloudappstore/core/models.py:539 nextcloudappstore/core/models.py:826
 msgid "Database dependency"
-msgstr ""
+msgstr "การพึ่งพาฐานข้อมูล"
 
 #: nextcloudappstore/core/models.py:541 nextcloudappstore/core/models.py:789
 msgid "License"
@@ -492,36 +507,36 @@ msgstr "สัญญาอนุญาต"
 
 #: nextcloudappstore/core/models.py:542
 msgid "Shell command dependency"
-msgstr ""
+msgstr "การพึ่งพาคำสั่งเชลล์"
 
 #: nextcloudappstore/core/models.py:543
 msgid "PHP version requirement"
-msgstr ""
+msgstr "ข้อกำหนดรุ่น PHP"
 
 #: nextcloudappstore/core/models.py:544
 msgid "Platform version requirement"
-msgstr ""
+msgstr "ข้อกำหนดรุ่นแพลตฟอร์ม"
 
 #: nextcloudappstore/core/models.py:545
 msgid "PHP version requirement (raw)"
-msgstr ""
+msgstr "ข้อกำหนดรุ่น PHP (ดิบ)"
 
 #: nextcloudappstore/core/models.py:546
 msgid "Platform version requirement (raw)"
-msgstr ""
+msgstr "ข้อกำหนดรุ่นแพลตฟอร์ม (ดิบ)"
 
 #: nextcloudappstore/core/models.py:548
 #: nextcloudappstore/core/templates/app/releases.html:84
 msgid "Minimum Integer bits"
-msgstr ""
+msgstr "จำนวนบิตจำนวนเต็มขั้นต่ำ"
 
 #: nextcloudappstore/core/models.py:548
 msgid "e.g. 32 for 32-bit Integers"
-msgstr ""
+msgstr "เช่น 32 สำหรับจำนวนเต็ม 32 บิต"
 
 #: nextcloudappstore/core/models.py:550
 msgid "Archive download URL"
-msgstr ""
+msgstr "URL ดาวน์โหลดไฟล์เก็บถาวร"
 
 #: nextcloudappstore/core/models.py:558
 msgid ""
@@ -529,14 +544,17 @@ msgid ""
 "timestamp where the two differ. Purely presentational: it is not used for "
 "caching, ordering or the API."
 msgstr ""
+"ไม่บังคับ สำหรับผู้ดูแล App Store เท่านั้น "
+"แสดงแทนเวลาอัปโหลดเมื่อทั้งสองค่าแตกต่างกัน เป็นเพียงการแสดงผลเท่านั้น "
+"ไม่ได้ใช้สำหรับแคช การจัดลำดับ หรือ API"
 
 #: nextcloudappstore/core/models.py:562
 msgid "A signature using the app's certificate"
-msgstr ""
+msgstr "ลายเซ็นที่ใช้ใบรับรองของแอป"
 
 #: nextcloudappstore/core/models.py:563
 msgid "Signature hashing algorithm"
-msgstr ""
+msgstr "อัลกอริทึมแฮชของลายเซ็น"
 
 #: nextcloudappstore/core/models.py:566
 #: nextcloudappstore/core/templates/app/releases.html:47
@@ -545,67 +563,69 @@ msgstr "บันทึกการเปลี่ยนแปลง"
 
 #: nextcloudappstore/core/models.py:566
 msgid "The release changelog. Can contain Markdown"
-msgstr ""
+msgstr "บันทึกการเปลี่ยนแปลงของรุ่นนี้ สามารถใช้ Markdown ได้"
 
 #: nextcloudappstore/core/models.py:571
 msgid "AppAPI system app flag"
-msgstr ""
+msgstr "ธงแอประบบ AppAPI"
 
 #: nextcloudappstore/core/models.py:573
 msgid ""
 "Whether the application is system-wide (i.e. can impersonate the user "
 "without him interacting with the application)"
 msgstr ""
+"แอปเป็นแบบทั้งระบบหรือไม่ (เช่น "
+"สามารถสวมรอยผู้ใช้ได้โดยไม่ต้องให้ผู้ใช้โต้ตอบกับแอป)"
 
 #: nextcloudappstore/core/models.py:581 nextcloudappstore/core/models.py:623
 #: nextcloudappstore/core/models.py:644 nextcloudappstore/core/models.py:819
 #: nextcloudappstore/core/models.py:850
 msgid "App release"
-msgstr ""
+msgstr "รุ่นของแอป"
 
 #: nextcloudappstore/core/models.py:582
 msgid "App releases"
-msgstr ""
+msgstr "รุ่นของแอป"
 
 #: nextcloudappstore/core/models.py:627
 msgid "Deploy Identifier"
-msgstr ""
+msgstr "ตัวระบุการปรับใช้"
 
 #: nextcloudappstore/core/models.py:630
 msgid "Installer specific data"
-msgstr ""
+msgstr "ข้อมูลเฉพาะของตัวติดตั้ง"
 
 #: nextcloudappstore/core/models.py:631
 msgid "JSON data for AppAPI installer depending on installation type"
-msgstr ""
+msgstr "ข้อมูล JSON สำหรับตัวติดตั้ง AppAPI ขึ้นอยู่กับประเภทการติดตั้ง"
 
 #: nextcloudappstore/core/models.py:636
 msgid "AppAPI release Deploy method"
-msgstr ""
+msgstr "วิธีการปรับใช้ของรุ่น AppAPI"
 
 #: nextcloudappstore/core/models.py:637
 msgid "AppAPI release Deploy methods"
-msgstr ""
+msgstr "วิธีการปรับใช้ของรุ่น AppAPI"
 
 #: nextcloudappstore/core/models.py:648
 msgid "Name of the API scope"
-msgstr ""
+msgstr "ชื่อขอบเขต API"
 
 #: nextcloudappstore/core/models.py:652
 msgid "AppAPI release API Scope"
-msgstr ""
+msgstr "ขอบเขต API ของรุ่น AppAPI"
 
 #: nextcloudappstore/core/models.py:653
 msgid "AppAPI release API Scopes"
-msgstr ""
+msgstr "ขอบเขต API ของรุ่น AppAPI"
 
 #: nextcloudappstore/core/models.py:660
 msgid "App Release"
-msgstr ""
+msgstr "รุ่นของแอป"
 
 #: nextcloudappstore/core/models.py:664
 msgid "Environment Variable Name"
-msgstr ""
+msgstr "ชื่อตัวแปรสภาพแวดล้อม"
 
 #: nextcloudappstore/core/models.py:665
 msgid "Display Name"
@@ -613,98 +633,98 @@ msgstr ""
 
 #: nextcloudappstore/core/models.py:667
 msgid "Default Value"
-msgstr ""
+msgstr "ค่าเริ่มต้น"
 
 #: nextcloudappstore/core/models.py:671
 msgid "AppAPI Release Environment Variable"
-msgstr ""
+msgstr "ตัวแปรสภาพแวดล้อมของรุ่น AppAPI"
 
 #: nextcloudappstore/core/models.py:672
 msgid "AppAPI Release Environment Variables"
-msgstr ""
+msgstr "ตัวแปรสภาพแวดล้อมของรุ่น AppAPI"
 
 #: nextcloudappstore/core/models.py:681
 msgid "Image URL"
-msgstr ""
+msgstr "URL รูปภาพ"
 
 #: nextcloudappstore/core/models.py:682
 msgid "Small thumbnail"
-msgstr ""
+msgstr "ภาพขนาดย่อ"
 
 #: nextcloudappstore/core/models.py:684 nextcloudappstore/core/models.py:705
 #: nextcloudappstore/core/models.py:721
 msgid "Ordering"
-msgstr ""
+msgstr "การจัดลำดับ"
 
 #: nextcloudappstore/core/models.py:687
 #: nextcloudappstore/core/templates/app/detail.html:52
 #: nextcloudappstore/core/templates/app/list.html:104
 #: nextcloudappstore/core/templates/app/list.html:106
 msgid "Screenshot"
-msgstr ""
+msgstr "ภาพหน้าจอ"
 
 #: nextcloudappstore/core/models.py:688
 msgid "Screenshots"
-msgstr ""
+msgstr "ภาพหน้าจอ"
 
 #: nextcloudappstore/core/models.py:703
 msgid "Embed URL"
-msgstr ""
+msgstr "URL สำหรับฝัง"
 
 #: nextcloudappstore/core/models.py:708
 #: nextcloudappstore/core/templates/app/detail.html:42
 msgid "Video"
-msgstr ""
+msgstr "วิดีโอ"
 
 #: nextcloudappstore/core/models.py:709
 msgid "Videos"
-msgstr ""
+msgstr "วิดีโอ"
 
 #: nextcloudappstore/core/models.py:717
 msgid "Donation URL"
-msgstr ""
+msgstr "URL สำหรับบริจาค"
 
 #: nextcloudappstore/core/models.py:718
 msgid "Donation Type"
-msgstr ""
+msgstr "ประเภทการบริจาค"
 
 #: nextcloudappstore/core/models.py:719
 msgid "Donation Title"
-msgstr ""
+msgstr "ชื่อการบริจาค"
 
 #: nextcloudappstore/core/models.py:724
 msgid "Donation"
-msgstr ""
+msgstr "การบริจาค"
 
 #: nextcloudappstore/core/models.py:725
 msgid "Donations"
-msgstr ""
+msgstr "การบริจาค"
 
 #: nextcloudappstore/core/models.py:737 nextcloudappstore/core/models.py:742
 msgid "Shell command"
-msgstr ""
+msgstr "คำสั่งเชลล์"
 
 #: nextcloudappstore/core/models.py:738
 msgid "Name of a required shell command, e.g. grep"
-msgstr ""
+msgstr "ชื่อคำสั่งเชลล์ที่จำเป็น เช่น grep"
 
 #: nextcloudappstore/core/models.py:743
 #: nextcloudappstore/core/templates/app/releases.html:76
 msgid "Shell commands"
-msgstr ""
+msgstr "คำสั่งเชลล์"
 
 #: nextcloudappstore/core/models.py:755 nextcloudappstore/core/models.py:781
 #: nextcloudappstore/core/models.py:801
 msgid "Id"
-msgstr ""
+msgstr "รหัส"
 
 #: nextcloudappstore/core/models.py:756
 msgid "Category ID used to identify the category an app is uploaded to"
-msgstr ""
+msgstr "รหัสหมวดหมู่ที่ใช้ระบุหมวดหมู่ที่แอปถูกอัปโหลดเข้าไป"
 
 #: nextcloudappstore/core/models.py:762
 msgid "Category name which will be presented to the user"
-msgstr ""
+msgstr "ชื่อหมวดหมู่ที่จะแสดงให้ผู้ใช้เห็น"
 
 #: nextcloudappstore/core/models.py:769
 #: nextcloudappstore/core/templates/app/detail.html:149
@@ -715,79 +735,79 @@ msgstr "หมวดหมู่"
 
 #: nextcloudappstore/core/models.py:782
 msgid "Key which is used to identify a license"
-msgstr ""
+msgstr "คีย์ที่ใช้ระบุสัญญาอนุญาต"
 
 #: nextcloudappstore/core/models.py:785
 msgid "License name which will be presented to the user"
-msgstr ""
+msgstr "ชื่อสัญญาอนุญาตที่จะแสดงให้ผู้ใช้เห็น"
 
 #: nextcloudappstore/core/models.py:790
 #: nextcloudappstore/core/templates/app/releases.html:50
 msgid "Licenses"
-msgstr ""
+msgstr "สัญญาอนุญาต"
 
 #: nextcloudappstore/core/models.py:802
 msgid "Key which is used to identify a database"
-msgstr ""
+msgstr "คีย์ที่ใช้ระบุฐานข้อมูล"
 
 #: nextcloudappstore/core/models.py:805
 msgid "Database name which will be presented to the user"
-msgstr ""
+msgstr "ชื่อฐานข้อมูลที่จะแสดงให้ผู้ใช้เห็น"
 
 #: nextcloudappstore/core/models.py:809 nextcloudappstore/core/models.py:821
 msgid "Database"
-msgstr ""
+msgstr "ฐานข้อมูล"
 
 #: nextcloudappstore/core/models.py:810
 #: nextcloudappstore/core/templates/app/releases.html:66
 msgid "Databases"
-msgstr ""
+msgstr "ฐานข้อมูล"
 
 #: nextcloudappstore/core/models.py:822
 msgid "Database version requirement"
-msgstr ""
+msgstr "ข้อกำหนดรุ่นฐานข้อมูล"
 
 #: nextcloudappstore/core/models.py:823
 msgid "Database version requirement (raw)"
-msgstr ""
+msgstr "ข้อกำหนดรุ่นฐานข้อมูล (ดิบ)"
 
 #: nextcloudappstore/core/models.py:827
 msgid "Database dependencies"
-msgstr ""
+msgstr "การพึ่งพาฐานข้อมูล"
 
 #: nextcloudappstore/core/models.py:836
 msgid "e.g. libxml"
-msgstr ""
+msgstr "เช่น libxml"
 
 #: nextcloudappstore/core/models.py:836 nextcloudappstore/core/models.py:840
 #: nextcloudappstore/core/models.py:853
 msgid "PHP extension"
-msgstr ""
+msgstr "ส่วนขยาย PHP"
 
 #: nextcloudappstore/core/models.py:841
 #: nextcloudappstore/core/templates/app/releases.html:90
 msgid "PHP extensions"
-msgstr ""
+msgstr "ส่วนขยาย PHP"
 
 #: nextcloudappstore/core/models.py:855
 msgid "Extension version requirement"
-msgstr ""
+msgstr "ข้อกำหนดรุ่นส่วนขยาย"
 
 #: nextcloudappstore/core/models.py:856
 msgid "Extension version requirement (raw)"
-msgstr ""
+msgstr "ข้อกำหนดรุ่นส่วนขยาย (ดิบ)"
 
 #: nextcloudappstore/core/models.py:860
 msgid "PHP extension dependencies"
-msgstr ""
+msgstr "การพึ่งพาส่วนขยาย PHP"
 
 #: nextcloudappstore/core/models.py:868
 msgid "Heading"
-msgstr ""
+msgstr "หัวเรื่อง"
 
 #: nextcloudappstore/core/models.py:869
 msgid "Excerpt"
-msgstr ""
+msgstr "ข้อความย่อ"
 
 #: nextcloudappstore/core/models.py:870
 #: nextcloudappstore/user/templates/user/appeal-comments.html:18
@@ -796,99 +816,106 @@ msgstr "ลิงก์"
 
 #: nextcloudappstore/core/models.py:871
 msgid "Image"
-msgstr ""
+msgstr "รูปภาพ"
 
 #: nextcloudappstore/core/models.py:872
 msgid "Show podcast"
-msgstr ""
+msgstr "แสดงพอดคาสต์"
 
 #: nextcloudappstore/core/models.py:875
 msgid "Nextcloud Podcast"
-msgstr ""
+msgstr "Nextcloud พอดคาสต์"
 
 #: nextcloudappstore/core/models.py:876
 msgid "Nextcloud Podcasts"
-msgstr ""
+msgstr "Nextcloud พอดคาสต์"
 
 #: nextcloudappstore/core/models.py:900
 msgid "App release deletion"
-msgstr ""
+msgstr "การลบรุ่นของแอป"
 
 #: nextcloudappstore/core/models.py:901
 msgid "App release deletions"
-msgstr ""
+msgstr "การลบรุ่นของแอป"
 
 #: nextcloudappstore/core/models.py:920
 msgid "App rating deletion"
-msgstr ""
+msgstr "การลบคะแนนแอป"
 
 #: nextcloudappstore/core/models.py:921
 msgid "App rating deletions"
-msgstr ""
+msgstr "การลบคะแนนแอป"
 
 #: nextcloudappstore/core/models.py:934
 #: nextcloudappstore/core/templates/app/detail.html:241
 #: nextcloudappstore/core/templates/app/releases.html:18
 msgid "Nextcloud version"
-msgstr ""
+msgstr "รุ่น Nextcloud"
 
 #: nextcloudappstore/core/models.py:934
 msgid "e.g. 9.0.54"
-msgstr ""
+msgstr "เช่น 9.0.54"
 
 #: nextcloudappstore/core/models.py:937
 msgid "Is current version"
-msgstr ""
+msgstr "เป็นรุ่นปัจจุบัน"
 
 #: nextcloudappstore/core/models.py:939
 msgid ""
 "Only one version can be the current one. This field is used to pre-select "
 "dropdowns for app generation, etc."
 msgstr ""
+"มีได้เพียงรุ่นเดียวที่เป็นรุ่นปัจจุบัน "
+"ช่องนี้ใช้สำหรับเลือกค่าเริ่มต้นในเมนูแบบเลื่อนลงสำหรับการสร้างแอป ฯลฯ"
 
 #: nextcloudappstore/core/models.py:947
 msgid "Has a release"
-msgstr ""
+msgstr "มีรุ่นออกแล้ว"
 
 #: nextcloudappstore/core/models.py:949
 msgid ""
-"If true, this is an actual released Nextcloud version that can be downloaded "
-"as an archive. If false, the release is either a pre-release, or not "
+"If true, this is an actual released Nextcloud version that can be downloaded"
+" as an archive. If false, the release is either a pre-release, or not "
 "available for download anymore."
 msgstr ""
+"หากเป็นจริง นี่คือรุ่น Nextcloud "
+"ที่ออกจริงซึ่งสามารถดาวน์โหลดเป็นไฟล์เก็บถาวรได้ หากเป็นเท็จ "
+"รุ่นนั้นอาจเป็นรุ่นก่อนออกหรือไม่สามารถดาวน์โหลดได้อีกต่อไป"
 
 #: nextcloudappstore/core/models.py:959
 msgid "Version is supported"
-msgstr ""
+msgstr "รุ่นนี้ยังรองรับ"
 
 #: nextcloudappstore/core/models.py:960
 msgid ""
 "True if this version is still officially supported (excluding enterprise "
 "support)"
 msgstr ""
+"เป็นจริงหากรุ่นนี้ยังได้รับการสนับสนุนอย่างเป็นทางการ "
+"(ไม่รวมการสนับสนุนระดับองค์กร)"
 
 #: nextcloudappstore/core/models.py:965
 msgid "Nextcloud release"
-msgstr ""
+msgstr "รุ่น Nextcloud"
 
 #: nextcloudappstore/core/models.py:966
 msgid "Nextcloud releases"
-msgstr ""
+msgstr "รุ่น Nextcloud"
 
 #: nextcloudappstore/core/templates/403.html:7
 #: nextcloudappstore/core/templates/403.html:11
 #: nextcloudappstore/core/templates/429.html:7
 #: nextcloudappstore/core/templates/429.html:11
 msgid "Forbidden"
-msgstr "เขตหวงห้าม"
+msgstr "ไม่ได้รับอนุญาต"
 
 #: nextcloudappstore/core/templates/403.html:13
 msgid "You are forbidden to access this page!"
-msgstr ""
+msgstr "คุณไม่มีสิทธิ์เข้าถึงหน้านี้!"
 
 #: nextcloudappstore/core/templates/404.html:7
 msgid "Not Found"
-msgstr ""
+msgstr "ไม่พบ"
 
 #: nextcloudappstore/core/templates/404.html:11
 msgid "Page not found"
@@ -896,25 +923,30 @@ msgstr "ไม่พบหน้า"
 
 #: nextcloudappstore/core/templates/404.html:13
 msgid "The page you are looking for does not exist!"
-msgstr ""
+msgstr "ไม่พบหน้าที่คุณกำลังมองหา!"
 
 #: nextcloudappstore/core/templates/429.html:13
 msgid "Too many tries. Try again in a few minutes."
-msgstr ""
+msgstr "ลองมากเกินไป โปรดลองอีกครั้งในอีกสักครู่"
 
 #: nextcloudappstore/core/templates/account/email/email_confirmation_message.txt:1
 #, python-format
 msgid ""
 "Greetings from the %(site_name)s!\n"
 "\n"
-"You're receiving this email because user %(user_display)s has linked this "
-"email address to their account at %(site_domain)s.\n"
+"You're receiving this email because user %(user_display)s has linked this email address to their account at %(site_domain)s.\n"
 "\n"
 "To confirm this is correct, go to %(activate_url)s\n"
 "\n"
-"If you do not have an account at %(site_domain)s, simply ignore this "
-"message.\n"
+"If you do not have an account at %(site_domain)s, simply ignore this message.\n"
 msgstr ""
+"สวัสดีจาก %(site_name)s!\n"
+"\n"
+"คุณได้รับอีเมลนี้เนื่องจากผู้ใช้ %(user_display)s ได้เชื่อมโยงที่อยู่อีเมลนี้กับบัญชีของตนที่ %(site_domain)s\n"
+"\n"
+"เพื่อยืนยันว่าถูกต้อง ไปที่ %(activate_url)s\n"
+"\n"
+"หากคุณไม่มีบัญชีที่ %(site_domain)s เพียงเพิกเฉยข้อความนี้\n"
 
 #: nextcloudappstore/core/templates/account/email/email_confirmation_message.txt:9
 #, python-format
@@ -922,6 +954,8 @@ msgid ""
 "Thank you from the %(site_name)s!\n"
 "%(site_domain)s"
 msgstr ""
+"ขอบคุณจาก %(site_name)s!\n"
+"%(site_domain)s"
 
 #: nextcloudappstore/core/templates/account/email_confirm.html:9
 #: nextcloudappstore/core/templates/account/email_confirm.html:14
@@ -934,6 +968,8 @@ msgid ""
 "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
 "address for user %(user_display)s."
 msgstr ""
+"โปรดยืนยันว่า <a href=\"mailto:%(email)s\">%(email)s</a> "
+"เป็นที่อยู่อีเมลสำหรับผู้ใช้ %(user_display)s"
 
 #: nextcloudappstore/core/templates/account/email_confirm.html:24
 msgid "Confirm"
@@ -945,6 +981,8 @@ msgid ""
 "This email confirmation link expired or is invalid. Please <a "
 "href=\"%(email_url)s\">issue a new email confirmation request</a>."
 msgstr ""
+"ลิงก์ยืนยันอีเมลนี้หมดอายุหรือไม่ถูกต้อง โปรด <a "
+"href=\"%(email_url)s\">ขอการยืนยันอีเมลใหม่</a>"
 
 #: nextcloudappstore/core/templates/account/login.html:8
 #: nextcloudappstore/core/templates/account/login.html:15
@@ -961,7 +999,7 @@ msgstr "ลืมรหัสผ่าน?"
 #: nextcloudappstore/core/templates/account/login.html:38
 #: nextcloudappstore/core/templates/account/signup.html:32
 msgid "Log in with GitHub"
-msgstr ""
+msgstr "เข้าสู่ระบบด้วย GitHub"
 
 #: nextcloudappstore/core/templates/account/login.html:43
 #: nextcloudappstore/core/templates/account/signup.html:8
@@ -986,20 +1024,24 @@ msgid ""
 "Forgotten your password? Enter your email address below, and we'll send you "
 "an email allowing you to reset it."
 msgstr ""
+"ลืมรหัสผ่านใช่หรือไม่? ป้อนที่อยู่อีเมลของคุณด้านล่าง "
+"แล้วเราจะส่งอีเมลให้คุณเพื่อรีเซ็ตรหัสผ่าน"
 
 #: nextcloudappstore/core/templates/account/password_reset.html:27
 msgid "Reset My Password"
-msgstr ""
+msgstr "รีเซ็ตรหัสผ่านของฉัน"
 
 #: nextcloudappstore/core/templates/account/password_reset.html:34
 msgid "Please contact us if you have any trouble resetting your password"
-msgstr ""
+msgstr "โปรดติดต่อเราหากคุณมีปัญหาในการรีเซ็ตรหัสผ่าน"
 
 #: nextcloudappstore/core/templates/account/password_reset_done.html:20
 msgid ""
 "We have sent you an email. If you have not received it please check your "
 "spam folder. Otherwise contact us if you do not receive it in a few minutes."
 msgstr ""
+"เราได้ส่งอีเมลให้คุณแล้ว หากยังไม่ได้รับ โปรดตรวจสอบโฟลเดอร์สแปม "
+"หรือติดต่อเราหากไม่ได้รับภายในไม่กี่นาที"
 
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:11
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:15
@@ -1012,24 +1054,26 @@ msgstr "เปลี่ยนรหัสผ่าน"
 
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:15
 msgid "Bad API Token"
-msgstr ""
+msgstr "โทเค็น API ไม่ถูกต้อง"
 
 #: nextcloudappstore/core/templates/account/password_reset_from_key.html:19
 #, python-format
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
-"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
-"a>."
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password "
+"reset</a>."
 msgstr ""
+"ลิงก์รีเซ็ตรหัสผ่านไม่ถูกต้อง อาจเป็นเพราะถูกใช้ไปแล้ว โปรดขอ <a "
+"href=\"%(passwd_reset_url)s\">การรีเซ็ตรหัสผ่านใหม่</a>"
 
 #: nextcloudappstore/core/templates/account/signup.html:15
 msgid "Create an account"
-msgstr ""
+msgstr "สร้างบัญชี"
 
 #: nextcloudappstore/core/templates/account/verification_sent.html:9
 #: nextcloudappstore/core/templates/account/verification_sent.html:13
 msgid "Verify Your Email Address"
-msgstr ""
+msgstr "ยืนยันที่อยู่อีเมลของคุณ"
 
 #: nextcloudappstore/core/templates/account/verification_sent.html:16
 msgid ""
@@ -1038,64 +1082,68 @@ msgid ""
 "your main inbox, check your spam folder. Please contact us if you do not "
 "receive the verification email within a few minutes."
 msgstr ""
+"เราได้ส่งอีเมลยืนยันให้คุณแล้ว "
+"ทำตามลิงก์ที่ให้มาเพื่อเสร็จสิ้นขั้นตอนการสมัคร "
+"หากไม่เห็นอีเมลยืนยันในกล่องจดหมายหลัก ตรวจสอบโฟลเดอร์สแปม "
+"โปรดติดต่อเราหากไม่ได้รับอีเมลยืนยันภายในไม่กี่นาที"
 
 #: nextcloudappstore/core/templates/admin/base_site.html:7
 msgid "Nextcloud App Store admin"
-msgstr ""
+msgstr "ผู้ดูแล Nextcloud App Store"
 
 #: nextcloudappstore/core/templates/admin/base_site.html:14
 msgid "Nextcloud App Store administration"
-msgstr ""
+msgstr "การดูแลระบบ Nextcloud App Store"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:9
-#, fuzzy
-#| msgid "Homepage"
 msgid "Home"
-msgstr "หน้าเว็บไซต์หลัก"
+msgstr "หน้าหลัก"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:20
-#, fuzzy
-#| msgid "Certificate"
 msgid "Current certificate"
-msgstr "ใบรับรอง"
+msgstr "ใบรับรองปัจจุบัน"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:24
 msgid "Expires"
-msgstr ""
+msgstr "หมดอายุ"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:30
 msgid "Serial number"
-msgstr ""
+msgstr "หมายเลขซีเรียล"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:36
 msgid "Key fingerprint"
-msgstr ""
+msgstr "ลายนิ้วมือคีย์"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:39
 msgid ""
 "SHA-256 of the public key. A renewed certificate keeps this fingerprint."
-msgstr ""
+msgstr "SHA-256 ของคีย์สาธารณะ ใบรับรองที่ต่ออายุแล้วจะคงลายนิ้วมือนี้ไว้"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:43
 msgid "The current certificate cannot be read, so it cannot be renewed here."
-msgstr ""
+msgstr "ไม่สามารถอ่านใบรับรองปัจจุบันได้ จึงไม่สามารถต่ออายุได้ที่นี่"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:54
 msgid ""
 "Paste the renewed public certificate (APP_ID.crt). It must be signed by "
-"Nextcloud, be issued for this app and contain the same key. All releases are "
-"kept."
+"Nextcloud, be issued for this app and contain the same key. All releases are"
+" kept."
 msgstr ""
+"วางใบรับรองสาธารณะที่ต่ออายุแล้ว (APP_ID.crt) ต้องลงนามโดย Nextcloud "
+"ออกให้สำหรับแอปนี้ และมีคีย์เดียวกัน รุ่นทั้งหมดจะถูกเก็บไว้"
 
 #: nextcloudappstore/core/templates/admin/core/app/renew_certificate.html:55
 msgid ""
 "A certificate with a different key is refused here. A new key has to be "
 "registered by the app owner, which deletes all releases."
 msgstr ""
+"ใบรับรองที่มีคีย์แตกต่างกันจะถูกปฏิเสธที่นี่ "
+"คีย์ใหม่ต้องให้เจ้าของแอปลงทะเบียน ซึ่งจะลบรุ่นทั้งหมด"
 
 #: nextcloudappstore/core/templates/app/base.html:12
 msgid "App categories"
-msgstr ""
+msgstr "หมวดหมู่แอป"
 
 #: nextcloudappstore/core/templates/app/base.html:18
 #: nextcloudappstore/core/templates/app/list.html:9
@@ -1111,23 +1159,23 @@ msgstr "แอปแนะนำ"
 #: nextcloudappstore/core/templates/app/detail.html:20
 #, python-format
 msgid "Latest %(app_name)s releases"
-msgstr ""
+msgstr "รุ่นล่าสุดของ %(app_name)s"
 
 #: nextcloudappstore/core/templates/app/detail.html:30
 msgid "Previous"
-msgstr ""
+msgstr "ก่อนหน้า"
 
 #: nextcloudappstore/core/templates/app/detail.html:33
 msgid "Screenshots and videos"
-msgstr ""
+msgstr "ภาพหน้าจอและวิดีโอ"
 
 #: nextcloudappstore/core/templates/app/detail.html:56
 msgid "Next"
-msgstr ""
+msgstr "ถัดไป"
 
 #: nextcloudappstore/core/templates/app/detail.html:68
 msgid "This app has become part of the Nextcloud Server release packages."
-msgstr ""
+msgstr "แอปนี้ได้กลายเป็นส่วนหนึ่งของแพ็กเกจรุ่น Nextcloud Server แล้ว"
 
 #: nextcloudappstore/core/templates/app/detail.html:70
 msgid ""
@@ -1135,10 +1183,12 @@ msgid ""
 "the Nextcloud Server the app will be updated to the latest version "
 "automatically."
 msgstr ""
+"แอปนี้ไม่ถูกแจกจ่ายผ่าน App Store อีกต่อไป แต่เมื่ออัปเดต Nextcloud Server "
+"แอปจะถูกอัปเดตเป็นรุ่นล่าสุดโดยอัตโนมัติ"
 
 #: nextcloudappstore/core/templates/app/detail.html:75
 msgid "This app has been marked as deprecated."
-msgstr ""
+msgstr "แอปนี้ถูกทำเครื่องหมายว่าเลิกใช้งานแล้ว"
 
 #: nextcloudappstore/core/templates/app/detail.html:77
 #: nextcloudappstore/core/templates/app/detail.html:84
@@ -1146,35 +1196,37 @@ msgid ""
 "It may no longer be maintained or supported and may have compatibility "
 "issues when used with more recent versions of Nextcloud."
 msgstr ""
+"แอปนี้อาจไม่ได้รับการดูแลหรือสนับสนุนอีกต่อไป "
+"และอาจมีปัญหาความเข้ากันได้เมื่อใช้กับรุ่นใหม่ของ Nextcloud"
 
 #: nextcloudappstore/core/templates/app/detail.html:82
 msgid ""
 "This app hasn’t been tested with the latest 3 major releases of Nextcloud."
-msgstr ""
+msgstr "แอปนี้ยังไม่ได้รับการทดสอบกับรุ่นหลักล่าสุด 3 รุ่นของ Nextcloud"
 
 #: nextcloudappstore/core/templates/app/detail.html:90
 msgid "Orphan / Looking for Maintainer"
-msgstr ""
+msgstr "ไม่มีผู้ดูแล / กำลังมองหาผู้ดูแล"
 
 #: nextcloudappstore/core/templates/app/detail.html:92
 msgid "App information"
-msgstr ""
+msgstr "ข้อมูลแอป"
 
 #: nextcloudappstore/core/templates/app/detail.html:94
 msgid "Highest Nextcloud version"
-msgstr ""
+msgstr "รุ่น Nextcloud สูงสุด"
 
 #: nextcloudappstore/core/templates/app/detail.html:98
 msgid "Show all releases"
-msgstr ""
+msgstr "แสดงรุ่นทั้งหมด"
 
 #: nextcloudappstore/core/templates/app/detail.html:101
 msgid "Community rating"
-msgstr ""
+msgstr "คะแนนจากชุมชน"
 
 #: nextcloudappstore/core/templates/app/detail.html:105
 msgid "Authors"
-msgstr ""
+msgstr "ผู้สร้าง"
 
 #: nextcloudappstore/core/templates/app/detail.html:124
 msgid "Owner"
@@ -1182,7 +1234,7 @@ msgstr "เจ้าของ"
 
 #: nextcloudappstore/core/templates/app/detail.html:146
 msgid "Last updated"
-msgstr ""
+msgstr "อัปเดตล่าสุด"
 
 #: nextcloudappstore/core/templates/app/detail.html:154
 msgid "Resources"
@@ -1203,27 +1255,27 @@ msgstr "เอกสารสำหรับนักพัฒนา"
 
 #: nextcloudappstore/core/templates/app/detail.html:173
 msgid "Developer"
-msgstr ""
+msgstr "นักพัฒนา"
 
 #: nextcloudappstore/core/templates/app/detail.html:177
 msgid "Download statistics"
-msgstr ""
+msgstr "สถิติการดาวน์โหลด"
 
 #: nextcloudappstore/core/templates/app/detail.html:182
 msgid "Interact"
-msgstr ""
+msgstr "โต้ตอบ"
 
 #: nextcloudappstore/core/templates/app/detail.html:188
 msgid "Report problem"
-msgstr ""
+msgstr "รายงานปัญหา"
 
 #: nextcloudappstore/core/templates/app/detail.html:194
 msgid "Request feature"
-msgstr ""
+msgstr "ขอฟีเจอร์"
 
 #: nextcloudappstore/core/templates/app/detail.html:201
 msgid "Ask questions or discuss"
-msgstr ""
+msgstr "ถามคำถามหรือพูดคุย"
 
 #: nextcloudappstore/core/templates/app/detail.html:206
 msgid "Donate"
@@ -1231,38 +1283,38 @@ msgstr "บริจาค"
 
 #: nextcloudappstore/core/templates/app/detail.html:219
 msgid "Need Enterprise Support?"
-msgstr ""
+msgstr "ต้องการการสนับสนุนระดับองค์กรหรือไม่?"
 
 #: nextcloudappstore/core/templates/app/detail.html:224
 msgid "Request quote"
-msgstr ""
+msgstr "ขอใบเสนอราคา"
 
 #: nextcloudappstore/core/templates/app/detail.html:226
 msgid "Recommended for large Nextcloud installations only."
-msgstr ""
+msgstr "แนะนำสำหรับการติดตั้ง Nextcloud ขนาดใหญ่เท่านั้น"
 
 #: nextcloudappstore/core/templates/app/detail.html:237
 #: nextcloudappstore/core/templates/app/releases.html:7
 #: nextcloudappstore/core/templates/app/releases.html:13
 msgid "Releases"
-msgstr ""
+msgstr "รุ่นที่เผยแพร่ (Releases)"
 
 #: nextcloudappstore/core/templates/app/detail.html:242
 msgid "Stable channel"
-msgstr ""
+msgstr "ช่องทางเสถียร"
 
 #: nextcloudappstore/core/templates/app/detail.html:243
 msgid "Nightly channel"
-msgstr ""
+msgstr "ช่องทางทุกคืน"
 
 #: nextcloudappstore/core/templates/app/detail.html:244
 msgid "All releases"
-msgstr ""
+msgstr "รุ่นทั้งหมด"
 
 #: nextcloudappstore/core/templates/app/detail.html:252
 #: nextcloudappstore/core/templates/app/releases.html:40
 msgid "nightly"
-msgstr ""
+msgstr "ทุกคืน"
 
 #: nextcloudappstore/core/templates/app/detail.html:252
 msgid "Unstable"
@@ -1275,55 +1327,57 @@ msgstr "ตกลง"
 #: nextcloudappstore/core/templates/app/detail.html:283
 #, python-format
 msgid "Reply from %(owner_name)s (app owner)"
-msgstr ""
+msgstr "ตอบกลับจาก %(owner_name)s (เจ้าของแอป)"
 
 #: nextcloudappstore/core/templates/app/detail.html:283
 msgid "Reply from the app owner"
-msgstr ""
+msgstr "ตอบกลับจากเจ้าของแอป"
 
 #: nextcloudappstore/core/templates/app/detail.html:301
 #: nextcloudappstore/core/templates/app/detail.html:315
 msgid "Appeal for spam"
-msgstr ""
+msgstr "อุทธรณ์ว่าเป็นสแปม"
 
 #: nextcloudappstore/core/templates/app/detail.html:306
 #: nextcloudappstore/core/templates/app/detail.html:319
 msgid "Cancel spam appeal"
-msgstr ""
+msgstr "ยกเลิกการอุทธรณ์สแปม"
 
 #: nextcloudappstore/core/templates/app/detail.html:310
 msgid "Delete spam comment"
-msgstr ""
+msgstr "ลบความคิดเห็นสแปม"
 
 #: nextcloudappstore/core/templates/app/detail.html:325
 msgid "Edit reply"
-msgstr ""
+msgstr "แก้ไขการตอบกลับ"
 
 #: nextcloudappstore/core/templates/app/detail.html:329
 msgid "Your reply"
-msgstr ""
+msgstr "การตอบกลับของคุณ"
 
 #: nextcloudappstore/core/templates/app/detail.html:330
 msgid ""
 "Reply to this comment, for example to say that a reported issue is fixed. "
 "Markdown is supported. You can reply once and edit your reply later."
 msgstr ""
+"ตอบกลับความคิดเห็นนี้ เช่น เพื่อบอกว่าปัญหาที่รายงานได้รับการแก้ไขแล้ว "
+"รองรับ Markdown คุณสามารถตอบกลับได้ครั้งเดียวและแก้ไขการตอบกลับได้ในภายหลัง"
 
 #: nextcloudappstore/core/templates/app/detail.html:332
 msgid "Save reply"
-msgstr ""
+msgstr "บันทึกการตอบกลับ"
 
 #: nextcloudappstore/core/templates/app/detail.html:333
 msgid "Cancel"
-msgstr ""
+msgstr "Cancel"
 
 #: nextcloudappstore/core/templates/app/detail.html:336
 msgid "Delete reply"
-msgstr ""
+msgstr "ลบการตอบกลับ"
 
 #: nextcloudappstore/core/templates/app/detail.html:348
 msgid "No comments found."
-msgstr ""
+msgstr "ไม่พบความคิดเห็น"
 
 #: nextcloudappstore/core/templates/app/detail.html:357
 msgid "Comments"
@@ -1331,116 +1385,113 @@ msgstr "ความคิดเห็น"
 
 #: nextcloudappstore/core/templates/app/detail.html:364
 msgid "Rate app"
-msgstr ""
+msgstr "ให้คะแนนแอป"
 
 #: nextcloudappstore/core/templates/app/detail.html:364
 msgid "Rate integration"
-msgstr ""
+msgstr "ให้คะแนนการผสานรวม"
 
 #: nextcloudappstore/core/templates/app/detail.html:370
 msgid "Your comment"
-msgstr ""
+msgstr "ความคิดเห็นของคุณ"
 
 #: nextcloudappstore/core/templates/app/detail.html:375
 msgid ""
-"Rating comments support <a rel=\"noopener noreferrer\" href=\"https://"
-"daringfireball.net/projects/markdown/syntax\">Markdown</a>. Do not use "
-"rating comments to report bugs or request features. Neither developers nor "
-"users will be notified of your comment. A rating without a comment still "
-"counts, but will not be listed below."
+"Rating comments support <a rel=\"noopener noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a>. "
+"Do not use rating comments to report bugs or request features. Neither "
+"developers nor users will be notified of your comment. A rating without a "
+"comment still counts, but will not be listed below."
 msgstr ""
+"ความคิดเห็นคะแนนรองรับ <a rel=\"noopener noreferrer\" "
+"href=\"https://daringfireball.net/projects/markdown/syntax\">Markdown</a> "
+"อย่าใช้ความคิดเห็นคะแนนเพื่อรายงานข้อบกพร่องหรือขอฟีเจอร์ "
+"ทั้งนักพัฒนาและผู้ใช้จะไม่ได้รับการแจ้งเตือนเกี่ยวกับความคิดเห็นของคุณ "
+"คะแนนที่ไม่มีความคิดเห็นยังคงถูกนับ แต่จะไม่แสดงด้านล่าง"
 
 #: nextcloudappstore/core/templates/app/detail.html:380
 msgid "Update rating"
-msgstr ""
+msgstr "อัปเดตคะแนน"
 
 #: nextcloudappstore/core/templates/app/detail.html:382
 msgid "Submit rating"
-msgstr ""
+msgstr "ส่งคะแนน"
 
 #: nextcloudappstore/core/templates/app/detail.html:393
 msgid "Switch language for the comments:"
-msgstr ""
+msgstr "เปลี่ยนภาษาสำหรับความคิดเห็น:"
 
 #: nextcloudappstore/core/templates/app/downloads.html:7
-#, fuzzy
-#| msgid "Download"
 msgid "Download Stats"
-msgstr "ดาวน์โหลด"
+msgstr "สถิติการดาวน์โหลด"
 
 #: nextcloudappstore/core/templates/app/downloads.html:10
 msgid "Download Statistics"
-msgstr ""
+msgstr "สถิติการดาวน์โหลด"
 
 #: nextcloudappstore/core/templates/app/downloads.html:12
 #: nextcloudappstore/core/templates/app/releases.html:15
 msgid "App details"
-msgstr ""
+msgstr "รายละเอียดแอป"
 
 #: nextcloudappstore/core/templates/app/downloads.html:17
 msgid ""
 "Download counts are retrieved live from GitHub and reflect the total number "
 "of times each release asset has been downloaded."
 msgstr ""
+"จำนวนการดาวน์โหลดถูกดึงแบบเรียลไทม์จาก GitHub "
+"และสะท้อนจำนวนครั้งทั้งหมดที่ไฟล์ของแต่ละรุ่นถูกดาวน์โหลด"
 
 #: nextcloudappstore/core/templates/app/downloads.html:25
-#, fuzzy
-#| msgid "Changelog"
 msgid "Channel"
-msgstr "บันทึกการเปลี่ยนแปลง"
+msgstr "แชนเนล"
 
 #: nextcloudappstore/core/templates/app/downloads.html:26
-#, fuzzy
-#| msgid "Download"
 msgid "Downloads"
 msgstr "ดาวน์โหลด"
 
 #: nextcloudappstore/core/templates/app/downloads.html:27
-#, fuzzy
-#| msgid "Resources"
 msgid "Source"
-msgstr "ทรัพยากร"
+msgstr "ซอร์ส"
 
 #: nextcloudappstore/core/templates/app/downloads.html:38
-#, fuzzy
-#| msgid "Unstable"
 msgid "Stable"
-msgstr "ไม่เสถียร"
+msgstr "เสถียร"
 
 #: nextcloudappstore/core/templates/app/downloads.html:45
 msgid "not available"
-msgstr ""
+msgstr "ไม่พร้อมใช้งาน"
 
 #: nextcloudappstore/core/templates/app/downloads.html:60
 #, python-format
 msgid "%(counter)s release listed."
 msgid_plural "%(counter)s releases listed."
-msgstr[0] ""
+msgstr[0] "แสดง %(counter)s รุ่น"
 
 #: nextcloudappstore/core/templates/app/downloads.html:61
 msgid "Releases not hosted on GitHub show no count."
-msgstr ""
+msgstr "รุ่นที่ไม่ได้โฮสต์บน GitHub จะไม่แสดงจำนวน"
 
 #: nextcloudappstore/core/templates/app/downloads.html:67
 #: nextcloudappstore/core/templates/app/releases.html:111
 msgid "No releases found for this app."
-msgstr ""
+msgstr "ไม่พบรุ่นสำหรับแอปนี้"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:7
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:11
 #: nextcloudappstore/core/templates/nav.html:69
 msgid "Register integration"
-msgstr ""
+msgstr "ลงทะเบียนการผสานรวม"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:7
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:11
 msgid "Moderate integration"
-msgstr ""
+msgstr "กลั่นกรองการผสานรวม"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:7
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:11
 msgid "Edit integration"
-msgstr ""
+msgstr "แก้ไขการผสานรวม"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:22
 msgid "Update"
@@ -1448,7 +1499,7 @@ msgstr "อัปเดต"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:30
 msgid "Approve"
-msgstr ""
+msgstr "อนุมัติ"
 
 #: nextcloudappstore/core/templates/app/integration_scaffold.html:31
 msgid "Reject"
@@ -1456,7 +1507,7 @@ msgstr "ปฏิเสธ"
 
 #: nextcloudappstore/core/templates/app/list.html:23
 msgid "Relevance"
-msgstr ""
+msgstr "ความเกี่ยวข้อง"
 
 #: nextcloudappstore/core/templates/app/list.html:36
 #: nextcloudappstore/core/templates/app/list.html:43
@@ -1466,39 +1517,39 @@ msgstr "ตัวอักษร"
 
 #: nextcloudappstore/core/templates/app/list.html:57
 msgid "Latest release"
-msgstr ""
+msgstr "รุ่นล่าสุด"
 
 #: nextcloudappstore/core/templates/app/list.html:63
 msgid "Rating (recent)"
-msgstr ""
+msgstr "คะแนน (ล่าสุด)"
 
 #: nextcloudappstore/core/templates/app/list.html:77
 msgid "My apps"
-msgstr ""
+msgstr "แอปของฉัน"
 
 #: nextcloudappstore/core/templates/app/list.html:117
 #, python-format
 msgid "No apps found for search \"<em>%(query)s</em>\" in %(category)s."
-msgstr ""
+msgstr "ไม่พบแอปสำหรับการค้นหา \"<em>%(query)s</em>\" ใน %(category)s"
 
 #: nextcloudappstore/core/templates/app/list.html:119
 #, python-format
 msgid "No apps found for search \"<em>%(query)s</em>\"."
-msgstr ""
+msgstr "ไม่พบแอปสำหรับการค้นหา \"<em>%(query)s</em>\""
 
 #: nextcloudappstore/core/templates/app/partials/generate-csr-button.html:7
 msgid "Generate key and CSR"
-msgstr ""
+msgstr "สร้างคีย์และ CSR"
 
 #: nextcloudappstore/core/templates/app/partials/sign-button.html:7
 msgid "Generate signature from private key in browser"
-msgstr ""
+msgstr "สร้างลายเซ็นจากคีย์ส่วนตัวในเบราว์เซอร์"
 
 #: nextcloudappstore/core/templates/app/register.html:7
 #: nextcloudappstore/core/templates/app/register.html:16
 #: nextcloudappstore/core/templates/nav.html:57
 msgid "Register app"
-msgstr ""
+msgstr "ลงทะเบียนแอป"
 
 #: nextcloudappstore/core/templates/app/register.html:19
 #, python-format
@@ -1506,22 +1557,31 @@ msgid ""
 "You first need to <a href=\"%(submit_url)s\">submit your app for review</a> "
 "before registering it here."
 msgstr ""
+"คุณต้อง <a href=\"%(submit_url)s\">ส่งแอปของคุณเพื่อตรวจสอบ</a> "
+"ก่อนจึงจะลงทะเบียนได้ที่นี่"
 
 #: nextcloudappstore/core/templates/app/register.html:20
 msgid ""
 "For more information on how to obtain the certificate and create the "
-"signature, check out the <a href=\"https://nextcloudappstore.readthedocs.io/"
-"en/latest/developer.html\" rel=\"noopener noreferrer\">app developer guide</"
-"a>."
+"signature, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
+"สำหรับข้อมูลเพิ่มเติมเกี่ยวกับวิธีรับใบรับรองและสร้างลายเซ็น ดูที่ <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">คู่มือนักพัฒนาแอป</a>"
 
 #: nextcloudappstore/core/templates/app/register.html:21
 msgid ""
-"This form can also be used to update existing certificates, however only the "
-"app owner is allowed to do so. Updating an app certificate with a different "
-"key will delete all of its already uploaded releases! A renewed certificate "
-"with the same key keeps them."
+"This form can also be used to update existing certificates, however only the"
+" app owner is allowed to do so. Updating an app certificate with a different"
+" key will delete all of its already uploaded releases! A renewed certificate"
+" with the same key keeps them."
 msgstr ""
+"แบบฟอร์มนี้ยังสามารถใช้เพื่ออัปเดตใบรับรองที่มีอยู่ได้ "
+"แต่เฉพาะเจ้าของแอปเท่านั้นที่ได้รับอนุญาต "
+"การอัปเดตใบรับรองแอปด้วยคีย์ที่แตกต่างกันจะลบรุ่นที่อัปโหลดไปแล้วทั้งหมด! "
+"ใบรับรองที่ต่ออายุด้วยคีย์เดียวกันจะเก็บรุ่นไว้"
 
 #: nextcloudappstore/core/templates/app/register.html:24
 #, python-format
@@ -1529,52 +1589,50 @@ msgid ""
 "Could not load the public certificate for \"%(app_id)s\" from the "
 "certificate repository. Paste the contents of APP_ID.crt manually."
 msgstr ""
+"ไม่สามารถโหลดใบรับรองสาธารณะสำหรับ \"%(app_id)s\" จากที่เก็บใบรับรองได้ "
+"วางเนื้อหาของ APP_ID.crt ด้วยตนเอง"
 
 #: nextcloudappstore/core/templates/app/register.html:28
 msgid "Not a public certificate"
-msgstr ""
+msgstr "ไม่ใช่ใบรับรองสาธารณะ"
 
 #: nextcloudappstore/core/templates/app/register.html:29
 msgid "App registered."
-msgstr ""
+msgstr "ลงทะเบียนแอปแล้ว"
 
 #: nextcloudappstore/core/templates/app/register.html:30
-#, fuzzy
-#| msgid "Public certificate"
 msgid "Paste or load a public certificate first."
-msgstr "ใบรับรองสาธารณะ"
+msgstr "วางหรือโหลดใบรับรองสาธารณะก่อน"
 
 #: nextcloudappstore/core/templates/app/register.html:31
 msgid "Could not determine the app ID from the certificate."
-msgstr ""
+msgstr "ไม่สามารถระบุรหัสแอปจากใบรับรองได้"
 
 #: nextcloudappstore/core/templates/app/register.html:32
 msgid ""
 "Not a valid RSA private key or could not be parsed by your browser. Confirm "
 "it is the correct file or try locally."
 msgstr ""
+"ไม่ใช่คีย์ส่วนตัว RSA ที่ถูกต้อง หรือเบราว์เซอร์ไม่สามารถแยกวิเคราะห์ได้ "
+"ยืนยันว่าเป็นไฟล์ที่ถูกต้องหรือลองในเครื่อง"
 
 #: nextcloudappstore/core/templates/app/register.html:33
 msgid ""
 "Could not generate the signature. Check that the private key matches the "
 "certificate."
-msgstr ""
+msgstr "ไม่สามารถสร้างลายเซ็นได้ ตรวจสอบว่าคีย์ส่วนตัวตรงกับใบรับรอง"
 
 #: nextcloudappstore/core/templates/app/register.html:34
-#, fuzzy
-#| msgid "Signature"
 msgid "Signature generated."
-msgstr "ลายเซ็น"
+msgstr "สร้างลายเซ็นแล้ว"
 
 #: nextcloudappstore/core/templates/app/releases.html:24
-#, fuzzy
-#| msgid "Changes"
 msgid "Change"
-msgstr "การเปลี่ยนแปลง"
+msgstr "เปลี่ยนแปลง"
 
 #: nextcloudappstore/core/templates/app/releases.html:44
 msgid "Release Details"
-msgstr ""
+msgstr "รายละเอียดรุ่น"
 
 #: nextcloudappstore/core/templates/app/releases.html:45
 msgid "Updated"
@@ -1582,59 +1640,70 @@ msgstr "อัปเดตแล้ว"
 
 #: nextcloudappstore/core/templates/app/releases.html:59
 msgid "Dependencies"
-msgstr ""
+msgstr "การพึ่งพา"
 
 #: nextcloudappstore/core/templates/app/releases.html:61
 msgid "Required Nextcloud versions"
-msgstr ""
+msgstr "รุ่น Nextcloud ที่ต้องการ"
 
 #: nextcloudappstore/core/templates/app/releases.html:86
 msgid "PHP"
-msgstr ""
+msgstr "PHP"
 
 #: nextcloudappstore/core/templates/app/releases.html:104
 msgid "Signature digest"
-msgstr ""
+msgstr "ไดเจสต์ลายเซ็น"
 
 #: nextcloudappstore/core/templates/app/scaffold.html:7
 #: nextcloudappstore/core/templates/app/scaffold.html:11
 #: nextcloudappstore/core/templates/nav.html:49
 msgid "Generate app"
-msgstr ""
+msgstr "สร้างแอป"
 
 #: nextcloudappstore/core/templates/app/scaffold.html:18
 msgid "Generate and download"
-msgstr ""
+msgstr "สร้างและดาวน์โหลด"
 
 #: nextcloudappstore/core/templates/app/submit.html:7
 #: nextcloudappstore/core/templates/app/submit.html:15
 #: nextcloudappstore/core/templates/nav.html:43
 msgid "Submit app for review"
-msgstr ""
+msgstr "ส่งแอปเพื่อตรวจสอบ"
 
 #: nextcloudappstore/core/templates/app/submit.html:17
 msgid ""
-"For more details, check out the <a href=\"https://nextcloudappstore."
-"readthedocs.io/en/latest/developer.html\" rel=\"noopener noreferrer\">app "
-"developer guide</a>."
+"For more details, check out the <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">app developer guide</a>."
 msgstr ""
+"สำหรับรายละเอียดเพิ่มเติม ดูที่ <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener noreferrer\">คู่มือนักพัฒนาแอป</a>"
 
 #: nextcloudappstore/core/templates/app/submit.html:18
 msgid ""
 "Provide your app ID, a link to the source repository, and a certificate "
 "signing request (CSR). You can generate a private key and CSR in the "
-"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or "
-"some other secure location and keep it secret."
+"browser. Store the private key in <code>~/.nextcloud/certificates/</code> or"
+" some other secure location and keep it secret."
 msgstr ""
+"ระบุรหัสแอป ลิงก์ไปยังที่เก็บซอร์สโค้ด และคำขอลงนามใบรับรอง (CSR) "
+"คุณสามารถสร้างคีย์ส่วนตัวและ CSR ในเบราว์เซอร์ได้ เก็บคีย์ส่วนตัวไว้ใน "
+"<code>~/.nextcloud/certificates/</code> หรือตำแหน่งที่ปลอดภัยอื่น "
+"และเก็บเป็นความลับ"
 
 #: nextcloudappstore/core/templates/app/submit.html:21
 #, python-format
 msgid ""
-"The certificate request is committed and signed off as <code>%(name)s &lt;"
-"%(email)s&gt;</code>, so your name and account email address will be "
+"The certificate request is committed and signed off as <code>%(name)s "
+"&lt;%(email)s&gt;</code>, so your name and account email address will be "
 "publicly visible on GitHub. You can change your name and email in your <a "
 "href=\"%(account_url)s\">account settings</a>."
 msgstr ""
+"คำขอใบรับรองถูก commit และลงนามในชื่อ <code>%(name)s <%(email)s></code> "
+"ดังนั้นชื่อและที่อยู่อีเมลบัญชีของคุณจะปรากฏต่อสาธารณะบน GitHub "
+"คุณสามารถเปลี่ยนชื่อและอีเมลได้ใน <a "
+"href=\"%(account_url)s\">การตั้งค่าบัญชี</a> ของคุณ"
 
 #: nextcloudappstore/core/templates/app/submit.html:23
 #, python-format
@@ -1642,40 +1711,44 @@ msgid ""
 "Your account does not have a verified email address. Go to your <a "
 "href=\"%(account_url)s\">account settings</a> to add one."
 msgstr ""
+"บัญชีของคุณไม่มีที่อยู่อีเมลที่ยืนยันแล้ว ไปที่ <a "
+"href=\"%(account_url)s\">การตั้งค่าบัญชี</a> ของคุณเพื่อเพิ่ม"
 
 #: nextcloudappstore/core/templates/app/submit.html:27
 msgid "App submitted for review."
-msgstr ""
+msgstr "ส่งแอปเพื่อตรวจสอบแล้ว"
 
 #: nextcloudappstore/core/templates/app/submit.html:28
 msgid "Track the pull request for progress."
-msgstr ""
+msgstr "ติดตาม pull request เพื่อดูความคืบหน้า"
 
 #: nextcloudappstore/core/templates/app/submit.html:29
 msgid "Not a certificate signing request."
-msgstr ""
+msgstr "ไม่ใช่คำขอลงนามใบรับรอง"
 
 #: nextcloudappstore/core/templates/app/submit.html:30
 msgid "Enter a valid HTTP or HTTPS URL."
-msgstr ""
+msgstr "ป้อน URL HTTP หรือ HTTPS ที่ถูกต้อง"
 
 #: nextcloudappstore/core/templates/app/submit.html:31
 msgid "Enter an app ID."
-msgstr ""
+msgstr "ป้อนรหัสแอป"
 
 #: nextcloudappstore/core/templates/app/submit.html:32
 msgid ""
 "App ID must start with a lowercase letter, contain only lowercase letters, "
 "digits, and underscores, and not end with an underscore."
 msgstr ""
+"รหัสแอปต้องขึ้นต้นด้วยตัวอักษรพิมพ์เล็ก ประกอบด้วยตัวอักษรพิมพ์เล็ก ตัวเลข "
+"และเครื่องหมายขีดล่างเท่านั้น และห้ามลงท้ายด้วยเครื่องหมายขีดล่าง"
 
 #: nextcloudappstore/core/templates/app/submit.html:33
 msgid "App ID must be at most 32 characters."
-msgstr ""
+msgstr "รหัสแอปต้องไม่เกิน 32 ตัวอักษร"
 
 #: nextcloudappstore/core/templates/app/submit.html:34
 msgid "Could not generate key and CSR. Try again or use openssl."
-msgstr ""
+msgstr "ไม่สามารถสร้างคีย์และ CSR ได้ ลองอีกครั้งหรือใช้ openssl"
 
 #: nextcloudappstore/core/templates/app/submit.html:35
 #, python-brace-format
@@ -1683,21 +1756,23 @@ msgid ""
 "Private key downloaded as {app_id}.key. CSR filled in above. Keep the key "
 "file secret."
 msgstr ""
+"ดาวน์โหลดคีย์ส่วนตัวเป็น {app_id}.key แล้ว CSR ถูกกรอกด้านบนแล้ว "
+"เก็บไฟล์คีย์เป็นความลับ"
 
 #: nextcloudappstore/core/templates/app/submit.html:43
 msgid "Submit for review"
-msgstr ""
+msgstr "ส่งเพื่อตรวจสอบ"
 
 #: nextcloudappstore/core/templates/app/upload.html:8
 #: nextcloudappstore/core/templates/app/upload.html:16
 #: nextcloudappstore/core/templates/nav.html:63
 msgid "Upload app release"
-msgstr ""
+msgstr "อัปโหลดรุ่นของแอป"
 
 #: nextcloudappstore/core/templates/app/upload.html:18
 #: nextcloudappstore/core/templates/app/upload.html:21
 msgid "App release successfully uploaded."
-msgstr ""
+msgstr "อัปโหลดรุ่นของแอปสำเร็จแล้ว"
 
 #: nextcloudappstore/core/templates/app/upload.html:19
 msgid ""
@@ -1705,6 +1780,9 @@ msgid ""
 "href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
 "rel=\"noopener norefferer\">app developer guide</a>."
 msgstr ""
+"สำหรับข้อมูลเพิ่มเติมเกี่ยวกับวิธีสร้างลายเซ็น ดูที่ <a "
+"href=\"https://nextcloudappstore.readthedocs.io/en/latest/developer.html\" "
+"rel=\"noopener norefferer\">คู่มือนักพัฒนาแอป</a>"
 
 #: nextcloudappstore/core/templates/app/upload.html:28
 msgid "Upload"
@@ -1715,15 +1793,16 @@ msgid ""
 "The Nextcloud App Store - Upload your apps and install new apps onto your "
 "Nextcloud"
 msgstr ""
+"Nextcloud App Store - อัปโหลดแอปของคุณและติดตั้งแอปใหม่ลงใน Nextcloud ของคุณ"
 
 #: nextcloudappstore/core/templates/base.html:11
 msgid "The Nextcloud Community"
-msgstr ""
+msgstr "ชุมชน Nextcloud"
 
 #: nextcloudappstore/core/templates/base.html:23
 #: nextcloudappstore/core/templates/base.html:24
 msgid "Latest app releases"
-msgstr ""
+msgstr "แอปออกใหม่ล่าสุด"
 
 #: nextcloudappstore/core/templates/base.html:31
 msgid "Skip to main content"
@@ -1731,45 +1810,45 @@ msgstr "ข้ามไปที่เนื้อหาหลัก"
 
 #: nextcloudappstore/core/templates/base.html:51
 msgid "Contribute to the app store"
-msgstr ""
+msgstr "มีส่วนร่วมกับ App Store"
 
 #: nextcloudappstore/core/templates/base.html:57
 msgid "Privacy and legal"
-msgstr ""
+msgstr "ความเป็นส่วนตัวและกฎหมาย"
 
 #: nextcloudappstore/core/templates/base.html:63
 msgid "Legal notice"
-msgstr ""
+msgstr "ประกาศทางกฎหมาย"
 
 #: nextcloudappstore/core/templates/form-fields.html:25
 #: nextcloudappstore/user/templates/user/set-language.html:16
 msgid "required field"
-msgstr ""
+msgstr "ช่องที่จำเป็นต้องกรอก"
 
 #: nextcloudappstore/core/templates/nav.html:18
 msgid "Resources for developers"
-msgstr ""
+msgstr "ทรัพยากรสำหรับนักพัฒนา"
 
 #: nextcloudappstore/core/templates/nav.html:24
 msgid "Develop for Nextcloud"
-msgstr ""
+msgstr "พัฒนาสำหรับ Nextcloud"
 
 #: nextcloudappstore/core/templates/nav.html:36
 msgid "Request translations"
-msgstr ""
+msgstr "ขอการแปลภาษา"
 
 #: nextcloudappstore/core/templates/nav.html:91
 #, python-format
 msgid "Search in %(category)s"
-msgstr ""
+msgstr "ค้นหาใน %(category)s"
 
 #: nextcloudappstore/core/templates/nav.html:91
 msgid "Search in featured apps"
-msgstr ""
+msgstr "ค้นหาในแอปแนะนำ"
 
 #: nextcloudappstore/core/templates/nav.html:91
 msgid "Search in all apps"
-msgstr ""
+msgstr "ค้นหาในแอปทั้งหมด"
 
 #: nextcloudappstore/core/templates/nav.html:99
 #: nextcloudappstore/core/templates/translation/db_translations.txt:19
@@ -1796,17 +1875,18 @@ msgstr "ออกจากระบบ"
 #, python-format
 msgid ""
 "You are about to use your %(provider_name)s account to login to\n"
-"            %(site_name)s. As a final step, please complete the following "
-"form:"
+"            %(site_name)s. As a final step, please complete the following form:"
 msgstr ""
+"คุณกำลังจะใช้บัญชี %(provider_name)s เพื่อเข้าสู่ระบบ\n"
+"            %(site_name)s ในขั้นตอนสุดท้าย โปรดกรอกแบบฟอร์มต่อไปนี้ให้ครบถ้วน:"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:1
 msgid "Customization"
-msgstr ""
+msgstr "การปรับแต่ง"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:2
 msgid "Themes, layout and UX change apps"
-msgstr ""
+msgstr "แอปสำหรับธีม เค้าโครง และการเปลี่ยนแปลงประสบการณ์ผู้ใช้"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:3
 msgid "Dashboard"
@@ -1814,7 +1894,7 @@ msgstr "แดชบอร์ด"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:4
 msgid "Apps including Nextcloud Dashboard widgets"
-msgstr ""
+msgstr "แอปที่มีวิดเจ็ตแดชบอร์ดของ Nextcloud"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:5
 msgid "Files"
@@ -1822,59 +1902,59 @@ msgstr "ไฟล์"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:6
 msgid "File management and Files app extension apps"
-msgstr ""
+msgstr "แอปจัดการไฟล์และส่วนขยายของแอป Files"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:7
 msgid "Games"
-msgstr ""
+msgstr "เกม"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:8
 msgid "Games run in your Nextcloud"
-msgstr ""
+msgstr "เกมที่รันใน Nextcloud ของคุณ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:9
 msgid "Integration"
-msgstr ""
+msgstr "การผสานรวม"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:10
 msgid "Apps that connect Nextcloud with other services and platforms"
-msgstr ""
+msgstr "แอปที่เชื่อมต่อ Nextcloud กับบริการและแพลตฟอร์มอื่น"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:11
 msgid "Monitoring"
-msgstr ""
+msgstr "การตรวจสอบ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:12
 msgid "Data statistics, system diagnostics and activity apps"
-msgstr ""
+msgstr "แอปสถิติข้อมูล การวินิจฉัยระบบ และกิจกรรม"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:13
 msgid "Multimedia"
-msgstr ""
+msgstr "มัลติมีเดีย"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:14
 msgid "Audio, video and picture apps"
-msgstr ""
+msgstr "แอปเสียง วิดีโอ และรูปภาพ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:15
 msgid "Office & text"
-msgstr ""
+msgstr "สำนักงานและข้อความ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:16
 msgid "Office and text processing apps"
-msgstr ""
+msgstr "แอปประมวลผลสำนักงานและข้อความ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:17
 msgid "Organization"
-msgstr "หน่วยงาน"
+msgstr "องค์กร"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:18
 msgid "Time management, To-Do list and calendar apps"
-msgstr ""
+msgstr "แอปจัดการเวลา รายการสิ่งที่ต้องทำ และปฏิทิน"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:20
 msgid "Search related apps"
-msgstr ""
+msgstr "แอปที่เกี่ยวข้องกับการค้นหา"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:21
 msgid "Security"
@@ -1885,70 +1965,72 @@ msgid ""
 "Apps that provide additional security mechanisms like authentication, "
 "authorization, encryption, etc."
 msgstr ""
+"แอปที่ให้กลไกความปลอดภัยเพิ่มเติม เช่น การยืนยันตัวตน การอนุญาต การเข้ารหัส "
+"ฯลฯ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:23
 msgid "Social & communication"
-msgstr ""
+msgstr "สังคมและการสื่อสาร"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:24
 msgid "Messaging, contact management and social media apps"
-msgstr ""
+msgstr "แอปส่งข้อความ จัดการรายชื่อติดต่อ และโซเชียลมีเดีย"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:25
 msgid "Tools"
-msgstr ""
+msgstr "เครื่องมือ"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:26
 msgid "Everything else"
-msgstr ""
+msgstr "อื่น ๆ ทั้งหมด"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:27
 msgid "Flow"
-msgstr ""
+msgstr "Flow"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:28
 msgid "Apps for Nextcloud Flow"
-msgstr ""
+msgstr "แอปสำหรับ Nextcloud Flow"
 
 #: nextcloudappstore/core/templates/translation/db_translations.txt:29
 msgid "Artificial Intelligence apps"
-msgstr ""
+msgstr "แอปปัญญาประดิษฐ์"
 
 #: nextcloudappstore/core/templatetags/app_rating.py:12
 msgid "Very negative"
-msgstr ""
+msgstr "แย่มาก"
 
 #: nextcloudappstore/core/templatetags/app_rating.py:13
 msgid "Negative"
-msgstr ""
+msgstr "แย่"
 
 #: nextcloudappstore/core/templatetags/app_rating.py:14
 msgid "Neutral"
-msgstr ""
+msgstr "เป็นกลาง"
 
 #: nextcloudappstore/core/templatetags/app_rating.py:15
 msgid "Positive"
-msgstr ""
+msgstr "ดี"
 
 #: nextcloudappstore/core/templatetags/app_rating.py:16
 msgid "Very positive"
-msgstr ""
+msgstr "ดีมาก"
 
 #: nextcloudappstore/core/validators.py:24
 msgid "Enter a valid HTTPS URL"
-msgstr ""
+msgstr "ป้อน URL HTTPS ที่ถูกต้อง"
 
 #: nextcloudappstore/core/validators.py:39
 msgid "URL contains invalid (control) characters."
-msgstr ""
+msgstr "URL มีอักขระที่ไม่ถูกต้อง (อักขระควบคุม)"
 
 #: nextcloudappstore/core/validators.py:43
 msgid "URL must end with .tar.gz"
-msgstr ""
+msgstr "URL ต้องลงท้ายด้วย .tar.gz"
 
 #: nextcloudappstore/scaffolding/forms.py:37
 msgid "The app name must be pascal case e.g. MyApp"
-msgstr ""
+msgstr "ชื่อแอปต้องเป็นแบบ Pascal Case เช่น MyApp"
 
 #: nextcloudappstore/scaffolding/forms.py:43
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:19
@@ -1959,35 +2041,35 @@ msgstr "ชื่อแอป"
 
 #: nextcloudappstore/scaffolding/forms.py:47
 msgid "Author's full name"
-msgstr ""
+msgstr "ชื่อเต็มของผู้สร้าง"
 
 #: nextcloudappstore/scaffolding/forms.py:48
 msgid "Author's email"
-msgstr ""
+msgstr "อีเมลของผู้สร้าง"
 
 #: nextcloudappstore/scaffolding/forms.py:49
 #: nextcloudappstore/scaffolding/forms.py:81
 msgid "Author's homepage"
-msgstr ""
+msgstr "หน้าเว็บไซต์ของผู้สร้าง"
 
 #: nextcloudappstore/scaffolding/forms.py:51
 #: nextcloudappstore/scaffolding/forms.py:83
 msgid "Bug reports and feature requests"
-msgstr ""
+msgstr "รายงานข้อบกพร่องและคำขอฟีเจอร์"
 
 #: nextcloudappstore/scaffolding/forms.py:57
 #: nextcloudappstore/scaffolding/forms.py:91
 msgid "Hold down Ctrl and click to select multiple entries"
-msgstr ""
+msgstr "กด Ctrl ค้างไว้แล้วคลิกเพื่อเลือกหลายรายการ"
 
 #: nextcloudappstore/scaffolding/forms.py:62
 #: nextcloudappstore/scaffolding/forms.py:96
 msgid "Short description of your app that will be rendered as short teaser"
-msgstr ""
+msgstr "คำอธิบายสั้น ๆ ของแอปของคุณที่จะแสดงเป็นข้อความเกริ่นนำ"
 
 #: nextcloudappstore/scaffolding/forms.py:67
 msgid "Full description of what your app does. Can contain Markdown."
-msgstr ""
+msgstr "คำอธิบายเต็มของสิ่งที่แอปของคุณทำ สามารถใช้ Markdown ได้"
 
 #: nextcloudappstore/scaffolding/forms.py:71
 msgid ""
@@ -1995,68 +2077,73 @@ msgid ""
 "you to check in with you about your plans or to ask for feedback on our "
 "developer program."
 msgstr ""
+"ฉันยินยอมให้เก็บข้อมูลส่วนบุคคลของฉัน "
+"จากนั้นเราอาจติดต่อคุณเพื่อสอบถามเกี่ยวกับแผนของคุณหรือขอความคิดเห็นเกี่ยวกับโปรแกรมนักพัฒนาของเรา"
 
 #: nextcloudappstore/scaffolding/forms.py:80
 #: nextcloudappstore/user/templates/user/integrations.html:16
 #: nextcloudappstore/user/templates/user/integrations.html:39
 msgid "Integration name"
-msgstr ""
+msgstr "ชื่อการผสานรวม"
 
 #: nextcloudappstore/scaffolding/forms.py:99
 msgid "Screenshot URL"
-msgstr ""
+msgstr "URL ภาพหน้าจอ"
 
 #: nextcloudappstore/scaffolding/forms.py:99
 msgid "URL for integration screenshot"
-msgstr ""
+msgstr "URL สำหรับภาพหน้าจอของการผสานรวม"
 
 #: nextcloudappstore/scaffolding/forms.py:103
 msgid "Screenshot thumbnail URL"
-msgstr ""
+msgstr "URL ภาพขนาดย่อของภาพหน้าจอ"
 
 #: nextcloudappstore/scaffolding/forms.py:106
 msgid ""
 "URL for integration screenshot in smaller dimensions. Must be used in "
 "combination with a larger screenshot."
 msgstr ""
+"URL สำหรับภาพหน้าจอของการผสานรวมในขนาดเล็กกว่า "
+"ต้องใช้ร่วมกับภาพหน้าจอขนาดใหญ่"
 
 #: nextcloudappstore/scaffolding/forms.py:116
 msgid "Full description of what your integration does. Can contain Markdown."
-msgstr ""
+msgstr "คำอธิบายเต็มของสิ่งที่การผสานรวมของคุณทำ สามารถใช้ Markdown ได้"
 
 #: nextcloudappstore/templates/socialaccount/authentication_error.html:7
 #: nextcloudappstore/templates/socialaccount/authentication_error.html:11
 msgid "Third-Party Login Failure"
-msgstr ""
+msgstr "การเข้าสู่ระบบผ่านบุคคลที่สามล้มเหลว"
 
 #: nextcloudappstore/templates/socialaccount/authentication_error.html:13
 msgid ""
 "An error occurred while attempting to login via your third-party account."
-msgstr ""
+msgstr "เกิดข้อผิดพลาดขณะพยายามเข้าสู่ระบบผ่านบัญชีบุคคลที่สามของคุณ"
 
 #: nextcloudappstore/templates/socialaccount/login.html:9
 msgid "Sign In"
-msgstr ""
+msgstr "เข้าสู่ระบบ"
 
 #: nextcloudappstore/templates/socialaccount/login.html:14
 #, python-format
 msgid "Connect %(provider)s"
-msgstr ""
+msgstr "เชื่อมต่อ %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:17
 #, python-format
 msgid "You are about to connect a new third-party account from %(provider)s."
-msgstr ""
+msgstr "คุณกำลังจะเชื่อมต่อบัญชีบุคคลที่สามใหม่จาก %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:21
 #, python-format
 msgid "Sign In Via %(provider)s"
-msgstr ""
+msgstr "เข้าสู่ระบบผ่าน %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:24
 #, python-format
-msgid "You are about to sign in using a third-party account from %(provider)s."
-msgstr ""
+msgid ""
+"You are about to sign in using a third-party account from %(provider)s."
+msgstr "คุณกำลังจะเข้าสู่ระบบโดยใช้บัญชีบุคคลที่สามจาก %(provider)s"
 
 #: nextcloudappstore/templates/socialaccount/login.html:31
 msgid "Continue"
@@ -2064,7 +2151,7 @@ msgstr "ดำเนินการต่อ"
 
 #: nextcloudappstore/user/adapters.py:17
 msgid "Provided email address is not valid."
-msgstr ""
+msgstr "ที่อยู่อีเมลที่ให้มาไม่ถูกต้อง"
 
 #: nextcloudappstore/user/forms.py:24
 msgid "First name"
@@ -2078,7 +2165,7 @@ msgstr "นามสกุล"
 msgid ""
 "I would like to receive app developer news and updates from Nextcloud by "
 "email"
-msgstr ""
+msgstr "ฉันต้องการรับข่าวสารและอัปเดตสำหรับนักพัฒนาแอปจาก Nextcloud ทางอีเมล"
 
 #: nextcloudappstore/user/forms.py:43
 msgid "Your email address"
@@ -2086,15 +2173,15 @@ msgstr "ที่อยู่อีเมลของคุณ"
 
 #: nextcloudappstore/user/forms.py:47
 msgid "Your password"
-msgstr ""
+msgstr "รหัสผ่านของคุณ"
 
 #: nextcloudappstore/user/forms.py:48
 msgid "*Required if the account is registered with a password"
-msgstr ""
+msgstr "*จำเป็นหากบัญชีลงทะเบียนด้วยรหัสผ่าน"
 
 #: nextcloudappstore/user/forms.py:59
 msgid "The given email address does not match your email address"
-msgstr ""
+msgstr "ที่อยู่อีเมลที่ให้มาไม่ตรงกับที่อยู่อีเมลของคุณ"
 
 #: nextcloudappstore/user/forms.py:67 nextcloudappstore/user/forms.py:116
 msgid "Invalid password"
@@ -2102,7 +2189,7 @@ msgstr "รหัสผ่านไม่ถูกต้อง"
 
 #: nextcloudappstore/user/forms.py:73
 msgid "Confirm password"
-msgstr ""
+msgstr "ยืนยันรหัสผ่าน"
 
 #: nextcloudappstore/user/forms.py:75
 msgid ""
@@ -2110,34 +2197,41 @@ msgid ""
 "prevent unauthorized changes to critical account details. This field does "
 "not update your password!"
 msgstr ""
+"จำเป็นเมื่อเปลี่ยนชื่อจริง นามสกุล หรือที่อยู่อีเมล "
+"เพื่อป้องกันการเปลี่ยนแปลงที่ไม่ได้รับอนุญาตต่อรายละเอียดบัญชีที่สำคัญ "
+"ช่องนี้ไม่ได้เปลี่ยนรหัสผ่านของคุณ!"
 
 #: nextcloudappstore/user/forms.py:107
 msgid "This email address is already associated with another account."
-msgstr ""
+msgstr "ที่อยู่อีเมลนี้เชื่อมโยงกับบัญชีอื่นอยู่แล้ว"
 
 #: nextcloudappstore/user/forms.py:156
 msgid "Password is required to change these fields."
-msgstr ""
+msgstr "ต้องใช้รหัสผ่านเพื่อเปลี่ยนช่องเหล่านี้"
 
 #: nextcloudappstore/user/forms.py:163
 msgid "Autoplay videos on app detail pages"
-msgstr ""
+msgstr "เล่นวิดีโออัตโนมัติในหน้ารายละเอียดแอป"
 
 #: nextcloudappstore/user/signals.py:44
 msgid "Nextcloud app store password changed"
-msgstr ""
+msgstr "เปลี่ยนรหัสผ่าน Nextcloud App Store แล้ว"
 
 #: nextcloudappstore/user/signals.py:45
 msgid ""
 "Your Nextcloud app store password has changed. Contact support if this was "
 "not you."
 msgstr ""
+"รหัสผ่าน Nextcloud App Store ของคุณถูกเปลี่ยนแล้ว "
+"ติดต่อฝ่ายสนับสนุนหากไม่ใช่คุณที่ทำ"
 
 #: nextcloudappstore/user/signals.py:62
 msgid ""
-"Could not send the password change notification email. Your password was not "
-"changed."
+"Could not send the password change notification email. Your password was not"
+" changed."
 msgstr ""
+"ไม่สามารถส่งอีเมลแจ้งเตือนการเปลี่ยนรหัสผ่านได้ "
+"รหัสผ่านของคุณไม่ได้ถูกเปลี่ยน"
 
 #: nextcloudappstore/user/templates/user/account.html:18
 #: nextcloudappstore/user/templates/user/video-preferences.html:18
@@ -2147,82 +2241,82 @@ msgstr "บันทึก"
 #: nextcloudappstore/user/templates/user/api-token.html:12
 #: nextcloudappstore/user/templates/user/api-token.html:15
 msgid "API Token"
-msgstr ""
+msgstr "โทเค็น API"
 
 #: nextcloudappstore/user/templates/user/api-token.html:18
 msgid ""
 "\n"
-"                The API token can be used for authentication when calling "
-"the Nextcloud app store\n"
-"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/"
-"restapi.html\">REST API</a>.\n"
-"                Make sure to keep it secret. A new token can be generated "
-"below, rendering the old token invalid.\n"
+"                The API token can be used for authentication when calling the Nextcloud app store\n"
+"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">REST API</a>.\n"
+"                Make sure to keep it secret. A new token can be generated below, rendering the old token invalid.\n"
 "            "
 msgstr ""
+"\n"
+"                โทเค็น API สามารถใช้สำหรับการยืนยันตัวตนเมื่อเรียกใช้ Nextcloud App Store\n"
+"                <a href=\"https://nextcloudappstore.readthedocs.io/en/latest/restapi.html\">REST API</a>\n"
+"                โปรดเก็บเป็นความลับ สามารถสร้างโทเค็นใหม่ได้ด้านล่าง ซึ่งจะทำให้โทเค็นเก่าไม่สามารถใช้งานได้\n"
+"            "
 
 #: nextcloudappstore/user/templates/user/api-token.html:25
 msgid "Your API token is:"
-msgstr ""
+msgstr "โทเค็น API ของคุณคือ:"
 
 #: nextcloudappstore/user/templates/user/api-token.html:30
 msgid "New API token generated."
-msgstr ""
+msgstr "สร้างโทเค็น API ใหม่แล้ว"
 
 #: nextcloudappstore/user/templates/user/api-token.html:35
 msgid "Regenerate API token"
-msgstr ""
+msgstr "สร้างโทเค็น API ใหม่"
 
 #: nextcloudappstore/user/templates/user/appeal-comments.html:8
 #: nextcloudappstore/user/templates/user/base.html:80
 msgid "Appeal comments"
-msgstr ""
+msgstr "ความคิดเห็นที่อุทธรณ์"
 
 #: nextcloudappstore/user/templates/user/appeal-comments.html:12
 msgid "Comments Pending Appeal"
-msgstr ""
+msgstr "ความคิดเห็นที่รอการอุทธรณ์"
 
 #: nextcloudappstore/user/templates/user/appeal-comments.html:17
 msgid "Comment author"
-msgstr ""
+msgstr "ผู้เขียนความคิดเห็น"
 
 #: nextcloudappstore/user/templates/user/appeal-comments.html:28
 msgid "Go to"
-msgstr ""
+msgstr "ไปที่"
 
 #: nextcloudappstore/user/templates/user/base.html:23
 #: nextcloudappstore/user/templates/user/integrations.html:8
 msgid "Integrations"
-msgstr ""
+msgstr "การผสานรวม"
 
 #: nextcloudappstore/user/templates/user/base.html:29
 msgid "Transfer app ownership"
-msgstr ""
+msgstr "โอนความเป็นเจ้าของแอป"
 
 #: nextcloudappstore/user/templates/user/base.html:35
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:8
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:11
-#, fuzzy
-#| msgid "Featured apps"
 msgid "Deprecate apps"
-msgstr "แอปแนะนำ"
+msgstr "ทำเครื่องหมายแอปว่าเลิกใช้งาน"
 
 #: nextcloudappstore/user/templates/user/base.html:41
 msgid "Enterprise support"
-msgstr ""
+msgstr "การสนับสนุนระดับองค์กร"
 
 #: nextcloudappstore/user/templates/user/base.html:47
 #: nextcloudappstore/user/templates/user/set-language.html:7
 #: nextcloudappstore/user/templates/user/set-language.html:10
 #: nextcloudappstore/user/templates/user/set-language.html:32
 msgid "Change language"
-msgstr ""
+msgstr "เปลี่ยนภาษา"
 
 #: nextcloudappstore/user/templates/user/base.html:53
 #: nextcloudappstore/user/templates/user/video-preferences.html:8
 #: nextcloudappstore/user/templates/user/video-preferences.html:11
 msgid "Video preferences"
-msgstr ""
+msgstr "การตั้งค่าวิดีโอ"
 
 #: nextcloudappstore/user/templates/user/base.html:60
 #: nextcloudappstore/user/templates/user/password.html:8
@@ -2231,7 +2325,7 @@ msgstr "รหัสผ่าน"
 
 #: nextcloudappstore/user/templates/user/base.html:67
 msgid "API token"
-msgstr ""
+msgstr "โทเค็น API"
 
 #: nextcloudappstore/user/templates/user/base.html:73
 #: nextcloudappstore/user/templates/user/delete-account.html:8
@@ -2246,29 +2340,35 @@ msgid ""
 "delete your account, insert your email address into the input field and "
 "click the \"Delete account\" button."
 msgstr ""
+"การลบบัญชีของคุณจะลบแอปและรุ่นทั้งหมดของคุณด้วย หากต้องการลบบัญชี "
+"ให้ป้อนที่อยู่อีเมลของคุณในช่องป้อนข้อมูลแล้วคลิกปุ่ม \"ลบบัญชี\""
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:13
 msgid ""
 "If an app is superseded by another app, you can mark the prior app as "
-"deprecated here. This will add a warning banner to the app's details page in "
-"the App Store and in Nextcloud Apps."
+"deprecated here. This will add a warning banner to the app's details page in"
+" the App Store and in Nextcloud Apps."
 msgstr ""
+"หากแอปถูกแทนที่ด้วยแอปอื่น "
+"คุณสามารถทำเครื่องหมายแอปเดิมว่าเลิกใช้งานได้ที่นี่ "
+"ซึ่งจะเพิ่มแบนเนอร์คำเตือนในหน้ารายละเอียดแอปใน App Store และใน Nextcloud "
+"Apps"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:14
 msgid ""
-"Optionally, you can also add the ID of the superseding app, which will add a "
-"link to such app to the warning banner."
+"Optionally, you can also add the ID of the superseding app, which will add a"
+" link to such app to the warning banner."
 msgstr ""
+"คุณยังสามารถเพิ่มรหัสของแอปที่มาแทนได้ "
+"ซึ่งจะเพิ่มลิงก์ไปยังแอปนั้นในแบนเนอร์คำเตือน"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:20
 msgid "Status"
-msgstr ""
+msgstr "สถานะ"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:21
-#, fuzzy
-#| msgid "Changes"
 msgid "Change status"
-msgstr "การเปลี่ยนแปลง"
+msgstr "เปลี่ยนสถานะ"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:30
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:27
@@ -2278,22 +2378,22 @@ msgstr "รองรับ"
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:37
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:38
 msgid "Mark as supported"
-msgstr ""
+msgstr "ทำเครื่องหมายว่ารองรับ"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:39
 msgid "Mark as deprecated"
-msgstr ""
+msgstr "ทำเครื่องหมายว่าเลิกใช้งาน"
 
 #: nextcloudappstore/user/templates/user/deprecate-apps.html:47
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:46
 #: nextcloudappstore/user/templates/user/transfer-apps.html:66
 msgid "You have not uploaded any apps yet!"
-msgstr ""
+msgstr "คุณยังไม่ได้อัปโหลดแอปใด ๆ!"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:8
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:11
 msgid "Enterprise App Support"
-msgstr ""
+msgstr "การสนับสนุนแอประดับองค์กร"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:13
 msgid ""
@@ -2302,26 +2402,30 @@ msgid ""
 "page in the App Store and in Nextcloud Apps. Such support can only be "
 "requested for large Nextcloud installations."
 msgstr ""
+"หากแอปพร้อมรับการสนับสนุนระดับองค์กร "
+"คุณสามารถทำเครื่องหมายแอปเช่นนั้นได้ที่นี่ ซึ่งจะเพิ่มปุ่ม 'ขอใบเสนอราคา' "
+"ในหน้ารายละเอียดแอปใน App Store และใน Nextcloud Apps "
+"การสนับสนุนดังกล่าวสามารถขอได้เฉพาะการติดตั้ง Nextcloud ขนาดใหญ่เท่านั้น"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:19
 msgid "Support status"
-msgstr ""
+msgstr "สถานะการสนับสนุน"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:20
 msgid "Change support status"
-msgstr ""
+msgstr "เปลี่ยนสถานะการสนับสนุน"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:29
 msgid "Unsupported"
-msgstr ""
+msgstr "ไม่รองรับ"
 
 #: nextcloudappstore/user/templates/user/enterprise-apps.html:36
 msgid "Mark as unsupported"
-msgstr ""
+msgstr "ทำเครื่องหมายว่าไม่รองรับ"
 
 #: nextcloudappstore/user/templates/user/integrations.html:12
 msgid "Pending approval"
-msgstr ""
+msgstr "รอการอนุมัติ"
 
 #: nextcloudappstore/user/templates/user/integrations.html:17
 #: nextcloudappstore/user/templates/user/integrations.html:40
@@ -2334,7 +2438,7 @@ msgstr "มุมมอง"
 
 #: nextcloudappstore/user/templates/user/integrations.html:34
 msgid "Your integrations"
-msgstr ""
+msgstr "การผสานรวมของคุณ"
 
 #: nextcloudappstore/user/templates/user/integrations.html:48
 msgid "Edit"
@@ -2343,22 +2447,24 @@ msgstr "แก้ไข"
 #: nextcloudappstore/user/templates/user/integrations.html:55
 msgid ""
 "You have not submitted any integration yet or they are pending approval!"
-msgstr ""
+msgstr "คุณยังไม่ได้ส่งการผสานรวมใด ๆ หรืออยู่ระหว่างรอการอนุมัติ!"
 
 #: nextcloudappstore/user/templates/user/password.html:13
 msgid "Changing your password will also regenerate your API token!"
-msgstr ""
+msgstr "การเปลี่ยนรหัสผ่านจะสร้างโทเค็น API ใหม่ด้วย!"
 
 #: nextcloudappstore/user/templates/user/password.html:25
 msgid ""
-"You seem to be using an account registered with a third-party provider. Your "
-"password can therefore <strong>not</strong> be changed from this page."
+"You seem to be using an account registered with a third-party provider. Your"
+" password can therefore <strong>not</strong> be changed from this page."
 msgstr ""
+"ดูเหมือนคุณกำลังใช้บัญชีที่ลงทะเบียนกับผู้ให้บริการบุคคลที่สาม "
+"ดังนั้นรหัสผ่านของคุณ <strong>ไม่สามารถ</strong> เปลี่ยนจากหน้านี้ได้"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:8
 #: nextcloudappstore/user/templates/user/transfer-apps.html:11
 msgid "Transfer Apps"
-msgstr ""
+msgstr "โอนแอป"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:13
 msgid ""
@@ -2366,66 +2472,71 @@ msgid ""
 "then take control of the app by registering it again on the app register "
 "page in the app developer menu."
 msgstr ""
+"หากต้องการโอนแอปให้เจ้าของใหม่ คุณต้องปลดล็อกแอปก่อน "
+"จากนั้นผู้ใช้สามารถควบคุมแอปได้โดยลงทะเบียนอีกครั้งในหน้าลงทะเบียนแอปในเมนูนักพัฒนาแอป"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:14
 msgid ""
 "Don't have a new owner yet? You can mark the app as orphaned to indicate "
-"that you are looking for a new owner. Once the transfer is complete, the app "
-"will be automatically marked as un-orphaned/maintained again."
+"that you are looking for a new owner. Once the transfer is complete, the app"
+" will be automatically marked as un-orphaned/maintained again."
 msgstr ""
+"ยังไม่มีเจ้าของใหม่ใช่หรือไม่? "
+"คุณสามารถทำเครื่องหมายแอปว่าไม่มีผู้ดูแลเพื่อแสดงว่าคุณกำลังมองหาเจ้าของใหม่"
+" เมื่อการโอนเสร็จสิ้น แอปจะถูกทำเครื่องหมายว่ามีผู้ดูแลอีกครั้งโดยอัตโนมัติ"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:20
 msgid "Ownership transfer status"
-msgstr ""
+msgstr "สถานะการโอนความเป็นเจ้าของ"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:21
 msgid "App status"
-msgstr ""
+msgstr "สถานะแอป"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:22
 msgid "Change ownership transfer status"
-msgstr ""
+msgstr "เปลี่ยนสถานะการโอนความเป็นเจ้าของ"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:23
 msgid "Change app status"
-msgstr ""
+msgstr "เปลี่ยนสถานะแอป"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:30
 msgid "Unlocked"
-msgstr ""
+msgstr "ปลดล็อกแล้ว"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:32
 msgid "Locked"
-msgstr ""
+msgstr "ล็อกอยู่"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:37
 msgid "Orphaned"
-msgstr ""
+msgstr "ไม่มีผู้ดูแล"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:39
 msgid "Maintained"
-msgstr ""
+msgstr "มีผู้ดูแล"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:46
 msgid "Lock ownership transfer"
-msgstr ""
+msgstr "ล็อกการโอนความเป็นเจ้าของ"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:48
 msgid "Unlock ownership transfer"
-msgstr ""
+msgstr "ปลดล็อกการโอนความเป็นเจ้าของ"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:56
 msgid "Mark as maintained"
-msgstr ""
+msgstr "ทำเครื่องหมายว่ามีผู้ดูแล"
 
 #: nextcloudappstore/user/templates/user/transfer-apps.html:58
 msgid "Mark as orphaned"
-msgstr ""
+msgstr "ทำเครื่องหมายว่าไม่มีผู้ดูแล"
 
 #: nextcloudappstore/user/views.py:175
 msgid "Too many email change attempts. Please try again later."
-msgstr ""
+msgstr "พยายามเปลี่ยนอีเมลมากเกินไป โปรดลองอีกครั้งในภายหลัง"
 
 #: nextcloudappstore/user/views.py:214
 msgid "Video preferences saved."
-msgstr ""
+msgstr "บันทึกการตั้งค่าวิดีโอแล้ว"
