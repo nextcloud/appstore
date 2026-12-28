@@ -198,7 +198,7 @@ class CategoryView(ListAPIView):
 
 
 class AppRatingView(ListAPIView):
-    queryset = AppRating.objects.all()
+    queryset = AppRating.objects.select_related("user").prefetch_related("translations")
     serializer_class = AppRatingSerializer
 
 
