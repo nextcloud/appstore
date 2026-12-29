@@ -292,7 +292,8 @@
 
     <template id="rating-comment-actions">
         <div class="comment-actions">
-            {% csrf_token %}
+            {# Only signed-in users get this token; anonymous visitors never see the comment actions. Rendering a token sets the CSRF cookie, and a caching reverse proxy usually does not store a response that sets a cookie. #}
+            {% if request.user.is_authenticated %}{% csrf_token %}{% endif %}
             <input type="hidden" name="comment-action-url" value="{% url 'app-detail' object.id %}">
             {% if request.user.is_superuser %}
                 {% if request.user == object.owner %}
