@@ -4,20 +4,32 @@
  */
 
 import {apiRequest, HttpMethod} from '../../api/Request';
+import {idOrThrow} from '../../dom/Facades';
 import {AjaxForm} from '../../forms/AjaxForm';
 import {FormField, HtmlForm} from '../../forms/HtmlForm';
 import {Translator} from '../../l10n/Translator';
 import {Maybe} from '../../Utils';
 
-export class AppUploadForm extends AjaxForm<object> {
+export interface IUploadedRelease {
+    appId: string;
+    version: string;
+    nightly: boolean;
+    replaced: boolean;
+}
+
+export class AppUploadForm extends AjaxForm<IUploadedRelease> {
     private readonly url: string;
+    private readonly replacedMessage: HTMLElement;
 
     constructor(form: HtmlForm, translator: Translator) {
         super(form, new Map(), translator);
         this.url = form.form.action;
+        this.replacedMessage = idOrThrow('release-replaced-msg', HTMLElement);
     }
 
-    protected submit(form: HtmlForm): Promise<object> {
+    protected submit(form: HtmlForm): Promise<IUploadedRelease> {
+        this.replacedMessage.hidden = true;
+        this.replacedMessage.innerText = '';
         const values = form.fields;
         const download = new Maybe<FormField>(values.get('download'));
         const signature = new Maybe<FormField>(values.get('signature'));
@@ -40,7 +52,16 @@ export class AppUploadForm extends AjaxForm<object> {
             method: HttpMethod.POST,
             url: this.url,
         };
-        return apiRequest(data, this.findCsrfToken());
+        return apiRequest<IUploadedRelease>(data, this.findCsrfToken())
+            .then((release) => {
+                if (release.replaced) {
+                    this.replacedMessage.innerText = this.translator
+                        .get('msg-release-replaced')
+                        .replace('{version}', release.version);
+                    this.replacedMessage.hidden = false;
+                }
+                return release;
+            });
     }
 
 }
