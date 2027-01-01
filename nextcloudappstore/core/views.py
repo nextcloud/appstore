@@ -65,7 +65,9 @@ class AppRatingApi(ListAPIView):
         id = self.kwargs.get("id")
         lang = self.request.GET.get("lang", self.request.LANGUAGE_CODE)
         app = get_object_or_404(App, id=id)
-        queryset = AppRating.objects.language(lang).filter(app=app)
+        queryset = (
+            AppRating.objects.language(lang).filter(app=app).select_related("user").prefetch_related("translations")
+        )
 
         current_user = self.request.GET.get("current_user", "false")
         if current_user == "true":
