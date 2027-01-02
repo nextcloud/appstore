@@ -1,0 +1,8 @@
+{% load i18n app_rating %}
+{# SPDX-FileCopyrightText: 2027 Nextcloud GmbH and Nextcloud contributors #}
+{# SPDX-License-Identifier: AGPL-3.0-or-later #}
+{% if app.rating_num_overall > 0 %}
+    <img class="app-score-image" src="/static/assets/img/rating/s{{ app.rating_overall|app_rating_img }}.svg" alt="{{ app.rating_overall|app_rating }}">
+{% else %}
+    <img class="app-score-image" src="/static/assets/img/rating/s0.svg" alt="{% trans 'Not yet rated' %}">
+{% endif %}
