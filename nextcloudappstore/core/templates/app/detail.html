@@ -99,7 +99,7 @@
                 </p>
             {% endwith %}
             <h2>{% trans "Community rating" %}</h2>
-            <img class="app-score-image" src="/static/assets/img/rating/s{{ object.rating_overall|app_rating_img }}.svg" alt="{{ object.rating_overall|app_rating }}">
+            {% include 'app/partials/rating-stars.html' with app=object %}
 
             {% if object.authors.all %}
             <h2>{% trans "Authors" %}</h2>

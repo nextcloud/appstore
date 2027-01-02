@@ -107,7 +107,7 @@
                 {% endif %}
                 </div>
                 <h3><a title="{{ app.name }}" href="{% url 'app-detail' id=app.id %}">{{ app.name }}</a></h3>
-                <img class="app-score-image" src="/static/assets/img/rating/s{{ app.rating_overall|app_rating_img }}.svg" alt="{{ app.rating_overall|app_rating }}">
+                {% include 'app/partials/rating-stars.html' with app=app %}
                 <p title="{{ app.summary }}">{{ app.summary }}</p>
             </div>
         </div>
